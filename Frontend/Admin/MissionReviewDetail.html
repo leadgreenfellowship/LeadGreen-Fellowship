@@ -485,6 +485,152 @@
             gap: 12px;
         }
 
+        /* ── Revision Email Controls ── */
+        .quick-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .chip-btn {
+            background: #F3F4F6;
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .chip-btn:hover {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border-color: #BFDBFE;
+        }
+
+        .email-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 11px 14px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .email-toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .email-toggle-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-green);
+            cursor: pointer;
+        }
+
+        .email-recipient-pill {
+            font-size: 12px;
+            color: var(--text-muted);
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .delivery-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            margin-bottom: 14px;
+        }
+
+        .delivery-status.sent {
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+        }
+
+        .delivery-status.failed {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+
+        .fallback-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--card-border);
+        }
+
+        .fallback-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-right: auto;
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            font-size: 12.5px;
+            border-radius: 7px;
+        }
+
+        .btn-outline-blue {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+        }
+
+        .btn-outline-blue:hover {
+            background: #DBEAFE;
+        }
+
+        .inline-email-alert {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .inline-email-alert.show {
+            display: block;
+        }
+
+        .inline-email-alert.warn {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+        }
+
+        .inline-email-alert.ok {
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+        }
+
         /* ── Loading / Error ── */
         .state-box {
             padding: 60px 20px;
@@ -638,8 +784,71 @@
         const db = getFirestore(app);
 
         let currentUser = null;
+        let currentMission = null;
         const missionId = new URLSearchParams(window.location.search).get('id');
         const root = document.getElementById('mainContent');
+
+        const QUICK_FEEDBACK_TEMPLATES = [
+            {
+                label: '+ Clearer field photos',
+                text: 'Please upload clearer photos showing your climate action project in progress and participants involved.'
+            },
+            {
+                label: '+ Update beneficiary count',
+                text: 'Please clarify or update your estimated beneficiary numbers so they match your project activities and evidence.'
+            },
+            {
+                label: '+ Add / fix video link',
+                text: 'Please provide a working, publicly viewable video link (YouTube, Google Drive with public viewing enabled, or Loom).'
+            },
+            {
+                label: '+ Expand description',
+                text: 'Please expand your project description and activities to clearly explain what was carried out and the measurable outcomes achieved.'
+            },
+            {
+                label: '+ Verify location / date',
+                text: 'Please confirm your exact project location, country, and execution date.'
+            }
+        ];
+
+        function getRevisionEmailEndpoint() {
+            const host = window.location.hostname;
+            if (host === 'www.leadgreenfellowship.com' || host === 'leadgreenfellowship.com' || host.endsWith('.vercel.app')) {
+                return '/api/send-mission-email';
+            }
+            return 'https://www.leadgreenfellowship.com/api/send-mission-email';
+        }
+
+        function buildDirectResubmitUrl(mission) {
+            const rawEmail = (mission?.fellowEmail || mission?.email || '').trim().toLowerCase();
+            const rawName = (mission?.fellowName || mission?.name || '').trim();
+            const params = new URLSearchParams();
+            if (rawEmail) params.set('email', rawEmail);
+            if (rawName && rawName !== 'Unknown Fellow') params.set('name', rawName);
+            const qs = params.toString();
+            return `https://www.leadgreenfellowship.com/ProjectSubmission.html${qs ? '?' + qs : ''}`;
+        }
+
+        function buildPlainRevisionMessage(mission, feedback) {
+            const fellowName = (mission?.fellowName || mission?.name || 'Fellow').trim();
+            const projectTitle = (mission?.projectTitle || mission?.missionTitle || mission?.title || 'your LeadGreen project').trim();
+            const refId = (mission?.referenceId || mission?.id || '').trim();
+            const resubmitUrl = buildDirectResubmitUrl(mission);
+
+            return [
+                `Hello ${fellowName},`,
+                '',
+                `We reviewed your LeadGreen Fellowship project submission ("${projectTitle}"${refId ? `, Ref: ${refId}` : ''}) and need a few updates before approval:`,
+                '',
+                feedback.trim(),
+                '',
+                'Your previous answers and uploaded photos are already saved. Please use the link below to update and resubmit your project:',
+                resubmitUrl,
+                '',
+                'Warm regards,',
+                'LeadGreen Fellowship Review Team'
+            ].join('\n');
+        }
 
         // ── Auth Guard ──
         onAuthStateChanged(auth, user => {
@@ -668,9 +877,11 @@
 
         // ── Render ──
         function renderDetail(d, id) {
+            currentMission = { id, ...d };
             const name = esc(d.fellowName || d.name || 'Unknown Fellow');
-            const email = esc(d.fellowEmail || d.email || '');
-            const title = esc(d.missionTitle || d.title || 'Untitled Mission');
+            const rawEmail = (d.fellowEmail || d.email || '').trim();
+            const email = esc(rawEmail);
+            const title = esc(d.projectTitle || d.missionTitle || d.title || 'Untitled Mission');
             const cohort = esc(d.cohort || '—');
             const status = (d.status || 'draft').toLowerCase();
             const initials = getInitials(name);
@@ -693,11 +904,17 @@
 
             // Field fallbacks
             const climateArea = esc(d.climateArea || d.actionArea || '—');
-            const location = esc(d.location || d.targetLocation || '—');
-            const description = esc(d.description || d.missionDescription || '—');
-            const executionDate = esc(d.missionDate || d.startDate || '—');
+            const countryRaw = (d.country || d.fellowCountry || d.projectCountry || '').trim();
+            const locationRaw = (d.location || d.targetLocation || '').trim();
+            const location = esc(
+                countryRaw && locationRaw && !locationRaw.toLowerCase().includes(countryRaw.toLowerCase())
+                    ? `${locationRaw}, ${countryRaw}`
+                    : (locationRaw || countryRaw || '—')
+            );
+            const description = esc(d.projectDescription || d.description || d.missionDescription || '—');
+            const executionDate = esc(d.projectDate || d.missionDate || d.startDate || '—');
             const endDate = esc(d.endDate || '');
-            const mainGoal = esc(d.mainGoal || d.goal || '—');
+            const mainGoal = esc(d.projectGoal || d.mainGoal || d.goal || '—');
             const impactTarget = esc(d.impactTarget || d.target || '—');
             const expectedOutcomes = esc(d.expectedOutcomes || d.outcomes || '—');
             const activities = esc(d.activities || '—');
@@ -930,19 +1147,81 @@
                                         ${Array.isArray(d.revisionHistory) ? d.revisionHistory.map((item, idx) => `<div style="margin-bottom:${idx === d.revisionHistory.length - 1 ? '0' : '6px'};"><strong>Round ${idx + 1}:</strong> ${esc(item)}</div>`).join('') : `<div>${esc(d.revisionHistory)}</div>`}
                                     </div>
                                 </div>` : ''}
-                                <div class="notes-label" style="margin-bottom:6px;">Feedback to Fellow <span style="font-weight:400;color:var(--text-muted)">(sent if Revision Requested)</span></div>
-                                <textarea class="notes-textarea" id="fellowFeedback" maxlength="800"
-                                    placeholder="Describe specifically what the fellow needs to revise, add, or improve before approval..."
-                                >${existingFeedback}</textarea>
+
+                                ${d.lastRevisionEmailSentAt ? `
+                                <div class="delivery-status sent">
+                                    <div>
+                                        <i class="fa-solid fa-envelope-circle-check" style="margin-right:6px;"></i>
+                                        <strong>Revision email sent via SendByte</strong> on ${formatDate(d.lastRevisionEmailSentAt)} to ${esc(d.lastRevisionEmailTo || rawEmail)}
+                                    </div>
+                                    <button type="button" class="btn btn-outline-blue btn-sm" id="btnResendEmail">
+                                        <i class="fa-solid fa-paper-plane"></i> Resend Email
+                                    </button>
+                                </div>` : (d.lastRevisionEmailError ? `
+                                <div class="delivery-status failed">
+                                    <div>
+                                        <i class="fa-solid fa-circle-exclamation" style="margin-right:6px;"></i>
+                                        <strong>Last email attempt failed:</strong> ${esc(d.lastRevisionEmailError)}
+                                    </div>
+                                    <button type="button" class="btn btn-outline-blue btn-sm" id="btnResendEmail">
+                                        <i class="fa-solid fa-rotate-right"></i> Retry SendByte
+                                    </button>
+                                </div>` : '')}
+
+                                <div class="notes-label" style="margin-bottom:6px;">
+                                    Personalized Feedback to Fellow
+                                    <span style="font-weight:400;color:var(--text-muted)">(shown on portal &amp; emailed if Revision Requested)</span>
+                                </div>
+
+                                <div class="quick-chips" id="quickChips">
+                                    ${QUICK_FEEDBACK_TEMPLATES.map((t, i) => `
+                                        <button type="button" class="chip-btn" data-chip-idx="${i}">${esc(t.label)}</button>
+                                    `).join('')}
+                                </div>
+
+                                <div class="notes-wrap">
+                                    <textarea class="notes-textarea" id="fellowFeedback" maxlength="2000" style="height:145px;"
+                                        placeholder="Write a clear, personalized message explaining exactly what the fellow should fix, add, or resend before approval..."
+                                        oninput="document.getElementById('feedbackCharCount').textContent=this.value.length+' / 2000'"
+                                    >${existingFeedback}</textarea>
+                                    <span class="char-count" id="feedbackCharCount">${existingFeedback.length} / 2000</span>
+                                </div>
+
+                                <div class="email-toggle-row">
+                                    <label class="email-toggle-label" for="sendRevisionEmailToggle">
+                                        <input type="checkbox" id="sendRevisionEmailToggle" ${rawEmail ? 'checked' : 'disabled'}>
+                                        <span>Send personalized email automatically via SendByte</span>
+                                    </label>
+                                    <span class="email-recipient-pill">
+                                        <i class="fa-regular fa-envelope" style="margin-right:5px;color:var(--primary-green);"></i>
+                                        ${rawEmail ? email : 'No fellow email on record'}
+                                    </span>
+                                </div>
                             </div>
+
+                            <div class="inline-email-alert" id="inlineEmailAlert"></div>
 
                             <div class="decision-actions">
                                 <button class="btn btn-approve" id="btnApprove">
                                     <i class="fa-solid fa-check-circle"></i> Approve Mission
                                 </button>
                                 <button class="btn btn-revision" id="btnRevision">
-                                    <i class="fa-solid fa-rotate-left"></i> Request Revision
+                                    <i class="fa-solid fa-paper-plane"></i> Request Revision &amp; Email Fellow
                                 </button>
+                            </div>
+
+                            <div class="fallback-bar">
+                                <span class="fallback-label">Quick manual options (pre-filled with feedback &amp; direct resubmission link):</span>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnCopyMessage">
+                                    <i class="fa-regular fa-copy"></i> Copy Message
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnOpenMailApp" ${rawEmail ? '' : 'disabled'}>
+                                    <i class="fa-solid fa-envelope-open-text"></i> Open in Email App
+                                </button>
+                                ${status === 'revision_requested' && !d.lastRevisionEmailSentAt && !d.lastRevisionEmailError && rawEmail ? `
+                                <button type="button" class="btn btn-outline-blue btn-sm" id="btnResendEmail">
+                                    <i class="fa-solid fa-paper-plane"></i> Send via SendByte
+                                </button>` : ''}
                             </div>
                         </div>
                     </div>
@@ -955,6 +1234,189 @@
             document.getElementById('btnSaveNotes').addEventListener('click', () => saveNotes(id));
             document.getElementById('btnApprove').addEventListener('click', () => updateStatus(id, 'approved'));
             document.getElementById('btnRevision').addEventListener('click', () => updateStatus(id, 'revision_requested'));
+            document.getElementById('btnCopyMessage').addEventListener('click', copyRevisionMessage);
+            document.getElementById('btnOpenMailApp').addEventListener('click', openEmailClient);
+
+            const resendBtn = document.getElementById('btnResendEmail');
+            if (resendBtn) {
+                resendBtn.addEventListener('click', () => resendRevisionEmailOnly(id));
+            }
+
+            // Update button label dynamically when SendByte toggle changes
+            const emailToggle = document.getElementById('sendRevisionEmailToggle');
+            const revBtn = document.getElementById('btnRevision');
+            if (emailToggle && revBtn) {
+                const syncRevLabel = () => {
+                    revBtn.innerHTML = emailToggle.checked
+                        ? '<i class="fa-solid fa-paper-plane"></i> Request Revision &amp; Email Fellow'
+                        : '<i class="fa-solid fa-rotate-left"></i> Request Revision (Portal Only)';
+                };
+                emailToggle.addEventListener('change', syncRevLabel);
+                syncRevLabel();
+            }
+
+            // Quick-insert feedback chips
+            document.querySelectorAll('#quickChips .chip-btn').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const idx = parseInt(chip.dataset.chipIdx, 10);
+                    const tmpl = QUICK_FEEDBACK_TEMPLATES[idx];
+                    const textarea = document.getElementById('fellowFeedback');
+                    if (!tmpl || !textarea) return;
+                    const existing = textarea.value.trim();
+                    textarea.value = existing ? `${existing}\n- ${tmpl.text}` : `- ${tmpl.text}`;
+                    const counter = document.getElementById('feedbackCharCount');
+                    if (counter) counter.textContent = `${textarea.value.length} / 2000`;
+                    textarea.focus();
+                });
+            });
+        }
+
+        function setInlineEmailAlert(message, type = 'warn') {
+            const box = document.getElementById('inlineEmailAlert');
+            if (!box) return;
+            if (!message) {
+                box.className = 'inline-email-alert';
+                box.innerHTML = '';
+                return;
+            }
+            box.className = `inline-email-alert show ${type}`;
+            box.innerHTML = message;
+        }
+
+        // ── Dispatch SendByte Email via Vercel Serverless Endpoint ──
+        async function dispatchSendByteEmail(id, feedback) {
+            const fellowEmail = (currentMission?.fellowEmail || currentMission?.email || '').trim().toLowerCase();
+            if (!fellowEmail) {
+                return { ok: false, error: 'No email address is recorded for this fellow.' };
+            }
+
+            const idToken = await currentUser.getIdToken();
+            const endpoint = getRevisionEmailEndpoint();
+
+            const resp = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${idToken}`
+                },
+                body: JSON.stringify({
+                    fellowEmail,
+                    fellowName: (currentMission?.fellowName || currentMission?.name || 'Fellow').trim(),
+                    projectTitle: (currentMission?.projectTitle || currentMission?.missionTitle || currentMission?.title || '').trim(),
+                    referenceId: (currentMission?.referenceId || id || '').trim(),
+                    feedback
+                })
+            });
+
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok || !data.ok) {
+                const errMsg = data.error || `Email service returned HTTP ${resp.status}`;
+                await updateDoc(doc(db, "missions", id), {
+                    lastRevisionEmailError: errMsg
+                }).catch(() => { });
+                return { ok: false, error: errMsg, code: data.code || '' };
+            }
+
+            await updateDoc(doc(db, "missions", id), {
+                lastRevisionEmailSentAt: serverTimestamp(),
+                lastRevisionEmailId: String(data.messageId || 'sent'),
+                lastRevisionEmailTo: fellowEmail,
+                lastRevisionEmailBy: currentUser.email || '',
+                lastRevisionEmailError: ''
+            }).catch(() => { });
+
+            return { ok: true, messageId: data.messageId, sentTo: fellowEmail };
+        }
+
+        async function resendRevisionEmailOnly(id) {
+            const feedback = document.getElementById('fellowFeedback')?.value.trim() || currentMission?.revisionFeedback || '';
+            if (!feedback) {
+                showToast('Enter personalized feedback first before sending the email.', 'error');
+                document.getElementById('fellowFeedback')?.focus();
+                return;
+            }
+
+            const btn = document.getElementById('btnResendEmail');
+            const originalHtml = btn ? btn.innerHTML : '';
+            try {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
+                }
+                setInlineEmailAlert('');
+
+                if (feedback !== (currentMission?.revisionFeedback || '').trim()) {
+                    await updateDoc(doc(db, "missions", id), {
+                        revisionFeedback: feedback,
+                        updatedAt: serverTimestamp()
+                    });
+                }
+
+                const result = await dispatchSendByteEmail(id, feedback);
+                if (result.ok) {
+                    showToast(`Revision email sent via SendByte to ${result.sentTo}!`, 'success');
+                    setTimeout(() => window.location.reload(), 1400);
+                } else {
+                    showToast('Could not send via SendByte. See details below.', 'error');
+                    setInlineEmailAlert(
+                        `<strong>SendByte email not sent:</strong> ${esc(result.error)}<br>` +
+                        `You can use <strong>Copy Message</strong> or <strong>Open in Email App</strong> below right away.`,
+                        'warn'
+                    );
+                }
+            } catch (err) {
+                showToast('Email request failed: ' + err.message, 'error');
+                setInlineEmailAlert(
+                    `<strong>Network/Email error:</strong> ${esc(err.message)}<br>` +
+                    `You can still use <strong>Copy Message</strong> or <strong>Open in Email App</strong> below.`,
+                    'warn'
+                );
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                }
+            }
+        }
+
+        async function copyRevisionMessage() {
+            const feedback = document.getElementById('fellowFeedback')?.value.trim() || currentMission?.revisionFeedback || '';
+            if (!feedback) {
+                showToast('Please write your personalized feedback in the box first.', 'error');
+                document.getElementById('fellowFeedback')?.focus();
+                return;
+            }
+            const msg = buildPlainRevisionMessage(currentMission, feedback);
+            try {
+                await navigator.clipboard.writeText(msg);
+                showToast('Personalized message & resubmission link copied!', 'success');
+            } catch (_) {
+                const ta = document.createElement('textarea');
+                ta.value = msg;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('Personalized message & resubmission link copied!', 'success');
+            }
+        }
+
+        function openEmailClient() {
+            const fellowEmail = (currentMission?.fellowEmail || currentMission?.email || '').trim();
+            const feedback = document.getElementById('fellowFeedback')?.value.trim() || currentMission?.revisionFeedback || '';
+            if (!fellowEmail) {
+                showToast('No email address found for this fellow.', 'error');
+                return;
+            }
+            if (!feedback) {
+                showToast('Please write your personalized feedback in the box first.', 'error');
+                document.getElementById('fellowFeedback')?.focus();
+                return;
+            }
+            const projectTitle = (currentMission?.projectTitle || currentMission?.missionTitle || currentMission?.title || 'Your LeadGreen Project').trim();
+            const subject = `Action Required: Revision Requested for Your LeadGreen Project — ${projectTitle}`;
+            const body = buildPlainRevisionMessage(currentMission, feedback);
+            window.location.href = `mailto:${encodeURIComponent(fellowEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
 
         // ── Save Notes ──
@@ -984,6 +1446,7 @@
         async function updateStatus(id, newStatus) {
             const feedback = document.getElementById('fellowFeedback')?.value.trim() || '';
             const note = document.getElementById('adminNotes')?.value || '';
+            const shouldSendEmail = newStatus === 'revision_requested' && !!document.getElementById('sendRevisionEmailToggle')?.checked;
 
             if (newStatus === 'revision_requested') {
                 if (!feedback) {
@@ -993,8 +1456,15 @@
                 }
             }
 
-            const label = newStatus === 'approved' ? 'Approve' : 'Request Revision for';
-            if (!confirm(`Are you sure you want to ${label} this mission?`)) return;
+            const confirmMsg = newStatus === 'approved'
+                ? 'Are you sure you want to Approve this mission?'
+                : (shouldSendEmail
+                    ? `Request revision and send this personalized email to ${currentMission?.fellowEmail || currentMission?.email || 'the fellow'} via SendByte?`
+                    : 'Request revision for this mission (portal update only, no email sent)?');
+            if (!confirm(confirmMsg)) return;
+
+            const actionBtn = document.getElementById(newStatus === 'approved' ? 'btnApprove' : 'btnRevision');
+            const originalBtnHtml = actionBtn ? actionBtn.innerHTML : '';
 
             const payload = {
                 status: newStatus,
@@ -1007,19 +1477,65 @@
 
             if (newStatus === 'revision_requested') {
                 payload.revisionFeedback = feedback;
+                payload.revisionResolved = false;
             }
 
             try {
+                if (actionBtn) {
+                    actionBtn.disabled = true;
+                    actionBtn.innerHTML = newStatus === 'approved'
+                        ? '<i class="fa-solid fa-spinner fa-spin"></i> Approving…'
+                        : (shouldSendEmail
+                            ? '<i class="fa-solid fa-spinner fa-spin"></i> Saving &amp; Emailing…'
+                            : '<i class="fa-solid fa-spinner fa-spin"></i> Saving…');
+                }
+                setInlineEmailAlert('');
+
                 await updateDoc(doc(db, "missions", id), payload);
-                showToast(
-                    newStatus === 'approved'
-                        ? 'Mission approved successfully!'
-                        : 'Revision requested. Fellow will be notified.',
-                    'success'
-                );
-                setTimeout(() => window.location.reload(), 1500);
+
+                if (newStatus === 'approved') {
+                    showToast('Mission approved successfully!', 'success');
+                    setTimeout(() => window.location.reload(), 1400);
+                    return;
+                }
+
+                if (shouldSendEmail) {
+                    try {
+                        const emailResult = await dispatchSendByteEmail(id, feedback);
+                        if (emailResult.ok) {
+                            showToast(`Revision saved & email sent to ${emailResult.sentTo}!`, 'success');
+                            setTimeout(() => window.location.reload(), 1600);
+                            return;
+                        }
+                        showToast('Revision saved on portal, but SendByte email failed.', 'error');
+                        setInlineEmailAlert(
+                            `<strong>Revision status saved on the fellow portal</strong>, but SendByte could not deliver the email: ${esc(emailResult.error)}<br>` +
+                            `Use <strong>Copy Message</strong> or <strong>Open in Email App</strong> below to notify the fellow now, or add <code>SENDBYTE_API_KEY</code> in Vercel Settings and click Retry.`,
+                            'warn'
+                        );
+                    } catch (mailErr) {
+                        showToast('Revision saved on portal, but email request failed.', 'error');
+                        setInlineEmailAlert(
+                            `<strong>Revision status saved on the fellow portal</strong>, but the email request failed: ${esc(mailErr.message)}<br>` +
+                            `You can use <strong>Copy Message</strong> or <strong>Open in Email App</strong> below right away.`,
+                            'warn'
+                        );
+                    }
+                    if (actionBtn) {
+                        actionBtn.disabled = false;
+                        actionBtn.innerHTML = originalBtnHtml;
+                    }
+                    return;
+                }
+
+                showToast('Revision requested and saved to the fellow portal.', 'success');
+                setTimeout(() => window.location.reload(), 1400);
             } catch (err) {
                 showToast('Error updating status: ' + err.message, 'error');
+                if (actionBtn) {
+                    actionBtn.disabled = false;
+                    actionBtn.innerHTML = originalBtnHtml;
+                }
             }
         }
 

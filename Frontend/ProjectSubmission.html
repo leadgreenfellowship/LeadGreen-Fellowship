@@ -25,7 +25,8 @@
     <meta property="og:url" content="https://leadgreenfellowship.com/ProjectSubmission.html">
     <meta property="og:site_name" content="LeadGreen Fellowship">
     <meta property="og:title" content="Submit Project — LeadGreen Fellowship">
-    <meta property="og:description" content="Submit your LeadGreen fellowship project. Share your impact story with photos, plans, and evidence.">
+    <meta property="og:description"
+        content="Submit your LeadGreen fellowship project. Share your impact story with photos, plans, and evidence.">
     <meta property="og:image" content="https://leadgreenfellowship.com/og-image.png">
 
     <!-- Schema.org BreadcrumbList for Sitelinks Hierarchy -->
@@ -53,7 +54,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Canvas Confetti -->
@@ -830,8 +833,11 @@
                 width: 100%;
             }
 
-            input, select, textarea {
-                font-size: 16px !important; /* Prevents auto-zoom on iOS */
+            input,
+            select,
+            textarea {
+                font-size: 16px !important;
+                /* Prevents auto-zoom on iOS */
             }
 
             .toast {
@@ -852,6 +858,7 @@
         }
 
         @media (max-width: 400px) {
+
             .card,
             .verify-card,
             .success-card {
@@ -892,9 +899,13 @@
                 <a href="index.html" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Home</a>
                 <a href="About.html" class="nav-link">About</a>
                 <a href="Fellowspage.html" class="nav-link">Meet Fellows</a>
-                <div class="header-user hidden" id="headerUser" style="display:inline-flex; align-items:center; gap:8px; background:var(--brand-tint, #EAF4EE); padding:4px 12px; border-radius:9999px;">
-                    <div class="avatar-sm" id="headerAvatar" style="width:24px; height:24px; border-radius:50%; background:var(--brand, #0E8549); color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700;">?</div>
-                    <span id="headerName" style="font-size:13px; font-weight:600; color:var(--brand-dark, #0A6337);">Fellow</span>
+                <div class="header-user hidden" id="headerUser"
+                    style="display:inline-flex; align-items:center; gap:8px; background:var(--brand-tint, #EAF4EE); padding:4px 12px; border-radius:9999px;">
+                    <div class="avatar-sm" id="headerAvatar"
+                        style="width:24px; height:24px; border-radius:50%; background:var(--brand, #0E8549); color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700;">
+                        ?</div>
+                    <span id="headerName"
+                        style="font-size:13px; font-weight:600; color:var(--brand-dark, #0A6337);">Fellow</span>
                 </div>
             </div>
         </div>
@@ -908,7 +919,8 @@
                 <span>Fellowship Impact Submission</span>
             </div>
             <h1 class="portal-hero-title">Fellowship Project Submission</h1>
-            <p class="portal-hero-desc">Document and submit your community climate action project. Share your measurable impact, execution details, and photo evidence with the LeadGreen Fellowship Committee.</p>
+            <p class="portal-hero-desc">Document and submit your community climate action project. Share your measurable
+                impact, execution details, and photo evidence with the LeadGreen Fellowship Committee.</p>
         </div>
     </section>
 
@@ -928,8 +940,8 @@
                 </div>
 
                 <div class="verify-input-wrap">
-                    <input type="text" id="verifyName" placeholder="Your Full Name" autocomplete="name"
-                        autofocus style="margin-bottom: 12px;">
+                    <input type="text" id="verifyName" placeholder="Your Full Name" autocomplete="name" autofocus
+                        style="margin-bottom: 12px;">
                     <input type="email" id="verifyEmail" placeholder="your.email@example.com" autocomplete="email">
                 </div>
 
@@ -953,7 +965,7 @@
                             <div style="font-weight:700; font-size:15px; margin-bottom:6px; color:#1E3A8A;">Revision
                                 Requested by Review Team</div>
                             <div id="revisionBannerFeedback"
-                                style="font-size:14px; line-height:1.6; color:#1E40AF; background:#fff; padding:12px 14px; border-radius:8px; border:1px solid #E0E7FF; margin-bottom:8px; font-style:italic;">
+                                style="font-size:14px; line-height:1.6; color:#1E40AF; background:#fff; padding:12px 14px; border-radius:8px; border:1px solid #E0E7FF; margin-bottom:8px; font-style:italic; white-space:pre-line;">
                             </div>
                             <div style="font-size:12px; color:#3B82F6; font-weight:500;">Your previous answers have been
                                 loaded below. Please make the requested updates and submit your revised project.</div>
@@ -1014,21 +1026,87 @@
                         <textarea id="missionDescription"
                             placeholder="Describe the overview of your project — what it is, why it matters, and what you hoped to achieve…"
                             maxlength="1000"></textarea>
-                        <div class="char-ct"><span id="descCount">0</span> / 1000 <span id="descMinHint" style="color:var(--text-light);">(minimum 50 characters)</span></div>
+                        <div class="char-ct"><span id="descCount">0</span> / 1000 <span id="descMinHint"
+                                style="color:var(--text-light);">(minimum 50 characters)</span></div>
                         <span class="error-msg">Please provide a description (at least 50 characters)</span>
                     </div>
 
                     <div class="field-row">
                         <div class="field">
-                            <label for="missionLocation">Location <span class="req">*</span></label>
-                            <input type="text" id="missionLocation" placeholder="City, Country">
-                            <span class="error-msg">Please enter a location</span>
+                            <label for="missionCountry">Country <span class="req">*</span></label>
+                            <select id="missionCountry">
+                                <option value="">Select your country…</option>
+                                <option value="Algeria">Algeria</option>
+                                <option value="Angola">Angola</option>
+                                <option value="Benin">Benin</option>
+                                <option value="Botswana">Botswana</option>
+                                <option value="Burkina Faso">Burkina Faso</option>
+                                <option value="Burundi">Burundi</option>
+                                <option value="Cabo Verde">Cabo Verde</option>
+                                <option value="Cameroon">Cameroon</option>
+                                <option value="Central African Republic">Central African Republic</option>
+                                <option value="Chad">Chad</option>
+                                <option value="Comoros">Comoros</option>
+                                <option value="Congo (Brazzaville)">Congo (Brazzaville)</option>
+                                <option value="Democratic Republic of the Congo">Democratic Republic of the Congo</option>
+                                <option value="Djibouti">Djibouti</option>
+                                <option value="Egypt">Egypt</option>
+                                <option value="Equatorial Guinea">Equatorial Guinea</option>
+                                <option value="Eritrea">Eritrea</option>
+                                <option value="Eswatini">Eswatini</option>
+                                <option value="Ethiopia">Ethiopia</option>
+                                <option value="Gabon">Gabon</option>
+                                <option value="Gambia">Gambia</option>
+                                <option value="Ghana">Ghana</option>
+                                <option value="Guinea">Guinea</option>
+                                <option value="Guinea-Bissau">Guinea-Bissau</option>
+                                <option value="Ivory Coast (Côte d'Ivoire)">Ivory Coast (Côte d'Ivoire)</option>
+                                <option value="Kenya">Kenya</option>
+                                <option value="Lesotho">Lesotho</option>
+                                <option value="Liberia">Liberia</option>
+                                <option value="Libya">Libya</option>
+                                <option value="Madagascar">Madagascar</option>
+                                <option value="Malawi">Malawi</option>
+                                <option value="Mali">Mali</option>
+                                <option value="Mauritania">Mauritania</option>
+                                <option value="Mauritius">Mauritius</option>
+                                <option value="Morocco">Morocco</option>
+                                <option value="Mozambique">Mozambique</option>
+                                <option value="Namibia">Namibia</option>
+                                <option value="Niger">Niger</option>
+                                <option value="Nigeria">Nigeria</option>
+                                <option value="Rwanda">Rwanda</option>
+                                <option value="São Tomé and Príncipe">São Tomé and Príncipe</option>
+                                <option value="Senegal">Senegal</option>
+                                <option value="Seychelles">Seychelles</option>
+                                <option value="Sierra Leone">Sierra Leone</option>
+                                <option value="Somalia">Somalia</option>
+                                <option value="South Africa">South Africa</option>
+                                <option value="South Sudan">South Sudan</option>
+                                <option value="Sudan">Sudan</option>
+                                <option value="Tanzania">Tanzania</option>
+                                <option value="Togo">Togo</option>
+                                <option value="Tunisia">Tunisia</option>
+                                <option value="Uganda">Uganda</option>
+                                <option value="Zambia">Zambia</option>
+                                <option value="Zimbabwe">Zimbabwe</option>
+                                <option value="Other">Other (Specify below)</option>
+                            </select>
+                            <input type="text" id="missionCountryOther" class="hidden" placeholder="Enter your country"
+                                autocomplete="country-name" style="margin-top: 10px;">
+                            <span class="error-msg">Please select or enter your country</span>
                         </div>
                         <div class="field">
-                            <label for="missionDate">Date Carried Out <span class="req">*</span></label>
-                            <input type="date" id="missionDate">
-                            <span class="error-msg">Please select a date</span>
+                            <label for="missionLocation">City / Community Location <span class="req">*</span></label>
+                            <input type="text" id="missionLocation" placeholder="e.g. Lagos, Nairobi, Accra">
+                            <span class="error-msg">Please enter a location</span>
                         </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="missionDate">Date Carried Out <span class="req">*</span></label>
+                        <input type="date" id="missionDate">
+                        <span class="error-msg">Please select a date</span>
                     </div>
 
                     <div class="field">
@@ -1090,7 +1168,8 @@
                     </div>
 
                     <div class="actions">
-                        <button type="button" class="btn btn-outline" onclick="goStep(1)"><i class="fa-solid fa-arrow-left"></i>
+                        <button type="button" class="btn btn-outline" onclick="goStep(1)"><i
+                                class="fa-solid fa-arrow-left"></i>
                             Back</button>
                         <button type="button" class="btn btn-primary" onclick="goStep(3)">Next: Evidence <i
                                 class="fa-solid fa-arrow-right"></i></button>
@@ -1108,9 +1187,11 @@
                             onclick="document.getElementById('photoInput').click()">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                             <div class="uz-title">Tap or click to upload photos</div>
-                            <div class="uz-hint">JPG, PNG, WebP, or iPhone photos — Large photos are auto-optimized — Up to 8 photos</div>
+                            <div class="uz-hint">JPG, PNG, WebP, or iPhone photos — Large photos are auto-optimized — Up
+                                to 8 photos</div>
                         </div>
-                        <input type="file" id="photoInput" accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.webp" multiple class="hidden">
+                        <input type="file" id="photoInput" accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.webp" multiple
+                            class="hidden">
                         <div class="photo-previews" id="photoPreviews"></div>
                         <div class="upload-progress" id="uploadProgress">
                             <div class="bar" id="uploadBar"></div>
@@ -1144,7 +1225,8 @@
                     </div>
 
                     <div class="actions">
-                        <button type="button" class="btn btn-outline" onclick="goStep(2)"><i class="fa-solid fa-arrow-left"></i>
+                        <button type="button" class="btn btn-outline" onclick="goStep(2)"><i
+                                class="fa-solid fa-arrow-left"></i>
                             Back</button>
                         <button type="button" class="btn btn-primary btn-lg" id="submitBtn" onclick="submitMission()">
                             <i class="fa-solid fa-paper-plane"></i> Submit Project
@@ -1170,13 +1252,15 @@
 
             <!-- ═══════ UNDER REVIEW STATUS CARD ═══════ -->
             <div id="inReviewCard" class="card verify-card hidden">
-                <div class="verify-icon" style="background:var(--warning-bg, #FDF9F0); color:var(--warning, #C87808); border: 1px solid var(--border);">
+                <div class="verify-icon"
+                    style="background:var(--warning-bg, #FDF9F0); color:var(--warning, #C87808); border: 1px solid var(--border);">
                     <i class="fa-solid fa-hourglass-half"></i>
                 </div>
                 <h2>Project Under Review</h2>
                 <p id="inReviewDesc">You already have a project submission under review. Our administrative team is
                     currently evaluating your submission.</p>
-                <div class="success-ref" id="inReviewRef" style="background:var(--warning-bg, #FDF9F0); color:var(--warning, #C87808);">REF: —</div>
+                <div class="success-ref" id="inReviewRef"
+                    style="background:var(--warning-bg, #FDF9F0); color:var(--warning, #C87808);">REF: —</div>
                 <div style="margin-top:20px; font-size:13px; color:var(--text-light); line-height:1.6;">
                     Submitted: <strong id="inReviewDate" style="color:var(--text);">—</strong><br>
                     If revisions are requested, you will be able to update your project directly on this portal.
@@ -1194,7 +1278,8 @@
                 <h2 style="color:var(--primary, #0E8549);">Project Approved</h2>
                 <p id="approvedDesc">Congratulations! Your climate action project has been reviewed and officially
                     approved by the LeadGreen Fellowship Committee.</p>
-                <div class="success-ref" id="approvedRef" style="background:var(--primary-light, #EAF4EE); color:var(--primary-dark, #0A6337);">REF: —</div>
+                <div class="success-ref" id="approvedRef"
+                    style="background:var(--primary-light, #EAF4EE); color:var(--primary-dark, #0A6337);">REF: —</div>
                 <p style="font-size:14px; color:var(--text-muted); margin-top:16px;">
                     You have satisfied your fellowship project requirements. Thank you for your leadership in climate
                     action!
@@ -1208,9 +1293,13 @@
     </div>
 
     <!-- ── Unified Official Footer ── -->
-    <footer style="margin-top: auto; background: var(--bg-card, #FFFFFF); padding: 36px 32px 24px; text-align: center; font-size: 12.5px; color: var(--text-light, #6D8275); line-height: 1.7;">
+    <footer
+        style="margin-top: auto; background: var(--bg-card, #FFFFFF); padding: 36px 32px 24px; text-align: center; font-size: 12.5px; color: var(--text-light, #6D8275); line-height: 1.7;">
         <p>&copy; 2024–2026 LeadGreen Fellowship Initiative. Conferred by the Academic & Advisory Council.</p>
-        <p>Championing youth-led environmental leadership and community resilience across Africa. Need support? <a href="mailto:support@leadgreenfellowship.com" style="color: var(--primary, #0E8549); text-decoration: none; font-weight: 600;">Contact Fellow Support</a></p>
+        <p>Championing youth-led environmental leadership and community resilience across Africa. Need support? <a
+                href="mailto:support@leadgreenfellowship.com"
+                style="color: var(--primary, #0E8549); text-decoration: none; font-weight: 600;">Contact Fellow
+                Support</a></p>
     </footer>
 
     <!-- ── Toast ── -->
@@ -1265,7 +1354,7 @@
         let isSubmitting = false;
 
         const DRAFT_FIELDS = [
-            'missionTitle', 'climateArea', 'missionDescription', 'missionLocation',
+            'missionTitle', 'climateArea', 'missionDescription', 'missionCountry', 'missionCountryOther', 'missionLocation',
             'missionDate', 'missionGoal', 'missionImpact', 'activities',
             'beneficiaries', 'teamSize', 'videoLink', 'additionalNotes'
         ];
@@ -1302,7 +1391,7 @@
                     if (el) payload[id] = el.value;
                 });
                 localStorage.setItem(key, JSON.stringify(payload));
-            } catch (_) {}
+            } catch (_) { }
         }
 
         function restoreDraft() {
@@ -1321,16 +1410,17 @@
                     }
                 });
                 updateCharCounters();
+                syncCountryOtherVisibility();
                 if (restoredAny) {
                     showToast('Restored your saved draft progress.');
                 }
-            } catch (_) {}
+            } catch (_) { }
         }
 
         function clearDraft() {
             const key = getDraftKey();
             if (!key) return;
-            try { localStorage.removeItem(key); } catch (_) {}
+            try { localStorage.removeItem(key); } catch (_) { }
         }
 
         function setStepAlert(step, msg) {
@@ -1469,6 +1559,7 @@
                         document.getElementById('missionTitle').value = existingMission.projectTitle || existingMission.missionTitle || existingMission.title || '';
                         document.getElementById('climateArea').value = existingMission.climateArea || existingMission.actionArea || '';
                         document.getElementById('missionDescription').value = existingMission.projectDescription || existingMission.missionDescription || existingMission.description || '';
+                        setCountryValue(existingMission.country || existingMission.fellowCountry || existingMission.projectCountry || '');
                         document.getElementById('missionLocation').value = existingMission.location || existingMission.targetLocation || '';
                         document.getElementById('missionDate').value = existingMission.projectDate || existingMission.missionDate || existingMission.startDate || '';
                         document.getElementById('missionGoal').value = existingMission.projectGoal || existingMission.mainGoal || existingMission.goal || '';
@@ -1531,7 +1622,6 @@
             if (step > currentStep) {
                 if (!validateStep(currentStep)) return;
             }
-            hideToast();
             saveDraft();
             currentStep = step;
 
@@ -1589,7 +1679,8 @@
                 if (!document.getElementById('climateArea').value) failField('climateArea', 'Climate Focus Area');
                 const descLen = (document.getElementById('missionDescription').value || '').trim().length;
                 if (descLen < 50) failField('missionDescription', `Project Description (needs at least 50 characters, currently ${descLen})`);
-                if (!valText('missionLocation')) failField('missionLocation', 'Location');
+                if (!getCountryValue()) failField('missionCountry', 'Country');
+                if (!valText('missionLocation')) failField('missionLocation', 'City / Community Location');
                 if (!valText('missionDate')) failField('missionDate', 'Date Carried Out');
                 if (!valText('missionGoal')) failField('missionGoal', 'Main Goal');
                 if (!valText('missionImpact')) failField('missionImpact', 'Who did you impact?');
@@ -1673,14 +1764,14 @@
                 let source = null;
                 let width = 0;
                 let height = 0;
-                let cleanup = () => {};
+                let cleanup = () => { };
 
                 if (typeof createImageBitmap === 'function') {
                     try {
                         source = await createImageBitmap(file);
                         width = source.width;
                         height = source.height;
-                        cleanup = () => { try { source.close(); } catch (_) {} };
+                        cleanup = () => { try { source.close(); } catch (_) { } };
                     } catch (_) {
                         source = null;
                     }
@@ -1854,7 +1945,7 @@
         window.removePhoto = function (idx) {
             const removed = photoEntries.splice(idx, 1)[0];
             if (removed && removed.previewUrl) {
-                try { URL.revokeObjectURL(removed.previewUrl); } catch (_) {}
+                try { URL.revokeObjectURL(removed.previewUrl); } catch (_) { }
             }
             renderPhotoPreviews();
         };
@@ -1898,7 +1989,7 @@
                             if (errRes.error && errRes.error.message) {
                                 errMsg = errRes.error.message;
                             }
-                        } catch (_) {}
+                        } catch (_) { }
                         const retryable = xhr.status >= 500 || xhr.status === 429 || xhr.status === 408;
                         reject({ message: errMsg, retryable });
                     }
@@ -2007,6 +2098,7 @@
                 const titleVal = document.getElementById('missionTitle').value.trim();
                 const climateVal = document.getElementById('climateArea').value;
                 const descVal = document.getElementById('missionDescription').value.trim();
+                const countryVal = getCountryValue();
                 const locVal = document.getElementById('missionLocation').value.trim();
                 const dateVal = document.getElementById('missionDate').value;
                 const goalVal = document.getElementById('missionGoal').value.trim();
@@ -2023,6 +2115,8 @@
                     name: fellowName,
                     fellowEmail: email,
                     email: email,
+                    country: countryVal,
+                    fellowCountry: countryVal,
                     cohort: cohortVal,
 
                     // Step 1 — Details (Full Dual Schema: Project & Mission keys)
@@ -2034,6 +2128,7 @@
                     projectDescription: descVal,
                     missionDescription: descVal,
                     description: descVal,
+                    projectCountry: countryVal,
                     location: locVal,
                     targetLocation: locVal,
                     projectDate: dateVal,
@@ -2140,6 +2235,60 @@
         }
 
         // ═══════════════════════════════════════════
+        // Country Helper ("Other" Toggle + Standardized Value)
+        // ═══════════════════════════════════════════
+        function syncCountryOtherVisibility() {
+            const sel = document.getElementById('missionCountry');
+            const other = document.getElementById('missionCountryOther');
+            if (!sel || !other) return;
+            const isOther = sel.value === 'Other';
+            other.classList.toggle('hidden', !isOther);
+        }
+
+        function getCountryValue() {
+            const sel = document.getElementById('missionCountry');
+            const other = document.getElementById('missionCountryOther');
+            if (!sel) return '';
+            if (sel.value === 'Other') {
+                return (other && other.value) ? other.value.trim() : '';
+            }
+            return (sel.value || '').trim();
+        }
+
+        function setCountryValue(val) {
+            const sel = document.getElementById('missionCountry');
+            const other = document.getElementById('missionCountryOther');
+            if (!sel) return;
+            const clean = (val || '').trim();
+            if (!clean) {
+                sel.value = '';
+                if (other) other.value = '';
+                syncCountryOtherVisibility();
+                return;
+            }
+            const match = Array.from(sel.options).find(opt => opt.value.toLowerCase() === clean.toLowerCase());
+            if (match && match.value !== 'Other') {
+                sel.value = match.value;
+                if (other) other.value = '';
+            } else {
+                sel.value = 'Other';
+                if (other) other.value = clean;
+            }
+            syncCountryOtherVisibility();
+        }
+
+        const missionCountryEl = document.getElementById('missionCountry');
+        if (missionCountryEl) {
+            missionCountryEl.addEventListener('change', () => {
+                syncCountryOtherVisibility();
+                if (missionCountryEl.value === 'Other') {
+                    const otherEl = document.getElementById('missionCountryOther');
+                    if (otherEl) otherEl.focus();
+                }
+            });
+        }
+
+        // ═══════════════════════════════════════════
         // Live Character Counters, Error Clearing & Draft Auto-Save
         // ═══════════════════════════════════════════
         function updateCharCounters() {
@@ -2178,7 +2327,7 @@
         });
 
         // ═══════════════════════════════════════════
-        // Enter key on verify input
+        // Enter key on verify input + Direct Email Deep-Link Auto-Load
         // ═══════════════════════════════════════════
         document.getElementById('verifyEmail').addEventListener('keydown', (e) => {
             if (e.key === 'Enter') verifyFellow();
@@ -2186,6 +2335,24 @@
         document.getElementById('verifyName').addEventListener('keydown', (e) => {
             if (e.key === 'Enter') document.getElementById('verifyEmail').focus();
         });
+
+        (function initDeepLinkPrefill() {
+            const params = new URLSearchParams(window.location.search);
+            const paramEmail = (params.get('email') || '').trim();
+            const paramName = (params.get('name') || '').trim();
+            if (!paramEmail) return;
+
+            const emailEl = document.getElementById('verifyEmail');
+            const nameEl = document.getElementById('verifyName');
+            if (emailEl) emailEl.value = paramEmail;
+            if (nameEl && paramName) nameEl.value = paramName;
+
+            if (paramName && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(paramEmail)) {
+                setTimeout(() => verifyFellow(), 150);
+            } else if (nameEl && !paramName) {
+                nameEl.focus();
+            }
+        })();
 
         // ═══════════════════════════════════════════
         // Helpers
@@ -2195,11 +2362,6 @@
         }
 
         let toastTimer = null;
-        function hideToast() {
-            if (toastTimer) clearTimeout(toastTimer);
-            const toast = document.getElementById('toast');
-            if (toast) toast.classList.remove('show');
-        }
         function showToast(msg, isError = false) {
             const toast = document.getElementById('toast');
             const text = document.getElementById('toastText');
