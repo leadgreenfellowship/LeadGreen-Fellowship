@@ -69,15 +69,34 @@
     <!-- Early global delegators to prevent ReferenceError before async module loads -->
     <script>
         window._pendingVerify = false;
+        window._portalModuleReady = false;
+        window._initWatchdog = null;
         function verifyFellow() {
             if (typeof window._verifyFellow === 'function') {
                 window._verifyFellow();
             } else {
                 window._pendingVerify = true;
-                const btn = document.getElementById('verifyBtn');
+                var btn = document.getElementById('verifyBtn');
                 if (btn) {
                     btn.disabled = true;
                     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Initializing…';
+                }
+                if (!window._initWatchdog) {
+                    window._initWatchdog = setTimeout(function () {
+                        if (!window._portalModuleReady) {
+                            window._pendingVerify = false;
+                            if (btn) {
+                                btn.disabled = false;
+                                btn.innerHTML = 'Continue <i class="fa-solid fa-arrow-right"></i>';
+                            }
+                            var alertEl = document.getElementById('verifyAlert');
+                            var alertText = document.getElementById('verifyAlertText');
+                            if (alertEl && alertText) {
+                                alertText.textContent = 'The submission portal is taking too long to initialize on your connection or browser. Please refresh the page or open this link in Chrome or Safari (not inside WhatsApp/Facebook).';
+                                alertEl.classList.remove('hidden');
+                            }
+                        }
+                    }, 10000);
                 }
             }
         }
@@ -780,6 +799,20 @@
             display: none !important;
         }
 
+        /* Accessible visually-hidden file input (never display:none so iOS/WhatsApp/Android WebViews open picker reliably) */
+        .sr-file-input {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+            opacity: 0.001 !important;
+        }
+
         /* ── Responsive ── */
         @media (max-width: 820px) {
             .portal-hero {
@@ -1048,7 +1081,8 @@
                                 <option value="Chad">Chad</option>
                                 <option value="Comoros">Comoros</option>
                                 <option value="Congo (Brazzaville)">Congo (Brazzaville)</option>
-                                <option value="Democratic Republic of the Congo">Democratic Republic of the Congo</option>
+                                <option value="Democratic Republic of the Congo">Democratic Republic of the Congo
+                                </option>
                                 <option value="Djibouti">Djibouti</option>
                                 <option value="Egypt">Egypt</option>
                                 <option value="Equatorial Guinea">Equatorial Guinea</option>
@@ -1106,6 +1140,7 @@
                     <div class="field">
                         <label for="missionDate">Date Carried Out <span class="req">*</span></label>
                         <input type="date" id="missionDate">
+                        <span class="hint">Tap the field to choose the date you carried out your project</span>
                         <span class="error-msg">Please select a date</span>
                     </div>
 
@@ -1181,17 +1216,14 @@
                     <h2 class="card-title">Upload Evidence</h2>
                     <p class="card-subtitle">Add photos and videos that prove the implementation of your project.</p>
 
-                    <div class="field">
-                        <label>Project Photos <span class="req">*</span></label>
-                        <div class="upload-zone" id="uploadZone"
-                            onclick="document.getElementById('photoInput').click()">
+                    <div class="field" style="position:relative;">
+                        <label for="photoInput">Project Photos <span class="req">*</span></label>
+                        <label class="upload-zone" id="uploadZone" for="photoInput" style="display:block;">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <div class="uz-title">Tap or click to upload photos</div>
-                            <div class="uz-hint">JPG, PNG, WebP, or iPhone photos — Large photos are auto-optimized — Up
-                                to 8 photos</div>
-                        </div>
-                        <input type="file" id="photoInput" accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.webp" multiple
-                            class="hidden">
+                            <div class="uz-title">Tap or click to choose photos</div>
+                            <div class="uz-hint">JPG, PNG, WebP, or phone camera photos — Large photos are auto-optimized — Up to 8 photos</div>
+                        </label>
+                        <input type="file" id="photoInput" accept="image/*" multiple class="sr-file-input">
                         <div class="photo-previews" id="photoPreviews"></div>
                         <div class="upload-progress" id="uploadProgress">
                             <div class="bar" id="uploadBar"></div>
@@ -1326,13 +1358,16 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        // Auto-detect long-polling prevents Firestore hangs/offline errors on mobile carriers & restricted proxies
+        // Force long-polling avoids 20-30s WebChannel stalls on African mobile carriers, CGNAT, and in-app browsers
         let db;
         try {
-            db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+            db = initializeFirestore(app, { experimentalForceLongPolling: true });
         } catch (_) {
             db = getFirestore(app);
         }
+
+        const FIRESTORE_REST_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+        const FIRESTORE_TIMEOUT_MS = 15000;
 
         // ── Cloudinary Config (Unsigned Upload Preset for Project Evidence Photos) ──
         const CLOUDINARY_CLOUD_NAME = "evtfcuco";
@@ -1342,7 +1377,7 @@
         const MAX_RAW_PHOTO_BYTES = 25 * 1024 * 1024;       // Accept modern smartphone photos up to 25 MB
         const MAX_UNCOMPRESSED_FALLBACK = 9.5 * 1024 * 1024; // Cloudinary unsigned 10 MB limit for raw fallback
         const TARGET_MAX_DIMENSION = 1600;                   // Resize large camera photos cleanly for fast mobile uploads
-        const IMAGE_EXT_REGEX = /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i;
+        const NON_IMAGE_EXT_REGEX = /\.(mp4|mov|m4v|avi|mkv|webm|3gp|pdf|docx?|xlsx?|pptx?|csv|txt|zip|rar|7z|mp3|wav|m4a|aac|exe|apk)$/i;
 
         // ── STATE ──
         let currentStep = 0;
@@ -1360,6 +1395,11 @@
         ];
 
         // ── Expose functions globally ──
+        window._portalModuleReady = true;
+        if (window._initWatchdog) {
+            clearTimeout(window._initWatchdog);
+            window._initWatchdog = null;
+        }
         window.verifyFellow = verifyFellow;
         window._verifyFellow = verifyFellow;
         window.goStep = goStep;
@@ -1371,6 +1411,155 @@
         if (window._pendingVerify) {
             window._pendingVerify = false;
             verifyFellow();
+        }
+
+        // ═══════════════════════════════════════════
+        // Resilient Timeout & Firestore HTTPS REST Fallback
+        // (Guarantees lookup & submission succeed even when mobile carriers block WebChannel/SDK)
+        // ═══════════════════════════════════════════
+        function withTimeout(promise, ms, label) {
+            return new Promise((resolve, reject) => {
+                const timer = setTimeout(() => reject(new Error(`${label || 'Operation'} timed out`)), ms);
+                Promise.resolve(promise).then(
+                    (val) => { clearTimeout(timer); resolve(val); },
+                    (err) => { clearTimeout(timer); reject(err); }
+                );
+            });
+        }
+
+        function fetchWithTimeout(url, options, ms = 15000) {
+            if (typeof AbortController === 'function') {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), ms);
+                return fetch(url, { ...options, signal: ctrl.signal }).finally(() => clearTimeout(timer));
+            }
+            return withTimeout(fetch(url, options), ms, 'Network request');
+        }
+
+        function fromFirestoreRestValue(v) {
+            if (!v || typeof v !== 'object') return null;
+            if ('stringValue' in v) return v.stringValue;
+            if ('integerValue' in v) return parseInt(v.integerValue, 10);
+            if ('doubleValue' in v) return Number(v.doubleValue);
+            if ('booleanValue' in v) return Boolean(v.booleanValue);
+            if ('nullValue' in v) return null;
+            if ('timestampValue' in v) {
+                const iso = v.timestampValue;
+                const ms = Date.parse(iso) || 0;
+                return { toDate: () => new Date(ms), toMillis: () => ms };
+            }
+            if ('arrayValue' in v) {
+                return Array.isArray(v.arrayValue.values) ? v.arrayValue.values.map(fromFirestoreRestValue) : [];
+            }
+            if ('mapValue' in v) {
+                const obj = {};
+                const fields = v.mapValue.fields || {};
+                Object.keys(fields).forEach(k => { obj[k] = fromFirestoreRestValue(fields[k]); });
+                return obj;
+            }
+            return null;
+        }
+
+        function toFirestoreRestValue(val) {
+            if (val === null || val === undefined) return { nullValue: null };
+            if (typeof val === 'string') return { stringValue: val };
+            if (typeof val === 'boolean') return { booleanValue: val };
+            if (typeof val === 'number') {
+                return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
+            }
+            if (val instanceof Date || Object.prototype.toString.call(val) === '[object Date]') return { timestampValue: val.toISOString() };
+            if (Array.isArray(val)) {
+                return { arrayValue: { values: val.map(toFirestoreRestValue) } };
+            }
+            if (typeof val === 'object') {
+                const fields = {};
+                Object.keys(val).forEach(k => {
+                    if (val[k] !== undefined) fields[k] = toFirestoreRestValue(val[k]);
+                });
+                return { mapValue: { fields } };
+            }
+            return { stringValue: String(val) };
+        }
+
+        async function restFindMissionsByEmail(email) {
+            async function runFieldQuery(fieldName) {
+                const resp = await fetchWithTimeout(`${FIRESTORE_REST_BASE}:runQuery`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        structuredQuery: {
+                            from: [{ collectionId: 'missions' }],
+                            where: {
+                                fieldFilter: {
+                                    field: { fieldPath: fieldName },
+                                    op: 'EQUAL',
+                                    value: { stringValue: email }
+                                }
+                            },
+                            limit: 20
+                        }
+                    })
+                }, FIRESTORE_TIMEOUT_MS);
+                if (!resp.ok) throw new Error(`Lookup HTTP ${resp.status}`);
+                const rows = await resp.json();
+                const docs = [];
+                if (Array.isArray(rows)) {
+                    rows.forEach(row => {
+                        if (row && row.document && row.document.fields) {
+                            const data = {};
+                            Object.keys(row.document.fields).forEach(k => {
+                                data[k] = fromFirestoreRestValue(row.document.fields[k]);
+                            });
+                            const docId = (row.document.name || '').split('/').pop();
+                            docs.push({ id: docId, ...data });
+                        }
+                    });
+                }
+                return docs;
+            }
+
+            let found = await runFieldQuery('fellowEmail');
+            if (found.length === 0) {
+                found = await runFieldQuery('email');
+            }
+            return found;
+        }
+
+        async function restSaveMission(plainData, existingDocId) {
+            const fields = {};
+            const maskParams = [];
+            Object.keys(plainData).forEach(k => {
+                if (plainData[k] !== undefined) {
+                    fields[k] = toFirestoreRestValue(plainData[k]);
+                    maskParams.push(`updateMask.fieldPaths=${encodeURIComponent(k)}`);
+                }
+            });
+
+            if (existingDocId) {
+                const url = `${FIRESTORE_REST_BASE}/missions/${encodeURIComponent(existingDocId)}?${maskParams.join('&')}`;
+                const resp = await fetchWithTimeout(url, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fields })
+                }, FIRESTORE_TIMEOUT_MS);
+                if (!resp.ok) {
+                    const errTxt = await resp.text().catch(() => '');
+                    throw new Error(`Save update failed (HTTP ${resp.status})${errTxt ? ': ' + errTxt.slice(0, 120) : ''}`);
+                }
+                return true;
+            } else {
+                const url = `${FIRESTORE_REST_BASE}/missions`;
+                const resp = await fetchWithTimeout(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fields })
+                }, FIRESTORE_TIMEOUT_MS);
+                if (!resp.ok) {
+                    const errTxt = await resp.text().catch(() => '');
+                    throw new Error(`Save failed (HTTP ${resp.status})${errTxt ? ': ' + errTxt.slice(0, 120) : ''}`);
+                }
+                return true;
+            }
         }
 
         // ═══════════════════════════════════════════
@@ -1498,26 +1687,30 @@
                 document.getElementById('headerName').textContent = name;
                 document.getElementById('headerAvatar').textContent = getInitials(name);
 
-                // Check existing project submissions for this email (with resilient retry)
+                // Remember fellow identity in localStorage so low-RAM mobile tab reloads don't lose their place
+                try {
+                    localStorage.setItem('leadgreen_last_fellow', JSON.stringify({ name, email }));
+                } catch (_) { }
+
+                // Check existing project submissions (SDK with 12s timeout -> automatic HTTPS REST fallback)
                 const missionsRef = collection(db, "missions");
-                let msnap = null;
+                let missionsList = [];
                 try {
                     const mq = query(missionsRef, where("fellowEmail", "==", email));
-                    msnap = await getDocs(mq);
+                    let msnap = await withTimeout(getDocs(mq), 12000, 'Mission lookup');
                     if (msnap.empty) {
                         const mq2 = query(missionsRef, where("email", "==", email));
-                        msnap = await getDocs(mq2);
+                        msnap = await withTimeout(getDocs(mq2), 12000, 'Mission lookup');
                     }
-                } catch (queryErr) {
-                    console.warn('Initial lookup retry:', queryErr);
-                    await sleep(1200);
-                    const mq = query(missionsRef, where("fellowEmail", "==", email));
-                    msnap = await getDocs(mq);
+                    if (msnap && !msnap.empty) {
+                        missionsList = msnap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    }
+                } catch (sdkErr) {
+                    console.warn('Firestore SDK lookup slow/failed, using HTTPS REST fallback:', sdkErr);
+                    missionsList = await restFindMissionsByEmail(email);
                 }
 
-                if (msnap && !msnap.empty) {
-                    // Find the most recent submission
-                    const missionsList = msnap.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (missionsList.length > 0) {
                     missionsList.sort((a, b) => {
                         const timeA = a.submittedAt?.toMillis ? a.submittedAt.toMillis() : (a.createdAt?.toMillis ? a.createdAt.toMillis() : 0);
                         const timeB = b.submittedAt?.toMillis ? b.submittedAt.toMillis() : (b.createdAt?.toMillis ? b.createdAt.toMillis() : 0);
@@ -1746,8 +1939,34 @@
         // ═══════════════════════════════════════════
         function isImageFile(file) {
             if (!file) return false;
-            if (file.type && file.type.startsWith('image/')) return true;
-            return IMAGE_EXT_REGEX.test(file.name || '');
+            const type = (file.type || '').toLowerCase();
+            const name = (file.name || '').toLowerCase();
+            if (type.startsWith('image/')) return true;
+            // Reject clearly non-image MIME types or document/video extensions
+            if (type && !type.startsWith('image/') && type !== 'application/octet-stream') return false;
+            if (NON_IMAGE_EXT_REGEX.test(name)) return false;
+            // Accept Android 13/14 Photo Picker / Google Photos files that arrive with empty MIME & no file extension
+            return true;
+        }
+
+        function dataUrlToBlob(dataUrl) {
+            const parts = dataUrl.split(',');
+            const mimeMatch = parts[0].match(/:(.*?);/);
+            const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+            const binary = atob(parts[1]);
+            const len = binary.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+            return new Blob([bytes], { type: mime });
+        }
+
+        function blobToNamedFile(blob, filename) {
+            try {
+                return new File([blob], filename, { type: 'image/jpeg', lastModified: Date.now() });
+            } catch (_) {
+                blob.name = filename;
+                return blob;
+            }
         }
 
         async function compressImageFile(file) {
@@ -1760,7 +1979,7 @@
                 return file;
             }
 
-            try {
+            const doCompress = async () => {
                 let source = null;
                 let width = 0;
                 let height = 0;
@@ -1768,7 +1987,7 @@
 
                 if (typeof createImageBitmap === 'function') {
                     try {
-                        source = await createImageBitmap(file);
+                        source = await withTimeout(createImageBitmap(file), 6000, 'Image bitmap decode');
                         width = source.width;
                         height = source.height;
                         cleanup = () => { try { source.close(); } catch (_) { } };
@@ -1780,12 +1999,12 @@
                 if (!source) {
                     const objUrl = URL.createObjectURL(file);
                     cleanup = () => URL.revokeObjectURL(objUrl);
-                    source = await new Promise((resolve, reject) => {
+                    source = await withTimeout(new Promise((resolve, reject) => {
                         const img = new Image();
                         img.onload = () => resolve(img);
                         img.onerror = () => reject(new Error('Image decode unavailable'));
                         img.src = objUrl;
-                    });
+                    }), 8000, 'Image load');
                     width = source.naturalWidth || source.width;
                     height = source.naturalHeight || source.height;
                 }
@@ -1807,27 +2026,58 @@
                 canvas.width = targetW;
                 canvas.height = targetH;
                 const ctx = canvas.getContext('2d');
+                if (!ctx) {
+                    cleanup();
+                    return file;
+                }
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(0, 0, targetW, targetH);
                 ctx.drawImage(source, 0, 0, targetW, targetH);
                 cleanup();
 
-                const toBlob = (quality) => new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
-                let blob = await toBlob(0.82);
+                const toBlobSafe = (quality) => new Promise((res) => {
+                    const timer = setTimeout(() => res(null), 5000);
+                    if (typeof canvas.toBlob === 'function') {
+                        try {
+                            canvas.toBlob((b) => { clearTimeout(timer); res(b); }, 'image/jpeg', quality);
+                        } catch (_) {
+                            clearTimeout(timer);
+                            res(null);
+                        }
+                    } else {
+                        clearTimeout(timer);
+                        res(null);
+                    }
+                });
+
+                let blob = await toBlobSafe(0.82);
                 if (blob && blob.size > 1.6 * 1024 * 1024) {
-                    blob = await toBlob(0.68);
+                    blob = await toBlobSafe(0.68) || blob;
+                }
+                if (!blob) {
+                    try {
+                        blob = dataUrlToBlob(canvas.toDataURL('image/jpeg', 0.78));
+                    } catch (_) {
+                        blob = null;
+                    }
                 }
 
+                // Free GPU/RAM memory immediately (prevents Safari/Android crashes on 6-8 photos)
+                canvas.width = 0;
+                canvas.height = 0;
+
                 if (!blob) return file;
-                // Keep original if compression somehow made a small file larger
                 if (blob.size >= file.size && file.size <= MAX_UNCOMPRESSED_FALLBACK) {
                     return file;
                 }
 
                 const safeBase = (file.name || 'photo').replace(/\.[^.]+$/, '');
-                return new File([blob], `${safeBase}.jpg`, { type: 'image/jpeg', lastModified: Date.now() });
+                return blobToNamedFile(blob, `${safeBase}.jpg`);
+            };
+
+            try {
+                return await withTimeout(doCompress(), 12000, 'Photo optimization');
             } catch (decodeErr) {
-                // Non-canvas-decodable format (e.g. raw HEIC on Chrome/Android) — Cloudinary accepts up to 10 MB directly
                 console.warn('Client compression skipped, using original file:', decodeErr);
                 return file;
             }
@@ -1955,7 +2205,7 @@
         // ═══════════════════════════════════════════
         function uploadPhotoOnce(file, missionId, onProgress) {
             const formData = new FormData();
-            formData.append('file', file);
+            formData.append('file', file, file.name || 'project_photo.jpg');
             formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
             formData.append('folder', `leadgreen/projects/${missionId}`);
 
@@ -1990,7 +2240,7 @@
                                 errMsg = errRes.error.message;
                             }
                         } catch (_) { }
-                        const retryable = xhr.status >= 500 || xhr.status === 429 || xhr.status === 408;
+                        const retryable = xhr.status >= 500 || xhr.status === 429 || xhr.status === 408 || xhr.status === 0;
                         reject({ message: errMsg, retryable });
                     }
                 };
@@ -2160,37 +2410,64 @@
                     adminNotes: existingMission ? (existingMission.adminNote || existingMission.adminNotes || '') : '',
                 };
 
-                const saveToFirestore = async () => {
+                const nowDate = new Date();
+                let revisionHistoryArr = null;
+                if (existingMission && existingMission.revisionFeedback) {
+                    const prevFeedback = existingMission.revisionFeedback;
+                    const prevHist = Array.isArray(existingMission.revisionHistory)
+                        ? [...existingMission.revisionHistory]
+                        : (existingMission.revisionHistory ? [existingMission.revisionHistory] : []);
+                    if (!prevHist.includes(prevFeedback)) {
+                        prevHist.push(prevFeedback);
+                    }
+                    revisionHistoryArr = prevHist;
+                }
+
+                const saveViaSdk = async () => {
+                    const sdkPayload = { ...missionData };
                     if (existingMission) {
-                        missionData.resubmittedAt = serverTimestamp();
-                        missionData.updatedAt = serverTimestamp();
-                        missionData.revisionResolved = true;
-                        if (existingMission.revisionFeedback) {
-                            const prevFeedback = existingMission.revisionFeedback;
-                            const prevHist = Array.isArray(existingMission.revisionHistory)
-                                ? [...existingMission.revisionHistory]
-                                : (existingMission.revisionHistory ? [existingMission.revisionHistory] : []);
-                            if (!prevHist.includes(prevFeedback)) {
-                                prevHist.push(prevFeedback);
-                            }
-                            missionData.revisionHistory = prevHist;
-                        }
-                        await updateDoc(doc(db, "missions", existingMission.id), missionData);
+                        sdkPayload.resubmittedAt = serverTimestamp();
+                        sdkPayload.updatedAt = serverTimestamp();
+                        sdkPayload.revisionResolved = true;
+                        if (revisionHistoryArr) sdkPayload.revisionHistory = revisionHistoryArr;
+                        await withTimeout(updateDoc(doc(db, "missions", existingMission.id), sdkPayload), FIRESTORE_TIMEOUT_MS, 'Save revision');
                     } else {
-                        missionData.submittedAt = serverTimestamp();
-                        missionData.createdAt = serverTimestamp();
-                        missionData.referenceId = targetRefId;
-                        await addDoc(collection(db, "missions"), missionData);
+                        sdkPayload.submittedAt = serverTimestamp();
+                        sdkPayload.createdAt = serverTimestamp();
+                        sdkPayload.referenceId = targetRefId;
+                        await withTimeout(addDoc(collection(db, "missions"), sdkPayload), FIRESTORE_TIMEOUT_MS, 'Save submission');
                     }
                 };
 
-                // Retry Firestore write once on transient mobile connection drop
+                const saveViaRest = async () => {
+                    const restPayload = { ...missionData };
+                    if (existingMission) {
+                        restPayload.resubmittedAt = nowDate;
+                        restPayload.updatedAt = nowDate;
+                        restPayload.revisionResolved = true;
+                        if (revisionHistoryArr) restPayload.revisionHistory = revisionHistoryArr;
+                        await restSaveMission(restPayload, existingMission.id);
+                    } else {
+                        restPayload.submittedAt = nowDate;
+                        restPayload.createdAt = nowDate;
+                        restPayload.referenceId = targetRefId;
+                        await restSaveMission(restPayload, null);
+                    }
+                };
+
+                // Primary: Firestore SDK (15s timeout). Fallback: Direct HTTPS REST API (immune to carrier WebChannel drops)
                 try {
-                    await saveToFirestore();
-                } catch (fsErr) {
-                    console.warn('Firestore write retry:', fsErr);
-                    await sleep(1500);
-                    await saveToFirestore();
+                    await saveViaSdk();
+                } catch (sdkErr) {
+                    console.warn('Firestore SDK write failed/timed out, switching to HTTPS REST fallback:', sdkErr);
+                    setUploadStatus('Finalizing submission over backup connection…');
+                    try {
+                        await saveViaRest();
+                    } catch (restErr) {
+                        console.warn('First REST attempt failed, retrying once:', restErr);
+                        await sleep(1500);
+                        await saveViaRest();
+                    }
                 }
 
                 clearDraft();
@@ -2340,18 +2617,30 @@
             const params = new URLSearchParams(window.location.search);
             const paramEmail = (params.get('email') || '').trim();
             const paramName = (params.get('name') || '').trim();
-            if (!paramEmail) return;
-
             const emailEl = document.getElementById('verifyEmail');
             const nameEl = document.getElementById('verifyName');
-            if (emailEl) emailEl.value = paramEmail;
-            if (nameEl && paramName) nameEl.value = paramName;
 
-            if (paramName && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(paramEmail)) {
-                setTimeout(() => verifyFellow(), 150);
-            } else if (nameEl && !paramName) {
-                nameEl.focus();
+            if (paramEmail) {
+                if (emailEl) emailEl.value = paramEmail;
+                if (nameEl && paramName) nameEl.value = paramName;
+                if (paramName && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(paramEmail)) {
+                    setTimeout(() => verifyFellow(), 150);
+                } else if (nameEl && !paramName) {
+                    nameEl.focus();
+                }
+                return;
             }
+
+            // Pre-fill last used Name & Email if Android/iOS reloaded the browser tab while picking photos
+            try {
+                const saved = JSON.parse(localStorage.getItem('leadgreen_last_fellow') || 'null');
+                if (saved && saved.email && emailEl && !emailEl.value) {
+                    emailEl.value = saved.email;
+                }
+                if (saved && saved.name && nameEl && !nameEl.value) {
+                    nameEl.value = saved.name;
+                }
+            } catch (_) { }
         })();
 
         // ═══════════════════════════════════════════
