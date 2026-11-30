@@ -6,7 +6,7 @@
 const CLOUDINARY_CLOUD_NAME = "evtfcuco";
 const CLOUDINARY_UPLOAD_PRESET = "leadgreen_projects";
 const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
-const MAX_DATA_URL_LENGTH = 5_500_000; // ~4 MB binary max (safely under Vercel 4.5 MB body limit)
+const MAX_DATA_URL_LENGTH = 4200000; // ~3.1 MB binary max (safely under Vercel 4.5 MB request body limit)
 const VALID_IMAGE_DATA_URL = /^data:image\/(jpeg|jpg|png|webp|gif|heic|heif|avif);base64,[A-Za-z0-9+/=\s]+$/i;
 
 const ALLOWED_ORIGINS = new Set([
@@ -34,7 +34,7 @@ function setCorsHeaders(req, res) {
 function isAllowedCaller(req) {
     const origin = (req.headers.origin || "").toLowerCase();
     const referer = (req.headers.referer || "").toLowerCase();
-    if (!origin && !referer) return true; // allow direct server/diagnostic curl or privacy-stripped mobile browsers
+    if (!origin && !referer) return true;
     const allowedHosts = [
         "leadgreenfellowship.com",
         "leadgreen-fellowship.web.app",
@@ -64,7 +64,7 @@ module.exports = async function handler(req, res) {
 
     try {
         const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-        const imageDataUrl = String(body.imageDataUrl || "").trim();
+        const imageDataUrl = String(body.imageDataUrl || body.file || "").trim();
         const rawMissionId = String(body.missionId || "submission").trim();
         const safeMissionId = rawMissionId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64) || "submission";
 
@@ -73,7 +73,7 @@ module.exports = async function handler(req, res) {
         }
 
         if (imageDataUrl.length > MAX_DATA_URL_LENGTH) {
-            return res.status(413).json({ ok: false, error: "Image is too large for backup relay (max 4 MB)." });
+            return res.status(413).json({ ok: false, error: "Image is too large for backup relay (max 3 MB)." });
         }
 
         if (!VALID_IMAGE_DATA_URL.test(imageDataUrl)) {

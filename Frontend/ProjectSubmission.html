@@ -2010,16 +2010,16 @@
             return 'https://www.leadgreenfellowship.com/api/upload-photo';
         }
 
-        async function compressImageFile(file) {
+        async function compressImageFile(file, maxDim = TARGET_MAX_DIMENSION, primaryQuality = 0.78) {
             // Always detach raw file bytes into memory first so Android content:// picker permissions never expire
             const memFile = await detachFileIntoMemory(file);
 
-            // Skip tiny GIFs or already-compact standard JPEGs/PNGs under 220 KB
+            // Skip tiny GIFs or already-compact standard JPEGs/PNGs under 220 KB on default pass
             const lowerName = (memFile.name || '').toLowerCase();
             if (memFile.type === 'image/gif' || lowerName.endsWith('.gif')) {
                 return memFile;
             }
-            if (memFile.size <= PHOTO_COMPRESS_THRESHOLD && (memFile.type === 'image/jpeg' || memFile.type === 'image/png' || memFile.type === 'image/webp')) {
+            if (maxDim === TARGET_MAX_DIMENSION && memFile.size <= PHOTO_COMPRESS_THRESHOLD && (memFile.type === 'image/jpeg' || memFile.type === 'image/png' || memFile.type === 'image/webp')) {
                 return memFile;
             }
             file = memFile;
@@ -2061,8 +2061,8 @@
 
                 let targetW = width;
                 let targetH = height;
-                if (Math.max(width, height) > TARGET_MAX_DIMENSION) {
-                    const scale = TARGET_MAX_DIMENSION / Math.max(width, height);
+                if (Math.max(width, height) > maxDim) {
+                    const scale = maxDim / Math.max(width, height);
                     targetW = Math.max(1, Math.round(width * scale));
                     targetH = Math.max(1, Math.round(height * scale));
                 }
@@ -2095,9 +2095,9 @@
                     }
                 });
 
-                let blob = await toBlobSafe(0.78);
+                let blob = await toBlobSafe(primaryQuality);
                 if (blob && blob.size > 480 * 1024) {
-                    blob = await toBlobSafe(0.64) || blob;
+                    blob = await toBlobSafe(Math.min(primaryQuality, 0.64)) || blob;
                 }
                 if (blob && blob.size > 900 * 1024) {
                     blob = await toBlobSafe(0.52) || blob;
@@ -2320,8 +2320,14 @@
         }
 
         async function uploadPhotoViaBackupRelay(file, missionId) {
-            const imageDataUrl = await blobToDataUrl(file);
-            if (imageDataUrl.length > 5_400_000) {
+            let readyFile = file;
+            let imageDataUrl = await blobToDataUrl(readyFile);
+            if (imageDataUrl.length > 4100000) {
+                // Re-compress smoothly so it fits well inside Vercel's 4.5 MB body limit
+                readyFile = await compressImageFile(readyFile, 960, 0.60);
+                imageDataUrl = await blobToDataUrl(readyFile);
+            }
+            if (imageDataUrl.length > 4100000) {
                 throw { message: 'Photo is too large for backup relay (please choose a smaller photo or screenshot)', retryable: false };
             }
 
@@ -2362,10 +2368,11 @@
                 let url = null;
                 let lastErr = null;
 
-                // 3-Stage Upload Strategy:
+                // 4-Stage Upload Strategy:
                 //   1. Direct XHR to Cloudinary (shows live % progress)
                 //   2. Direct fetch() to Cloudinary (bypasses Android WebView XHR issues)
-                //   3. Same-origin Vercel backup relay (/api/upload-photo) if carrier blocks api.cloudinary.com
+                //   3. Same-origin Vercel backup relay (/api/upload-photo) if carrier drops api.cloudinary.com
+                //   4. Ultra-light 960px re-compress (~80-140 KB) + backup relay for slow 10 KB/s connections
                 const strategies = [
                     {
                         label: `Uploading photo ${i + 1} of ${photoEntries.length}…`,
@@ -2382,6 +2389,15 @@
                     {
                         label: `Uploading photo ${i + 1} of ${photoEntries.length} via LeadGreen backup server…`,
                         run: () => uploadPhotoViaBackupRelay(entry.file, missionId)
+                    },
+                    {
+                        label: `Optimizing photo ${i + 1} of ${photoEntries.length} for slow network & retrying…`,
+                        run: async () => {
+                            const lighter = await compressImageFile(entry.file, 960, 0.58);
+                            entry.file = lighter;
+                            entry.sizeBytes = lighter.size;
+                            return uploadPhotoViaBackupRelay(lighter, missionId);
+                        }
                     }
                 ];
 
