@@ -11,6 +11,8 @@
                 "**/.*",
                 "**/node_modules/**",
                 "api/**",
+                "package.json",
+                "package-lock.json",
                 "Apply-Dev.html",
                 "**/*Dev*",
                 "**/*draft*"

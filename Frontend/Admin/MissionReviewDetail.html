@@ -512,6 +512,28 @@
             border-color: #BFDBFE;
         }
 
+        .chip-btn.chip-approve {
+            background: #F0FDF4;
+            color: #15803D;
+            border-color: #BBF7D0;
+        }
+
+        .chip-btn.chip-approve:hover {
+            background: #DCFCE7;
+            color: #166534;
+            border-color: #86EFAC;
+        }
+
+        .chip-group-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-right: 4px;
+            align-self: center;
+        }
+
         .email-toggle-row {
             display: flex;
             align-items: center;
@@ -788,7 +810,22 @@
         const missionId = new URLSearchParams(window.location.search).get('id');
         const root = document.getElementById('mainContent');
 
-        const QUICK_FEEDBACK_TEMPLATES = [
+        const APPROVAL_TEMPLATES = [
+            {
+                label: '+ Great community impact',
+                text: 'Your project demonstrates strong community leadership and clear, measurable environmental impact. Well done!'
+            },
+            {
+                label: '+ Excellent evidence & documentation',
+                text: 'Thank you for submitting clear field photos and well-documented outcomes. Your submission meets all LeadGreen Fellowship standards.'
+            },
+            {
+                label: '+ Certificate next steps',
+                text: 'Your project requirement is now complete. Stay tuned to your email for graduation and fellowship certificate instructions.'
+            }
+        ];
+
+        const REVISION_TEMPLATES = [
             {
                 label: '+ Clearer field photos',
                 text: 'Please upload clearer photos showing your climate action project in progress and participants involved.'
@@ -811,7 +848,7 @@
             }
         ];
 
-        function getRevisionEmailEndpoint() {
+        function getMissionEmailEndpoint() {
             const host = window.location.hostname;
             if (host === 'www.leadgreenfellowship.com' || host === 'leadgreenfellowship.com' || host.endsWith('.vercel.app')) {
                 return '/api/send-mission-email';
@@ -819,7 +856,7 @@
             return 'https://www.leadgreenfellowship.com/api/send-mission-email';
         }
 
-        function buildDirectResubmitUrl(mission) {
+        function buildDirectPortalUrl(mission) {
             const rawEmail = (mission?.fellowEmail || mission?.email || '').trim().toLowerCase();
             const rawName = (mission?.fellowName || mission?.name || '').trim();
             const params = new URLSearchParams();
@@ -829,21 +866,36 @@
             return `https://www.leadgreenfellowship.com/ProjectSubmission.html${qs ? '?' + qs : ''}`;
         }
 
-        function buildPlainRevisionMessage(mission, feedback) {
+        function buildPlainDecisionMessage(mission, message, decision) {
             const fellowName = (mission?.fellowName || mission?.name || 'Fellow').trim();
             const projectTitle = (mission?.projectTitle || mission?.missionTitle || mission?.title || 'your LeadGreen project').trim();
             const refId = (mission?.referenceId || mission?.id || '').trim();
-            const resubmitUrl = buildDirectResubmitUrl(mission);
+            const portalUrl = buildDirectPortalUrl(mission);
+
+            if (decision === 'approved') {
+                return [
+                    `Congratulations, ${fellowName}!`,
+                    '',
+                    `We are pleased to inform you that your LeadGreen Fellowship project submission ("${projectTitle}"${refId ? `, Ref: ${refId}` : ''}) has been officially approved.`,
+                    ...(message.trim() ? ['', message.trim()] : []),
+                    '',
+                    'View your approved project status here:',
+                    portalUrl,
+                    '',
+                    'Warm regards,',
+                    'LeadGreen Fellowship Review Team'
+                ].join('\n');
+            }
 
             return [
                 `Hello ${fellowName},`,
                 '',
                 `We reviewed your LeadGreen Fellowship project submission ("${projectTitle}"${refId ? `, Ref: ${refId}` : ''}) and need a few updates before approval:`,
                 '',
-                feedback.trim(),
+                message.trim(),
                 '',
                 'Your previous answers and uploaded photos are already saved. Please use the link below to update and resubmit your project:',
-                resubmitUrl,
+                portalUrl,
                 '',
                 'Warm regards,',
                 'LeadGreen Fellowship Review Team'
@@ -924,7 +976,12 @@
             const teamSize = esc(d.teamSize !== undefined ? d.teamSize : '—');
             const additionalNotes = esc(d.additionalNotes || '—');
             const existingAdminNote = esc(d.adminNote || d.adminNotes || '');
-            const existingFeedback = esc(d.revisionFeedback || '');
+            const existingFeedback = esc(status === 'approved' ? (d.approvalMessage || d.revisionFeedback || '') : (d.revisionFeedback || ''));
+            const lastEmailSentAt = d.lastEmailSentAt || d.lastRevisionEmailSentAt || null;
+            const lastEmailTo = d.lastEmailTo || d.lastRevisionEmailTo || rawEmail;
+            const lastEmailError = d.lastEmailError || d.lastRevisionEmailError || '';
+            const lastEmailDecision = d.lastEmailDecision || (status === 'approved' ? 'approved' : 'revision_requested');
+            const lastEmailDecisionLabel = lastEmailDecision === 'approved' ? 'Approval' : 'Revision';
 
             root.innerHTML = `
             <!-- Toolbar -->
@@ -1148,49 +1205,57 @@
                                     </div>
                                 </div>` : ''}
 
-                                ${d.lastRevisionEmailSentAt ? `
+                                ${lastEmailSentAt ? `
                                 <div class="delivery-status sent">
                                     <div>
                                         <i class="fa-solid fa-envelope-circle-check" style="margin-right:6px;"></i>
-                                        <strong>Revision email sent via SendByte</strong> on ${formatDate(d.lastRevisionEmailSentAt)} to ${esc(d.lastRevisionEmailTo || rawEmail)}
+                                        <strong>${esc(lastEmailDecisionLabel)} email sent via Gmail</strong> on ${formatDate(lastEmailSentAt)} to ${esc(lastEmailTo)}
                                     </div>
                                     <button type="button" class="btn btn-outline-blue btn-sm" id="btnResendEmail">
                                         <i class="fa-solid fa-paper-plane"></i> Resend Email
                                     </button>
-                                </div>` : (d.lastRevisionEmailError ? `
+                                </div>` : (lastEmailError ? `
                                 <div class="delivery-status failed">
                                     <div>
                                         <i class="fa-solid fa-circle-exclamation" style="margin-right:6px;"></i>
-                                        <strong>Last email attempt failed:</strong> ${esc(d.lastRevisionEmailError)}
+                                        <strong>Last Gmail attempt failed:</strong> ${esc(lastEmailError)}
                                     </div>
                                     <button type="button" class="btn btn-outline-blue btn-sm" id="btnResendEmail">
-                                        <i class="fa-solid fa-rotate-right"></i> Retry SendByte
+                                        <i class="fa-solid fa-rotate-right"></i> Retry Gmail
                                     </button>
                                 </div>` : '')}
 
-                                <div class="notes-label" style="margin-bottom:6px;">
-                                    Personalized Feedback to Fellow
-                                    <span style="font-weight:400;color:var(--text-muted)">(shown on portal &amp; emailed if Revision Requested)</span>
+                                <div class="notes-label" style="margin-bottom:8px;">
+                                    Personalized Message to Fellow
+                                    <span style="font-weight:400;color:var(--text-muted)">(emailed via Gmail when you Approve or Request Revision)</span>
                                 </div>
 
-                                <div class="quick-chips" id="quickChips">
-                                    ${QUICK_FEEDBACK_TEMPLATES.map((t, i) => `
-                                        <button type="button" class="chip-btn" data-chip-idx="${i}">${esc(t.label)}</button>
+                                <div class="quick-chips" id="approvalChips">
+                                    <span class="chip-group-label">Approve:</span>
+                                    ${APPROVAL_TEMPLATES.map((t, i) => `
+                                        <button type="button" class="chip-btn chip-approve" data-approve-idx="${i}">${esc(t.label)}</button>
+                                    `).join('')}
+                                </div>
+
+                                <div class="quick-chips" id="revisionChips">
+                                    <span class="chip-group-label">Revise:</span>
+                                    ${REVISION_TEMPLATES.map((t, i) => `
+                                        <button type="button" class="chip-btn" data-revise-idx="${i}">${esc(t.label)}</button>
                                     `).join('')}
                                 </div>
 
                                 <div class="notes-wrap">
                                     <textarea class="notes-textarea" id="fellowFeedback" maxlength="2000" style="height:145px;"
-                                        placeholder="Write a clear, personalized message explaining exactly what the fellow should fix, add, or resend before approval..."
+                                        placeholder="Write a personalized congratulatory note (for Approval — optional) OR explain specifically what the fellow should update and resend (required for Request Revision)..."
                                         oninput="document.getElementById('feedbackCharCount').textContent=this.value.length+' / 2000'"
                                     >${existingFeedback}</textarea>
                                     <span class="char-count" id="feedbackCharCount">${existingFeedback.length} / 2000</span>
                                 </div>
 
                                 <div class="email-toggle-row">
-                                    <label class="email-toggle-label" for="sendRevisionEmailToggle">
-                                        <input type="checkbox" id="sendRevisionEmailToggle" ${rawEmail ? 'checked' : 'disabled'}>
-                                        <span>Send personalized email automatically via SendByte</span>
+                                    <label class="email-toggle-label" for="sendDecisionEmailToggle">
+                                        <input type="checkbox" id="sendDecisionEmailToggle" ${rawEmail ? 'checked' : 'disabled'}>
+                                        <span>Send personalized email automatically via Gmail</span>
                                     </label>
                                     <span class="email-recipient-pill">
                                         <i class="fa-regular fa-envelope" style="margin-right:5px;color:var(--primary-green);"></i>
@@ -1203,7 +1268,7 @@
 
                             <div class="decision-actions">
                                 <button class="btn btn-approve" id="btnApprove">
-                                    <i class="fa-solid fa-check-circle"></i> Approve Mission
+                                    <i class="fa-solid fa-check-circle"></i> Approve &amp; Email Fellow
                                 </button>
                                 <button class="btn btn-revision" id="btnRevision">
                                     <i class="fa-solid fa-paper-plane"></i> Request Revision &amp; Email Fellow
@@ -1211,16 +1276,19 @@
                             </div>
 
                             <div class="fallback-bar">
-                                <span class="fallback-label">Quick manual options (pre-filled with feedback &amp; direct resubmission link):</span>
+                                <span class="fallback-label">Quick tools (Gmail compose, copy message, or test connection):</span>
                                 <button type="button" class="btn btn-secondary btn-sm" id="btnCopyMessage">
                                     <i class="fa-regular fa-copy"></i> Copy Message
                                 </button>
-                                <button type="button" class="btn btn-secondary btn-sm" id="btnOpenMailApp" ${rawEmail ? '' : 'disabled'}>
-                                    <i class="fa-solid fa-envelope-open-text"></i> Open in Email App
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnOpenGmail" ${rawEmail ? '' : 'disabled'}>
+                                    <i class="fa-solid fa-envelope-open-text"></i> Open in Gmail
                                 </button>
-                                ${status === 'revision_requested' && !d.lastRevisionEmailSentAt && !d.lastRevisionEmailError && rawEmail ? `
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnTestGmail" title="Send a test email to your own admin email to verify Gmail SMTP">
+                                    <i class="fa-solid fa-plug-circle-check"></i> Test Gmail
+                                </button>
+                                ${(status === 'approved' || status === 'revision_requested') && !lastEmailSentAt && !lastEmailError && rawEmail ? `
                                 <button type="button" class="btn btn-outline-blue btn-sm" id="btnResendEmail">
-                                    <i class="fa-solid fa-paper-plane"></i> Send via SendByte
+                                    <i class="fa-solid fa-paper-plane"></i> Send Decision Email
                                 </button>` : ''}
                             </div>
                         </div>
@@ -1234,32 +1302,52 @@
             document.getElementById('btnSaveNotes').addEventListener('click', () => saveNotes(id));
             document.getElementById('btnApprove').addEventListener('click', () => updateStatus(id, 'approved'));
             document.getElementById('btnRevision').addEventListener('click', () => updateStatus(id, 'revision_requested'));
-            document.getElementById('btnCopyMessage').addEventListener('click', copyRevisionMessage);
-            document.getElementById('btnOpenMailApp').addEventListener('click', openEmailClient);
+            document.getElementById('btnCopyMessage').addEventListener('click', copyDecisionMessage);
+            document.getElementById('btnOpenGmail').addEventListener('click', openGmailCompose);
+            document.getElementById('btnTestGmail').addEventListener('click', testGmailConnection);
 
             const resendBtn = document.getElementById('btnResendEmail');
             if (resendBtn) {
-                resendBtn.addEventListener('click', () => resendRevisionEmailOnly(id));
+                resendBtn.addEventListener('click', () => resendDecisionEmailOnly(id));
             }
 
-            // Update button label dynamically when SendByte toggle changes
-            const emailToggle = document.getElementById('sendRevisionEmailToggle');
+            // Update both decision button labels when Gmail toggle changes
+            const emailToggle = document.getElementById('sendDecisionEmailToggle');
+            const appBtn = document.getElementById('btnApprove');
             const revBtn = document.getElementById('btnRevision');
-            if (emailToggle && revBtn) {
-                const syncRevLabel = () => {
+            if (emailToggle && appBtn && revBtn) {
+                const syncDecisionLabels = () => {
+                    appBtn.innerHTML = emailToggle.checked
+                        ? '<i class="fa-solid fa-check-circle"></i> Approve &amp; Email Fellow'
+                        : '<i class="fa-solid fa-check-circle"></i> Approve (Portal Only)';
                     revBtn.innerHTML = emailToggle.checked
                         ? '<i class="fa-solid fa-paper-plane"></i> Request Revision &amp; Email Fellow'
                         : '<i class="fa-solid fa-rotate-left"></i> Request Revision (Portal Only)';
                 };
-                emailToggle.addEventListener('change', syncRevLabel);
-                syncRevLabel();
+                emailToggle.addEventListener('change', syncDecisionLabels);
+                syncDecisionLabels();
             }
 
-            // Quick-insert feedback chips
-            document.querySelectorAll('#quickChips .chip-btn').forEach(chip => {
+            // Quick-insert approval chips
+            document.querySelectorAll('#approvalChips .chip-btn').forEach(chip => {
                 chip.addEventListener('click', () => {
-                    const idx = parseInt(chip.dataset.chipIdx, 10);
-                    const tmpl = QUICK_FEEDBACK_TEMPLATES[idx];
+                    const idx = parseInt(chip.dataset.approveIdx, 10);
+                    const tmpl = APPROVAL_TEMPLATES[idx];
+                    const textarea = document.getElementById('fellowFeedback');
+                    if (!tmpl || !textarea) return;
+                    const existing = textarea.value.trim();
+                    textarea.value = existing ? `${existing}\n\n${tmpl.text}` : tmpl.text;
+                    const counter = document.getElementById('feedbackCharCount');
+                    if (counter) counter.textContent = `${textarea.value.length} / 2000`;
+                    textarea.focus();
+                });
+            });
+
+            // Quick-insert revision chips
+            document.querySelectorAll('#revisionChips .chip-btn').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const idx = parseInt(chip.dataset.reviseIdx, 10);
+                    const tmpl = REVISION_TEMPLATES[idx];
                     const textarea = document.getElementById('fellowFeedback');
                     if (!tmpl || !textarea) return;
                     const existing = textarea.value.trim();
@@ -1283,15 +1371,15 @@
             box.innerHTML = message;
         }
 
-        // ── Dispatch SendByte Email via Vercel Serverless Endpoint ──
-        async function dispatchSendByteEmail(id, feedback) {
+        // ── Dispatch Personalized Email via Gmail Serverless Endpoint ──
+        async function dispatchGmailEmail(id, decision, message) {
             const fellowEmail = (currentMission?.fellowEmail || currentMission?.email || '').trim().toLowerCase();
             if (!fellowEmail) {
                 return { ok: false, error: 'No email address is recorded for this fellow.' };
             }
 
             const idToken = await currentUser.getIdToken();
-            const endpoint = getRevisionEmailEndpoint();
+            const endpoint = getMissionEmailEndpoint();
 
             const resp = await fetch(endpoint, {
                 method: 'POST',
@@ -1300,38 +1388,92 @@
                     'Authorization': `Bearer ${idToken}`
                 },
                 body: JSON.stringify({
+                    decision,
                     fellowEmail,
                     fellowName: (currentMission?.fellowName || currentMission?.name || 'Fellow').trim(),
                     projectTitle: (currentMission?.projectTitle || currentMission?.missionTitle || currentMission?.title || '').trim(),
                     referenceId: (currentMission?.referenceId || id || '').trim(),
-                    feedback
+                    message
                 })
             });
 
             const data = await resp.json().catch(() => ({}));
             if (!resp.ok || !data.ok) {
-                const errMsg = data.error || `Email service returned HTTP ${resp.status}`;
+                const errMsg = data.error || `Gmail service returned HTTP ${resp.status}`;
                 await updateDoc(doc(db, "missions", id), {
-                    lastRevisionEmailError: errMsg
+                    lastEmailError: errMsg,
+                    lastEmailDecision: decision
                 }).catch(() => { });
                 return { ok: false, error: errMsg, code: data.code || '' };
             }
 
             await updateDoc(doc(db, "missions", id), {
-                lastRevisionEmailSentAt: serverTimestamp(),
-                lastRevisionEmailId: String(data.messageId || 'sent'),
-                lastRevisionEmailTo: fellowEmail,
-                lastRevisionEmailBy: currentUser.email || '',
-                lastRevisionEmailError: ''
+                lastEmailSentAt: serverTimestamp(),
+                lastEmailDecision: decision,
+                lastEmailProvider: 'gmail',
+                lastEmailId: String(data.messageId || 'sent'),
+                lastEmailTo: fellowEmail,
+                lastEmailFrom: String(data.sentFrom || ''),
+                lastEmailBy: currentUser.email || '',
+                lastEmailError: ''
             }).catch(() => { });
 
-            return { ok: true, messageId: data.messageId, sentTo: fellowEmail };
+            return { ok: true, messageId: data.messageId, sentTo: fellowEmail, sentFrom: data.sentFrom };
         }
 
-        async function resendRevisionEmailOnly(id) {
-            const feedback = document.getElementById('fellowFeedback')?.value.trim() || currentMission?.revisionFeedback || '';
-            if (!feedback) {
-                showToast('Enter personalized feedback first before sending the email.', 'error');
+        async function testGmailConnection() {
+            const btn = document.getElementById('btnTestGmail');
+            const originalHtml = btn ? btn.innerHTML : '';
+            try {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Testing…';
+                }
+                setInlineEmailAlert('');
+                const idToken = await currentUser.getIdToken();
+                const resp = await fetch(getMissionEmailEndpoint(), {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${idToken}`
+                    },
+                    body: JSON.stringify({ decision: 'test' })
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (resp.ok && data.ok) {
+                    showToast(`Test email sent to ${data.sentTo} via Gmail!`, 'success');
+                    setInlineEmailAlert(
+                        `<strong>Gmail connected!</strong> Sent a verification email from <code>${esc(data.sentFrom)}</code> to <strong>${esc(data.sentTo)}</strong>.`,
+                        'ok'
+                    );
+                } else {
+                    const errMsg = data.error || `HTTP ${resp.status}`;
+                    showToast('Gmail test failed. See details below.', 'error');
+                    setInlineEmailAlert(
+                        `<strong>Gmail not connected yet:</strong> ${esc(errMsg)}<br>` +
+                        `Add <code>GMAIL_USER</code> and your 16-character <code>GMAIL_APP_PASSWORD</code> in Vercel Settings → Environment Variables, then redeploy.`,
+                        'warn'
+                    );
+                }
+            } catch (err) {
+                showToast('Gmail test failed: ' + err.message, 'error');
+                setInlineEmailAlert(`<strong>Network error testing Gmail:</strong> ${esc(err.message)}`, 'warn');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                }
+            }
+        }
+
+        async function resendDecisionEmailOnly(id) {
+            const curStatus = (currentMission?.status || '').toLowerCase();
+            const decision = curStatus === 'approved' ? 'approved' : 'revision_requested';
+            const message = document.getElementById('fellowFeedback')?.value.trim()
+                || (decision === 'approved' ? (currentMission?.approvalMessage || '') : (currentMission?.revisionFeedback || ''));
+
+            if (decision === 'revision_requested' && !message) {
+                showToast('Enter personalized feedback first before sending a revision email.', 'error');
                 document.getElementById('fellowFeedback')?.focus();
                 return;
             }
@@ -1345,30 +1487,29 @@
                 }
                 setInlineEmailAlert('');
 
-                if (feedback !== (currentMission?.revisionFeedback || '').trim()) {
-                    await updateDoc(doc(db, "missions", id), {
-                        revisionFeedback: feedback,
-                        updatedAt: serverTimestamp()
-                    });
-                }
+                const syncFields = { updatedAt: serverTimestamp() };
+                if (decision === 'approved') syncFields.approvalMessage = message;
+                else syncFields.revisionFeedback = message;
+                await updateDoc(doc(db, "missions", id), syncFields);
 
-                const result = await dispatchSendByteEmail(id, feedback);
+                const result = await dispatchGmailEmail(id, decision, message);
                 if (result.ok) {
-                    showToast(`Revision email sent via SendByte to ${result.sentTo}!`, 'success');
+                    const label = decision === 'approved' ? 'Approval' : 'Revision';
+                    showToast(`${label} email sent via Gmail to ${result.sentTo}!`, 'success');
                     setTimeout(() => window.location.reload(), 1400);
                 } else {
-                    showToast('Could not send via SendByte. See details below.', 'error');
+                    showToast('Could not send via Gmail. See details below.', 'error');
                     setInlineEmailAlert(
-                        `<strong>SendByte email not sent:</strong> ${esc(result.error)}<br>` +
-                        `You can use <strong>Copy Message</strong> or <strong>Open in Email App</strong> below right away.`,
+                        `<strong>Gmail email not sent:</strong> ${esc(result.error)}<br>` +
+                        `You can use <strong>Open in Gmail</strong> or <strong>Copy Message</strong> below right away.`,
                         'warn'
                     );
                 }
             } catch (err) {
                 showToast('Email request failed: ' + err.message, 'error');
                 setInlineEmailAlert(
-                    `<strong>Network/Email error:</strong> ${esc(err.message)}<br>` +
-                    `You can still use <strong>Copy Message</strong> or <strong>Open in Email App</strong> below.`,
+                    `<strong>Network/Gmail error:</strong> ${esc(err.message)}<br>` +
+                    `You can still use <strong>Open in Gmail</strong> or <strong>Copy Message</strong> below.`,
                     'warn'
                 );
             } finally {
@@ -1379,17 +1520,23 @@
             }
         }
 
-        async function copyRevisionMessage() {
-            const feedback = document.getElementById('fellowFeedback')?.value.trim() || currentMission?.revisionFeedback || '';
-            if (!feedback) {
-                showToast('Please write your personalized feedback in the box first.', 'error');
+        function getActiveManualDecision() {
+            const st = (currentMission?.status || '').toLowerCase();
+            return st === 'approved' ? 'approved' : 'revision_requested';
+        }
+
+        async function copyDecisionMessage() {
+            const decision = getActiveManualDecision();
+            const message = document.getElementById('fellowFeedback')?.value.trim() || '';
+            if (decision === 'revision_requested' && !message) {
+                showToast('Please write your personalized message in the box first.', 'error');
                 document.getElementById('fellowFeedback')?.focus();
                 return;
             }
-            const msg = buildPlainRevisionMessage(currentMission, feedback);
+            const msg = buildPlainDecisionMessage(currentMission, message, decision);
             try {
                 await navigator.clipboard.writeText(msg);
-                showToast('Personalized message & resubmission link copied!', 'success');
+                showToast('Personalized message & portal link copied!', 'success');
             } catch (_) {
                 const ta = document.createElement('textarea');
                 ta.value = msg;
@@ -1397,26 +1544,30 @@
                 ta.select();
                 document.execCommand('copy');
                 document.body.removeChild(ta);
-                showToast('Personalized message & resubmission link copied!', 'success');
+                showToast('Personalized message & portal link copied!', 'success');
             }
         }
 
-        function openEmailClient() {
+        function openGmailCompose() {
             const fellowEmail = (currentMission?.fellowEmail || currentMission?.email || '').trim();
-            const feedback = document.getElementById('fellowFeedback')?.value.trim() || currentMission?.revisionFeedback || '';
+            const decision = getActiveManualDecision();
+            const message = document.getElementById('fellowFeedback')?.value.trim() || '';
             if (!fellowEmail) {
                 showToast('No email address found for this fellow.', 'error');
                 return;
             }
-            if (!feedback) {
-                showToast('Please write your personalized feedback in the box first.', 'error');
+            if (decision === 'revision_requested' && !message) {
+                showToast('Please write your personalized message in the box first.', 'error');
                 document.getElementById('fellowFeedback')?.focus();
                 return;
             }
             const projectTitle = (currentMission?.projectTitle || currentMission?.missionTitle || currentMission?.title || 'Your LeadGreen Project').trim();
-            const subject = `Action Required: Revision Requested for Your LeadGreen Project — ${projectTitle}`;
-            const body = buildPlainRevisionMessage(currentMission, feedback);
-            window.location.href = `mailto:${encodeURIComponent(fellowEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const subject = decision === 'approved'
+                ? `Congratulations! Your LeadGreen Project Has Been Approved — ${projectTitle}`
+                : `Action Required: Revision Requested for Your LeadGreen Project — ${projectTitle}`;
+            const body = buildPlainDecisionMessage(currentMission, message, decision);
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(fellowEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
         }
 
         // ── Save Notes ──
@@ -1442,25 +1593,26 @@
             }
         }
 
-        // ── Update Status ──
+        // ── Update Status (Approve or Request Revision + Optional Gmail Notification) ──
         async function updateStatus(id, newStatus) {
-            const feedback = document.getElementById('fellowFeedback')?.value.trim() || '';
+            const message = document.getElementById('fellowFeedback')?.value.trim() || '';
             const note = document.getElementById('adminNotes')?.value || '';
-            const shouldSendEmail = newStatus === 'revision_requested' && !!document.getElementById('sendRevisionEmailToggle')?.checked;
+            const shouldSendEmail = !!document.getElementById('sendDecisionEmailToggle')?.checked;
+            const fellowEmail = (currentMission?.fellowEmail || currentMission?.email || '').trim();
 
-            if (newStatus === 'revision_requested') {
-                if (!feedback) {
-                    showToast('Please enter feedback for the fellow explaining what needs to be revised.', 'error');
-                    document.getElementById('fellowFeedback')?.focus();
-                    return;
-                }
+            if (newStatus === 'revision_requested' && !message) {
+                showToast('Please write personalized feedback explaining what the fellow needs to revise.', 'error');
+                document.getElementById('fellowFeedback')?.focus();
+                return;
             }
 
             const confirmMsg = newStatus === 'approved'
-                ? 'Are you sure you want to Approve this mission?'
-                : (shouldSendEmail
-                    ? `Request revision and send this personalized email to ${currentMission?.fellowEmail || currentMission?.email || 'the fellow'} via SendByte?`
-                    : 'Request revision for this mission (portal update only, no email sent)?');
+                ? (shouldSendEmail && fellowEmail
+                    ? `Approve this project and send the personalized approval email to ${fellowEmail} via Gmail?`
+                    : 'Approve this project (portal update only, no email sent)?')
+                : (shouldSendEmail && fellowEmail
+                    ? `Request revision and send this personalized email to ${fellowEmail} via Gmail?`
+                    : 'Request revision for this project (portal update only, no email sent)?');
             if (!confirm(confirmMsg)) return;
 
             const actionBtn = document.getElementById(newStatus === 'approved' ? 'btnApprove' : 'btnRevision');
@@ -1475,49 +1627,45 @@
                 reviewedByEmail: currentUser.email || ''
             };
 
-            if (newStatus === 'revision_requested') {
-                payload.revisionFeedback = feedback;
+            if (newStatus === 'approved') {
+                payload.approvalMessage = message;
+            } else if (newStatus === 'revision_requested') {
+                payload.revisionFeedback = message;
                 payload.revisionResolved = false;
             }
 
             try {
                 if (actionBtn) {
                     actionBtn.disabled = true;
-                    actionBtn.innerHTML = newStatus === 'approved'
-                        ? '<i class="fa-solid fa-spinner fa-spin"></i> Approving…'
-                        : (shouldSendEmail
-                            ? '<i class="fa-solid fa-spinner fa-spin"></i> Saving &amp; Emailing…'
-                            : '<i class="fa-solid fa-spinner fa-spin"></i> Saving…');
+                    actionBtn.innerHTML = shouldSendEmail
+                        ? '<i class="fa-solid fa-spinner fa-spin"></i> Saving &amp; Sending Gmail…'
+                        : '<i class="fa-solid fa-spinner fa-spin"></i> Saving…';
                 }
                 setInlineEmailAlert('');
 
                 await updateDoc(doc(db, "missions", id), payload);
+                currentMission = { ...(currentMission || {}), ...payload, status: newStatus };
 
-                if (newStatus === 'approved') {
-                    showToast('Mission approved successfully!', 'success');
-                    setTimeout(() => window.location.reload(), 1400);
-                    return;
-                }
-
-                if (shouldSendEmail) {
+                if (shouldSendEmail && fellowEmail) {
                     try {
-                        const emailResult = await dispatchSendByteEmail(id, feedback);
+                        const emailResult = await dispatchGmailEmail(id, newStatus, message);
                         if (emailResult.ok) {
-                            showToast(`Revision saved & email sent to ${emailResult.sentTo}!`, 'success');
+                            const label = newStatus === 'approved' ? 'Approved & approval' : 'Revision saved &';
+                            showToast(`${label} email sent via Gmail to ${emailResult.sentTo}!`, 'success');
                             setTimeout(() => window.location.reload(), 1600);
                             return;
                         }
-                        showToast('Revision saved on portal, but SendByte email failed.', 'error');
+                        showToast('Decision saved on portal, but Gmail email failed.', 'error');
                         setInlineEmailAlert(
-                            `<strong>Revision status saved on the fellow portal</strong>, but SendByte could not deliver the email: ${esc(emailResult.error)}<br>` +
-                            `Use <strong>Copy Message</strong> or <strong>Open in Email App</strong> below to notify the fellow now, or add <code>SENDBYTE_API_KEY</code> in Vercel Settings and click Retry.`,
+                            `<strong>Decision saved on the fellow portal</strong>, but Gmail could not send the email: ${esc(emailResult.error)}<br>` +
+                            `Use <strong>Open in Gmail</strong> or <strong>Copy Message</strong> below to notify the fellow now, or add <code>GMAIL_USER</code> and <code>GMAIL_APP_PASSWORD</code> in Vercel Settings and click Retry.`,
                             'warn'
                         );
                     } catch (mailErr) {
-                        showToast('Revision saved on portal, but email request failed.', 'error');
+                        showToast('Decision saved on portal, but email request failed.', 'error');
                         setInlineEmailAlert(
-                            `<strong>Revision status saved on the fellow portal</strong>, but the email request failed: ${esc(mailErr.message)}<br>` +
-                            `You can use <strong>Copy Message</strong> or <strong>Open in Email App</strong> below right away.`,
+                            `<strong>Decision saved on the fellow portal</strong>, but the Gmail request failed: ${esc(mailErr.message)}<br>` +
+                            `You can use <strong>Open in Gmail</strong> or <strong>Copy Message</strong> below right away.`,
                             'warn'
                         );
                     }
@@ -1528,7 +1676,12 @@
                     return;
                 }
 
-                showToast('Revision requested and saved to the fellow portal.', 'success');
+                showToast(
+                    newStatus === 'approved'
+                        ? 'Mission approved and saved to portal.'
+                        : 'Revision requested and saved to portal.',
+                    'success'
+                );
                 setTimeout(() => window.location.reload(), 1400);
             } catch (err) {
                 showToast('Error updating status: ' + err.message, 'error');

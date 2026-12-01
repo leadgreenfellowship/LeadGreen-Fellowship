@@ -1,5 +1,7 @@
 .vercel
 .env*
+node_modules/
+Frontend/node_modules/
 *.mp4
 *.mov
 *.MOV

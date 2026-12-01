@@ -1,15 +1,23 @@
-// Vercel Serverless Function: Send Personalized Mission Revision Email via SendByte Africa
+// Vercel Serverless Function: Send Personalized Project Decision Emails via Gmail SMTP
 // Endpoint: POST /api/send-mission-email
-// Requires:
-//   - Valid Firebase Auth ID token in Authorization: Bearer <token> (LeadGreen Admin session)
-//   - Vercel Environment Variable: SENDBYTE_API_KEY (sk_live_... or sk_test_...)
-//   - Optional Env Var: SENDBYTE_FROM_EMAIL (defaults to "LeadGreen Fellowship <support@leadgreenfellowship.com>")
-//   - Optional Env Var: SENDBYTE_REPLY_TO (defaults to "support@leadgreenfellowship.com")
+// Supports:
+//   - decision: "approved"           -> Personalized Approval / Congratulations email
+//   - decision: "revision_requested" -> Personalized Revision / Disapproval email with direct resubmit link
+//   - decision: "test"               -> Sends a Gmail test email to the signed-in admin
+//
+// Security:
+//   - Verifies the caller's Firebase Auth ID token (LeadGreen Admin session)
+//
+// Required Vercel Environment Variables:
+//   - GMAIL_USER          (e.g. leadgreenfellowship@gmail.com or Google Workspace email)
+//   - GMAIL_APP_PASSWORD  (16-character Google App Password — spaces are stripped automatically)
+// Optional Vercel Environment Variables:
+//   - GMAIL_FROM_NAME     (defaults to "LeadGreen Fellowship")
+//   - GMAIL_REPLY_TO      (defaults to support@leadgreenfellowship.com)
+
+const nodemailer = require("nodemailer");
 
 const FIREBASE_WEB_API_KEY = process.env.FIREBASE_WEB_API_KEY || "AIzaSyA5lPT8Fyp265fvebWq4BelNE0dYxuWvCE";
-const SENDBYTE_ENDPOINT = process.env.SENDBYTE_API_URL || "https://api.sendbyte.africa/v1/emails";
-const DEFAULT_FROM = process.env.SENDBYTE_FROM_EMAIL || "LeadGreen Fellowship <support@leadgreenfellowship.com>";
-const DEFAULT_REPLY_TO = process.env.SENDBYTE_REPLY_TO || "support@leadgreenfellowship.com";
 const PORTAL_BASE_URL = process.env.PORTAL_BASE_URL || "https://www.leadgreenfellowship.com";
 
 const ALLOWED_ORIGINS = new Set([
@@ -45,7 +53,7 @@ function escapeHtml(value) {
     }[ch]));
 }
 
-function formatFeedbackHtml(text) {
+function formatMessageHtml(text) {
     return escapeHtml(text)
         .replace(/\r\n/g, "\n")
         .split(/\n{2,}/)
@@ -79,12 +87,131 @@ async function verifyFirebaseAdminToken(idToken) {
     };
 }
 
-function buildRevisionEmail({ fellowName, fellowEmail, projectTitle, referenceId, feedback, resubmitUrl }) {
+function buildApprovedEmail({ fellowName, projectTitle, referenceId, message, portalUrl, replyTo }) {
     const safeName = escapeHtml(fellowName || "Fellow");
     const safeTitle = escapeHtml(projectTitle || "Your Climate Action Project");
     const safeRef = escapeHtml(referenceId || "");
-    const safeUrl = escapeHtml(resubmitUrl);
-    const feedbackHtml = formatFeedbackHtml(feedback);
+    const safeUrl = escapeHtml(portalUrl);
+    const safeReplyTo = escapeHtml(replyTo);
+    const personalNote = (message || "").trim();
+    const noteHtml = personalNote ? formatMessageHtml(personalNote) : "";
+
+    const subject = `Congratulations! Your LeadGreen Project Has Been Approved${projectTitle ? ` — ${projectTitle}` : ""}`;
+
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #F4F7F4; font-family: 'Helvetica Neue', Arial, sans-serif; color: #1F2937;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #F4F7F4; padding: 36px 14px;">
+        <tr>
+            <td align="center">
+                <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; width: 100%; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+                    <!-- Header -->
+                    <tr>
+                        <td style="background-color: #085931; padding: 30px 36px; text-align: left;">
+                            <div style="font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #6EE7B7; margin-bottom: 8px;">LeadGreen Fellowship Committee</div>
+                            <h1 style="color: #FFFFFF; margin: 0; font-size: 24px; font-weight: 800; line-height: 1.3;">Project Approved!</h1>
+                        </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                        <td style="padding: 34px 36px 28px; line-height: 1.65; font-size: 15px; color: #374151;">
+                            <p style="font-size: 16px; font-weight: 700; color: #111827; margin: 0 0 14px 0;">
+                                Congratulations, ${safeName}!
+                            </p>
+                            <p style="margin: 0 0 18px 0;">
+                                We are pleased to inform you that your climate action project submission has been reviewed and <strong>officially approved</strong> by the LeadGreen Fellowship Committee.
+                            </p>
+
+                            <!-- Project Summary -->
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; margin-bottom: 22px;">
+                                <tr>
+                                    <td style="padding: 14px 18px; font-size: 13px; color: #4B5563;">
+                                        <div style="margin-bottom: ${safeRef ? "6px" : "0"};"><strong style="color: #111827;">Project Title:</strong> ${safeTitle}</div>
+                                        ${safeRef ? `<div><strong style="color: #111827;">Reference ID:</strong> ${safeRef}</div>` : ""}
+                                    </td>
+                                </tr>
+                            </table>
+
+                            ${personalNote ? `
+                            <!-- Reviewer Note Box -->
+                            <div style="background-color: #ECFDF5; border: 1px solid #A7F3D0; border-left: 4px solid #0E8549; padding: 18px 20px; border-radius: 8px; margin: 0 0 24px 0;">
+                                <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #065F46; margin-bottom: 10px;">
+                                    Note from the Review Team
+                                </div>
+                                <div style="font-size: 14px; line-height: 1.65; color: #064E3B;">
+                                    ${noteHtml}
+                                </div>
+                            </div>` : ""}
+
+                            <p style="margin: 0 0 24px 0;">
+                                You have satisfied your fellowship project requirements. Thank you for your leadership and measurable impact in your community!
+                            </p>
+
+                            <!-- CTA Button -->
+                            <div style="text-align: center; margin: 28px 0 22px;">
+                                <a href="${safeUrl}" target="_blank" style="display: inline-block; background-color: #0E8549; color: #FFFFFF; text-decoration: none; padding: 14px 30px; border-radius: 8px; font-weight: 700; font-size: 15px; letter-spacing: 0.3px;">
+                                    View Approved Project Status
+                                </a>
+                            </div>
+
+                            <p style="margin: 0; color: #4B5563;">
+                                Warm regards,<br>
+                                <strong>The LeadGreen Fellowship Review Team</strong>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="background-color: #0C1824; padding: 22px 36px; text-align: center; color: #9CA3AF; font-size: 12px; line-height: 1.6;">
+                            <p style="margin: 0 0 6px 0; color: #D1D5DB; font-weight: 600;">LeadGreen Fellowship Initiative</p>
+                            <p style="margin: 0 0 8px 0;">Championing youth-led climate leadership across Africa.</p>
+                            <p style="margin: 0; font-size: 11px;">
+                                Questions? Reply to this email or contact <a href="mailto:${safeReplyTo}" style="color: #6EE7B7; text-decoration: none;">${safeReplyTo}</a>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>`;
+
+    const text = [
+        `Congratulations, ${fellowName || "Fellow"}!`,
+        "",
+        "We are pleased to inform you that your climate action project submission has been reviewed and officially approved by the LeadGreen Fellowship Committee.",
+        "",
+        `Project Title: ${projectTitle || "Your Climate Action Project"}`,
+        referenceId ? `Reference ID: ${referenceId}` : "",
+        personalNote ? "" : "",
+        personalNote ? "NOTE FROM THE REVIEW TEAM:" : "",
+        personalNote || "",
+        "",
+        "You have satisfied your fellowship project requirements. View your approved status here:",
+        portalUrl,
+        "",
+        "Warm regards,",
+        "The LeadGreen Fellowship Review Team"
+    ].filter((line, idx, arr) => !(line === "" && (idx === 0 || arr[idx - 1] === ""))).join("\n");
+
+    return { subject, html, text };
+}
+
+function buildRevisionEmail({ fellowName, projectTitle, referenceId, message, portalUrl, replyTo }) {
+    const safeName = escapeHtml(fellowName || "Fellow");
+    const safeTitle = escapeHtml(projectTitle || "Your Climate Action Project");
+    const safeRef = escapeHtml(referenceId || "");
+    const safeUrl = escapeHtml(portalUrl);
+    const safeReplyTo = escapeHtml(replyTo);
+    const feedbackHtml = formatMessageHtml(message);
 
     const subject = `Action Required: Revision Requested for Your LeadGreen Project${projectTitle ? ` — ${projectTitle}` : ""}`;
 
@@ -167,7 +294,7 @@ function buildRevisionEmail({ fellowName, fellowEmail, projectTitle, referenceId
                             <p style="margin: 0 0 6px 0; color: #D1D5DB; font-weight: 600;">LeadGreen Fellowship Initiative</p>
                             <p style="margin: 0 0 8px 0;">Championing youth-led climate leadership across Africa.</p>
                             <p style="margin: 0; font-size: 11px;">
-                                Need help? Reply to this email or contact <a href="mailto:support@leadgreenfellowship.com" style="color: #6EE7B7; text-decoration: none;">support@leadgreenfellowship.com</a>
+                                Need help? Reply to this email or contact <a href="mailto:${safeReplyTo}" style="color: #6EE7B7; text-decoration: none;">${safeReplyTo}</a>
                             </p>
                         </td>
                     </tr>
@@ -187,18 +314,30 @@ function buildRevisionEmail({ fellowName, fellowEmail, projectTitle, referenceId
         referenceId ? `Reference ID: ${referenceId}` : "",
         "",
         "WHAT YOU NEED TO UPDATE:",
-        feedback,
+        message,
         "",
         "All of your previous answers and uploaded photos have been saved. Use the link below to open your pre-filled form, make the requested updates, and click Submit Revised Project:",
-        resubmitUrl,
+        portalUrl,
         "",
-        "Need help? Reply to this email or contact support@leadgreenfellowship.com.",
+        `Need help? Reply to this email or contact ${replyTo}.`,
         "",
         "Warm regards,",
         "The LeadGreen Fellowship Review Team"
-    ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === "")).join("\n");
+    ].filter((line, idx, arr) => !(line === "" && (idx === 0 || arr[idx - 1] === ""))).join("\n");
 
     return { subject, html, text };
+}
+
+function createGmailTransporter(gmailUser, gmailAppPassword) {
+    return nodemailer.createTransport({
+        host: "smtp.gmail.com",
+        port: 465,
+        secure: true,
+        auth: {
+            user: gmailUser,
+            pass: gmailAppPassword
+        }
+    });
 }
 
 module.exports = async function handler(req, res) {
@@ -225,103 +364,105 @@ module.exports = async function handler(req, res) {
             return res.status(401).json({ ok: false, error: "Invalid or expired admin session. Please log in again." });
         }
 
-        // 2. Verify SendByte API Key configuration
-        const apiKey = (process.env.SENDBYTE_API_KEY || "").trim();
-        if (!apiKey) {
+        // 2. Verify Gmail SMTP configuration in Vercel Environment Variables
+        const gmailUser = (process.env.GMAIL_USER || "").trim();
+        const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "").trim();
+        const fromName = (process.env.GMAIL_FROM_NAME || "LeadGreen Fellowship").trim();
+        const replyTo = (process.env.GMAIL_REPLY_TO || "support@leadgreenfellowship.com").trim();
+
+        if (!gmailUser || !gmailAppPassword) {
             return res.status(503).json({
                 ok: false,
-                code: "SENDBYTE_NOT_CONFIGURED",
-                error: "SENDBYTE_API_KEY is not configured in Vercel Environment Variables yet."
+                code: "GMAIL_NOT_CONFIGURED",
+                error: "Gmail is not connected yet. Add GMAIL_USER and GMAIL_APP_PASSWORD in Vercel Environment Variables and redeploy."
             });
         }
 
-        // 3. Validate payload
+        // 3. Parse & validate payload
         const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+        const decision = String(body.decision || "revision_requested").trim().toLowerCase();
+
+        // Optional admin self-test
+        if (decision === "test") {
+            const target = adminUser.email || gmailUser;
+            const transporter = createGmailTransporter(gmailUser, gmailAppPassword);
+            const info = await transporter.sendMail({
+                from: `"${fromName}" <${gmailUser}>`,
+                to: target,
+                replyTo,
+                subject: "LeadGreen Admin — Gmail Connection Verified",
+                text: `Your LeadGreen Admin panel is now connected to Gmail (${gmailUser}) and ready to send personalized project approval and revision emails to fellows.`,
+                html: `<p><strong>Gmail Connected!</strong></p><p>Your LeadGreen Admin panel is connected to <code>${escapeHtml(gmailUser)}</code> and ready to send personalized project approval and revision emails to fellows.</p>`
+            });
+            return res.status(200).json({
+                ok: true,
+                decision: "test",
+                messageId: info.messageId || "sent",
+                sentTo: target,
+                sentFrom: gmailUser
+            });
+        }
+
+        if (decision !== "approved" && decision !== "revision_requested") {
+            return res.status(400).json({ ok: false, error: "Invalid decision type. Must be 'approved' or 'revision_requested'." });
+        }
+
         const fellowEmail = String(body.fellowEmail || "").trim().toLowerCase();
         const fellowName = String(body.fellowName || "Fellow").trim().slice(0, 120);
         const projectTitle = String(body.projectTitle || "").trim().slice(0, 200);
         const referenceId = String(body.referenceId || "").trim().slice(0, 80);
-        const feedback = String(body.feedback || "").trim().slice(0, 2000);
+        const message = String(body.message !== undefined ? body.message : (body.feedback || "")).trim().slice(0, 2000);
         const customSubject = String(body.subject || "").trim().slice(0, 200);
 
         if (!fellowEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fellowEmail)) {
             return res.status(400).json({ ok: false, error: "A valid fellow email address is required." });
         }
 
-        if (!feedback) {
-            return res.status(400).json({ ok: false, error: "Personalized revision feedback is required." });
+        if (decision === "revision_requested" && !message) {
+            return res.status(400).json({ ok: false, error: "Personalized revision feedback is required when requesting a revision." });
         }
 
-        // 4. Construct direct pre-filled resubmission URL
+        // 4. Construct direct pre-filled portal URL
         const params = new URLSearchParams();
         params.set("email", fellowEmail);
         if (fellowName && fellowName !== "Unknown Fellow") {
             params.set("name", fellowName);
         }
-        const resubmitUrl = `${PORTAL_BASE_URL}/ProjectSubmission.html?${params.toString()}`;
+        const portalUrl = `${PORTAL_BASE_URL}/ProjectSubmission.html?${params.toString()}`;
 
-        const emailContent = buildRevisionEmail({
-            fellowName,
-            fellowEmail,
-            projectTitle,
-            referenceId,
-            feedback,
-            resubmitUrl
-        });
+        const emailContent = decision === "approved"
+            ? buildApprovedEmail({ fellowName, projectTitle, referenceId, message, portalUrl, replyTo })
+            : buildRevisionEmail({ fellowName, projectTitle, referenceId, message, portalUrl, replyTo });
 
-        const payload = {
-            from: DEFAULT_FROM,
-            to: [fellowEmail],
-            reply_to: DEFAULT_REPLY_TO,
+        // 5. Send via Gmail SMTP (nodemailer)
+        const transporter = createGmailTransporter(gmailUser, gmailAppPassword);
+        const info = await transporter.sendMail({
+            from: `"${fromName}" <${gmailUser}>`,
+            to: fellowEmail,
+            replyTo,
             subject: customSubject || emailContent.subject,
             html: emailContent.html,
             text: emailContent.text
-        };
-
-        // 5. Dispatch email via SendByte Africa REST API
-        const sbRes = await fetch(SENDBYTE_ENDPOINT, {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${apiKey}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(payload)
         });
-
-        const sbData = await sbRes.json().catch(() => ({}));
-
-        if (!sbRes.ok) {
-            const errMsg =
-                (sbData.error && sbData.error.message) ||
-                sbData.message ||
-                sbData.error ||
-                `SendByte returned HTTP ${sbRes.status}`;
-            console.error("SendByte dispatch failed:", sbRes.status, sbData);
-            return res.status(502).json({
-                ok: false,
-                error: `SendByte error: ${errMsg}`,
-                providerStatus: sbRes.status
-            });
-        }
-
-        const messageId =
-            sbData.id ||
-            (sbData.data && sbData.data.id) ||
-            sbData.message_id ||
-            "sent";
 
         return res.status(200).json({
             ok: true,
-            messageId,
+            decision,
+            messageId: info.messageId || "sent",
             sentTo: fellowEmail,
+            sentFrom: gmailUser,
             sentBy: adminUser.email,
-            resubmitUrl
+            portalUrl
         });
     } catch (err) {
-        console.error("send-mission-email error:", err);
-        return res.status(500).json({
+        console.error("send-mission-email Gmail error:", err);
+        let friendlyError = err.message || "Unexpected error while sending email via Gmail.";
+        if (err && (err.code === "EAUTH" || /535|Invalid login|BadCredentials/i.test(friendlyError))) {
+            friendlyError = "Gmail rejected the login. Make sure 2-Step Verification is enabled on your Google account and GMAIL_APP_PASSWORD is a valid 16-character App Password (not your normal Gmail password).";
+        }
+        return res.status(502).json({
             ok: false,
-            error: err.message || "Unexpected server error while sending revision email."
+            error: friendlyError
         });
     }
 };
