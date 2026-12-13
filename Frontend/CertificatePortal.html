@@ -66,8 +66,8 @@
     <!-- PDF.js for rendering uploaded PDF certificate templates -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <!-- Unified LeadGreen Design System -->
-    <link rel="stylesheet" href="design-system.css?v=20261023">
-    <script src="portal-nav.js?v=20261023" defer></script>
+    <link rel="stylesheet" href="design-system.css?v=20261123">
+    <script src="portal-nav.js?v=20261120" defer></script>
 
 
     <style>
@@ -761,6 +761,48 @@
             margin-bottom: 24px;
         }
 
+        .download-lang-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            background: var(--ground);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 4px;
+            font-size: 12.5px;
+            color: var(--ink-muted);
+        }
+
+        .download-lang-pills {
+            display: inline-flex;
+            gap: 4px;
+            background: var(--surface);
+            padding: 3px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .dl-lang-pill {
+            border: none;
+            background: transparent;
+            color: var(--ink-muted);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .dl-lang-pill.active {
+            background: var(--brand);
+            color: #FFFFFF;
+        }
+
         .panel-footer-meta {
             padding-top: 18px;
         }
@@ -1240,24 +1282,27 @@
                         <span id="standardNoticeText">Calibrated official fellowship calligraphy and vector layout applied automatically.</span>
                     </div>
 
-                    <!-- Download Actions -->
+                    <!-- Download Actions (Live Payment-Verified Only) -->
                     <div class="download-stack">
-                        <div class="standard-notice" style="background: #F3F4F6; border: 1px solid #E5E7EB; color: #4B5563; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                            <i class="fa-solid fa-circle-info" style="color: #6B7280;"></i>
-                            <span id="deactivatedNoticeText">Certificate downloading is available upon graduation</span>
+                        <div class="download-lang-bar">
+                            <span id="downloadLangLabel"><i class="fa-solid fa-language" style="color:var(--brand); margin-right:6px;"></i>Certificate Version (EN / FR):</span>
+                            <div class="download-lang-pills" role="group" aria-label="Choose download language">
+                                <button type="button" class="dl-lang-pill active" id="dlLangEn" onclick="switchLanguage('EN')">English</button>
+                                <button type="button" class="dl-lang-pill" id="dlLangFr" onclick="switchLanguage('FR')">Français</button>
+                            </div>
                         </div>
 
-                        <button type="button" class="btn-solid-primary" id="btnDownloadPdf" disabled aria-disabled="true" title="Certificate downloading is available upon graduation" onclick="return false;">
+                        <button type="button" class="btn-solid-primary" id="btnDownloadPdf" disabled onclick="downloadOfficialPdf()">
                             <i class="fa-solid fa-file-pdf"></i>
-                            <span id="btnPdfText">Download Official PDF</span>
+                            <span id="btnPdfText">Download Official PDF (English)</span>
                         </button>
 
-                        <button type="button" class="btn-outline-primary" id="btnDownloadPng" disabled aria-disabled="true" title="Certificate downloading is available upon graduation" onclick="return false;">
+                        <button type="button" class="btn-outline-primary" id="btnDownloadPng" disabled onclick="downloadHighResPng()">
                             <i class="fa-solid fa-image"></i>
                             <span id="btnPngText">Download High-Res Image (PNG)</span>
                         </button>
 
-                        <button type="button" class="btn-linkedin-action" id="btnLinkedInAction" disabled aria-disabled="true" title="Adding credential to LinkedIn is available upon graduation" onclick="return false;">
+                        <button type="button" class="btn-linkedin-action" id="btnLinkedInAction" disabled onclick="openLinkedInModal()">
                             <i class="fa-brands fa-linkedin"></i>
                             <span id="btnLinkedInText">Add Credential to LinkedIn</span>
                         </button>
@@ -1327,7 +1372,7 @@
     <!-- Firebase & Core Generator Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
-        import { getFirestore, collection, query, where, getDocs, limit, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+        import { initializeFirestore, getFirestore, collection, query, where, getDocs, limit, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
 
         // Firebase Configuration
         const firebaseConfig = {
@@ -1340,7 +1385,89 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        let db;
+        try {
+            db = initializeFirestore(app, { experimentalForceLongPolling: true });
+        } catch (_) {
+            db = getFirestore(app);
+        }
+
+        const FIRESTORE_REST_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+
+        // Private closure-protected verified payment record (cannot be forged via window.appState)
+        let verifiedPaymentSession = null;
+
+        function isPaymentRecordPaid(data) {
+            if (!data || typeof data !== 'object') return false;
+            const st = String(data.status || '').trim().toLowerCase();
+            return st === 'paid' || st === 'successful';
+        }
+
+        function withTimeout(promise, ms, label) {
+            return new Promise((resolve, reject) => {
+                const t = setTimeout(() => reject(new Error(`${label || 'Request'} timed out`)), ms);
+                Promise.resolve(promise).then(
+                    v => { clearTimeout(t); resolve(v); },
+                    e => { clearTimeout(t); reject(e); }
+                );
+            });
+        }
+
+        function fromFirestoreRestFields(fields) {
+            const out = {};
+            if (!fields || typeof fields !== 'object') return out;
+            Object.keys(fields).forEach(k => {
+                const v = fields[k];
+                if (!v || typeof v !== 'object') return;
+                if ('stringValue' in v) out[k] = v.stringValue;
+                else if ('integerValue' in v) out[k] = parseInt(v.integerValue, 10);
+                else if ('doubleValue' in v) out[k] = Number(v.doubleValue);
+                else if ('booleanValue' in v) out[k] = Boolean(v.booleanValue);
+                else if ('timestampValue' in v) out[k] = v.timestampValue;
+            });
+            return out;
+        }
+
+        async function fetchPaymentDocLive(docId) {
+            if (!docId || String(docId).startsWith('GLOBAL_LAYOUT')) return null;
+            try {
+                const snap = await withTimeout(getDoc(doc(db, "certificate_payments", docId)), 10000, 'Payment check');
+                return snap.exists() ? snap.data() : null;
+            } catch (sdkErr) {
+                console.warn("SDK live payment re-check fell back to HTTPS REST:", sdkErr);
+                const resp = await withTimeout(
+                    fetch(`${FIRESTORE_REST_BASE}/certificate_payments/${encodeURIComponent(docId)}`),
+                    10000,
+                    'REST payment check'
+                );
+                if (resp.status === 404) return null;
+                if (!resp.ok) throw new Error(`Verification server returned HTTP ${resp.status}`);
+                const payload = await resp.json();
+                return payload && payload.fields ? fromFirestoreRestFields(payload.fields) : null;
+            }
+        }
+
+        async function fetchAllPaymentsRest() {
+            const all = [];
+            let pageToken = '';
+            let guard = 0;
+            do {
+                guard++;
+                const url = `${FIRESTORE_REST_BASE}/certificate_payments?pageSize=300${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
+                const resp = await withTimeout(fetch(url), 12000, 'REST payment lookup');
+                if (!resp.ok) throw new Error(`Lookup returned HTTP ${resp.status}`);
+                const json = await resp.json();
+                if (Array.isArray(json.documents)) {
+                    json.documents.forEach(d => {
+                        const id = (d.name || '').split('/').pop();
+                        if (!id || id.startsWith('GLOBAL_LAYOUT')) return;
+                        all.push({ id, data: fromFirestoreRestFields(d.fields) });
+                    });
+                }
+                pageToken = json.nextPageToken || '';
+            } while (pageToken && guard < 15);
+            return all;
+        }
 
         // State Store
         window.appState = {
@@ -1606,14 +1733,31 @@
                 console.error("Error preloading template assets:", err);
             }
 
-            // Prime admin layout state without blocking rendering on Firestore
-            getDoc(doc(db, "certificate_payments", "GLOBAL_LAYOUT"))
-                .then((layoutSnap) => {
-                    if (layoutSnap.exists()) {
-                        applyLayoutData(layoutSnap.data(), null);
+            // Prime admin layout state (EN + FR) without blocking rendering on Firestore
+            const primeLayoutDoc = async (docName, langHint) => {
+                try {
+                    const snap = await withTimeout(getDoc(doc(db, "certificate_payments", docName)), 10000, docName);
+                    if (snap.exists()) return applyLayoutData(snap.data(), langHint);
+                } catch (_) {
+                    try {
+                        const r = await withTimeout(fetch(`${FIRESTORE_REST_BASE}/certificate_payments/${encodeURIComponent(docName)}`), 10000, `${docName} REST`);
+                        if (r.ok) {
+                            const j = await r.json();
+                            if (j && j.fields) return applyLayoutData(fromFirestoreRestFields(j.fields), langHint);
+                        }
+                    } catch (restErr) {
+                        console.warn(`Layout fallback failed for ${docName}:`, restErr);
                     }
-                })
-                .catch((e) => console.warn("Initial GLOBAL_LAYOUT fetch error:", e));
+                }
+                return false;
+            };
+            Promise.all([
+                primeLayoutDoc("GLOBAL_LAYOUT", null),
+                primeLayoutDoc("GLOBAL_LAYOUT_EN", 'EN'),
+                primeLayoutDoc("GLOBAL_LAYOUT_FR", 'FR')
+            ]).then((results) => {
+                if (results.some(Boolean)) renderCanvas();
+            });
         }
 
         preloadTemplates();
@@ -1655,12 +1799,15 @@
                 caseTitle: "Title Case",
                 caseLower: "lowercase",
                 caseReset: "Reset",
-                standardNoticeText: "Calibrated official fellowship calligraphy and vector layout applied automatically.",
-                deactivatedNoticeText: "Certificate downloading is available upon graduation",
-                btnPdfText: "Download Official PDF",
-                btnPdfGenerating: "Building Vector PDF...",
+                standardNoticeText: "Verified payment record active. You may download both the English and French versions of your official certificate.",
+                downloadLangLabel: "Certificate Version (EN / FR):",
+                btnPdfText: "Download Official PDF (English)",
+                btnPdfGenerating: "Verifying Payment & Building PDF...",
                 btnPngText: "Download High-Res Image (PNG)",
+                btnPngGenerating: "Verifying Payment & Exporting PNG...",
                 btnLinkedInText: "Add Credential to LinkedIn",
+                paymentRequiredError: "Payment verification is required before downloading. Please verify your paid registration record.",
+                nameTooShortHint: "Please enter your registered email address or your full name (first and last name).",
                 btnSignOutText: "Check another fellow email",
                 liModalHeading: "Add Certificate to LinkedIn",
                 liModalLead: "Add your verified LeadGreen credential to your LinkedIn profile with these details:",
@@ -1711,12 +1858,15 @@
                 caseTitle: "Casse du Titre",
                 caseLower: "minuscules",
                 caseReset: "Réinitialiser",
-                standardNoticeText: "Calligraphie officielle de la bourse et mise en page vectorielle appliquées automatiquement.",
-                deactivatedNoticeText: "Le téléchargement du certificat sera disponible lors de la remise des diplômes.",
-                btnPdfText: "Télécharger le PDF Officiel",
-                btnPdfGenerating: "Création du PDF Vectoriel...",
+                standardNoticeText: "Paiement vérifié et actif. Vous pouvez télécharger les versions française et anglaise de votre certificat officiel.",
+                downloadLangLabel: "Version du Certificat (EN / FR) :",
+                btnPdfText: "Télécharger le PDF Officiel (Français)",
+                btnPdfGenerating: "Vérification du paiement & PDF...",
                 btnPngText: "Télécharger l'Image Haute Résolution (PNG)",
+                btnPngGenerating: "Vérification du paiement & PNG...",
                 btnLinkedInText: "Ajouter le Certificat à LinkedIn",
+                paymentRequiredError: "La vérification du paiement est obligatoire avant tout téléchargement. Veuillez vérifier votre dossier payé.",
+                nameTooShortHint: "Veuillez saisir votre adresse e-mail enregistrée ou votre nom complet (prénom et nom).",
                 btnSignOutText: "Vérifier un autre nom ou e-mail",
                 liModalHeading: "Ajouter le Certificat à LinkedIn",
                 liModalLead: "Ajoutez vos compétences vérifiées LeadGreen à votre profil LinkedIn avec ces informations :",
@@ -1816,18 +1966,23 @@
             // Standard Notice & Download Stack
             const elStdNotice = document.getElementById('standardNoticeText');
             if (elStdNotice) elStdNotice.innerText = dict.standardNoticeText;
-            const elDeactNotice = document.getElementById('deactivatedNoticeText');
-            if (elDeactNotice) elDeactNotice.innerText = dict.deactivatedNoticeText;
+            const elDlLangLabel = document.getElementById('downloadLangLabel');
+            if (elDlLangLabel) elDlLangLabel.innerHTML = `<i class="fa-solid fa-language" style="color:var(--brand); margin-right:6px;"></i>${dict.downloadLangLabel}`;
+            const dlEn = document.getElementById('dlLangEn');
+            const dlFr = document.getElementById('dlLangFr');
+            if (dlEn) dlEn.classList.toggle('active', lang !== 'FR');
+            if (dlFr) dlFr.classList.toggle('active', lang === 'FR');
+            const isVerified = Boolean(verifiedPaymentSession && verifiedPaymentSession.docId);
             const elBtnPdf = document.getElementById('btnDownloadPdf');
-            if (elBtnPdf) elBtnPdf.disabled = true;
+            if (elBtnPdf) elBtnPdf.disabled = !isVerified;
             const elBtnPdfText = document.getElementById('btnPdfText');
             if (elBtnPdfText) elBtnPdfText.innerText = dict.btnPdfText;
             const elBtnPng = document.getElementById('btnDownloadPng');
-            if (elBtnPng) elBtnPng.disabled = true;
+            if (elBtnPng) elBtnPng.disabled = !isVerified;
             const elBtnPngText = document.getElementById('btnPngText');
             if (elBtnPngText) elBtnPngText.innerText = dict.btnPngText;
             const elBtnLinkedIn = document.getElementById('btnLinkedInAction');
-            if (elBtnLinkedIn) elBtnLinkedIn.disabled = true;
+            if (elBtnLinkedIn) elBtnLinkedIn.disabled = !isVerified;
             const elBtnLinkedInText = document.getElementById('btnLinkedInText');
             if (elBtnLinkedInText) elBtnLinkedInText.innerText = dict.btnLinkedInText;
             const elBtnSignOutText = document.getElementById('btnSignOutText');
@@ -1901,12 +2056,9 @@
             }
 
             const queryParam = urlParams.get('email') || urlParams.get('name') || urlParams.get('q');
-            const demoParam = urlParams.get('demo') || urlParams.get('preview');
             if (queryParam) {
                 document.getElementById('fellowEmail').value = queryParam.trim();
                 executeVerification(queryParam.trim());
-            } else if (demoParam === '1' || demoParam === 'true') {
-                window.loadSamplePreview();
             }
         }
 
@@ -1949,88 +2101,103 @@
                 let matchedDoc = null;
                 let matchedId = null;
 
-                // 1. Direct fast query if query is an email address
+                // Helper to normalize names (strips accents and punctuation cleanly for EN & FR names)
+                const normalizeName = (s) => String(s || '')
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, ' ')
+                    .trim();
+
+                // Require either a valid email OR at least 2 name words so single-word guesses cannot unlock paid records
+                if (!isEmail) {
+                    const nameWordsCheck = normalizeName(input).split(' ').filter(w => w.length > 1);
+                    if (nameWordsCheck.length < 2) {
+                        window.showToast(dict.nameTooShortHint);
+                        handleUnpaidStatus(input);
+                        return;
+                    }
+                }
+
+                // 1. Direct fast query if input is an email address
                 if (isEmail) {
                     try {
-                        const q = query(paymentsRef, where("email", "==", normalizedQuery), limit(1));
-                        const querySnapshot = await getDocs(q);
-                        if (!querySnapshot.empty) {
-                            const d = querySnapshot.docs[0].data();
-                            if (d.status === 'paid' || d.status === 'successful' || !d.status) {
+                        const q = query(paymentsRef, where("email", "==", normalizedQuery), limit(5));
+                        const querySnapshot = await withTimeout(getDocs(q), 10000, 'Email verification');
+                        querySnapshot.forEach(docSnap => {
+                            if (matchedDoc || docSnap.id.startsWith('GLOBAL_LAYOUT')) return;
+                            const d = docSnap.data();
+                            if (isPaymentRecordPaid(d) && (d.email || '').toLowerCase().trim() === normalizedQuery) {
                                 matchedDoc = d;
-                                matchedId = querySnapshot.docs[0].id;
+                                matchedId = docSnap.id;
                             }
-                        }
+                        });
                     } catch (emailQueryErr) {
                         console.warn("Direct email query error, falling back to full scan:", emailQueryErr);
                     }
                 }
 
-                // 2. Name search or fallback collection scan
+                // 2. Strict verified collection scan (handles mixed-case emails & exact full-name matches, with REST fallback)
                 if (!matchedDoc) {
-                    const allSnap = await getDocs(paymentsRef);
-                    const cleanQuery = normalizedQuery.replace(/[^a-z0-9]/g, ' ').replace(/\s+/g, ' ').trim();
+                    let records = [];
+                    try {
+                        const allSnap = await withTimeout(getDocs(paymentsRef), 12000, 'Registry scan');
+                        allSnap.forEach(docSnap => {
+                            if (!docSnap.id.startsWith('GLOBAL_LAYOUT')) {
+                                records.push({ id: docSnap.id, data: docSnap.data() });
+                            }
+                        });
+                    } catch (scanErr) {
+                        console.warn("SDK registry scan slow/failed, switching to HTTPS REST fallback:", scanErr);
+                        records = await fetchAllPaymentsRest();
+                    }
+
+                    const cleanQuery = normalizeName(input);
                     const queryWords = cleanQuery.split(' ').filter(w => w.length > 1);
 
-                    let bestCandidate = null;
-                    let bestScore = 0;
-
-                    allSnap.forEach(docSnap => {
-                        if (docSnap.id.startsWith('GLOBAL_LAYOUT')) return;
-                        const data = docSnap.data();
-                        const isPaid = (data.status === 'paid' || data.status === 'successful' || !data.status);
-                        if (!isPaid) return;
+                    for (const rec of records) {
+                        const data = rec.data;
+                        if (!isPaymentRecordPaid(data)) continue;
 
                         const docEmail = (data.email || '').toLowerCase().trim();
-                        const docName = (data.fullName || '').toLowerCase().trim();
-                        const cleanDocName = docName.replace(/[^a-z0-9]/g, ' ').replace(/\s+/g, ' ').trim();
-
-                        // Exact email match
-                        if (docEmail === normalizedQuery) {
-                            matchedDoc = data;
-                            matchedId = docSnap.id;
-                            return;
+                        if (isEmail) {
+                            if (docEmail === normalizedQuery) {
+                                matchedDoc = data;
+                                matchedId = rec.id;
+                                break;
+                            }
+                            continue;
                         }
 
-                        // Exact name match
+                        // Name lookup: require exact full name OR exact full-word set match (handles First/Last order swap)
+                        const cleanDocName = normalizeName(data.fullName || '');
+                        if (!cleanDocName) continue;
+
                         if (cleanDocName === cleanQuery) {
                             matchedDoc = data;
-                            matchedId = docSnap.id;
-                            return;
+                            matchedId = rec.id;
+                            break;
                         }
 
-                        // Substring match
-                        if (cleanDocName && cleanQuery && (cleanDocName.includes(cleanQuery) || cleanQuery.includes(cleanDocName))) {
-                            if (bestScore < 10) {
-                                bestCandidate = { data, id: docSnap.id };
-                                bestScore = 10;
+                        const docWords = cleanDocName.split(' ').filter(w => w.length > 1);
+                        if (queryWords.length >= 2 && docWords.length >= 2) {
+                            const docSet = new Set(docWords);
+                            const allQueryWordsInDoc = queryWords.every(w => docSet.has(w));
+                            // Require at least 2 exact word matches and matching full name structure
+                            if (allQueryWordsInDoc && queryWords.length >= Math.min(docWords.length, 2)) {
+                                matchedDoc = data;
+                                matchedId = rec.id;
+                                break;
                             }
                         }
-
-                        // Word-token match (all words in search query appear in name)
-                        if (queryWords.length > 0) {
-                            let matchCount = 0;
-                            for (const word of queryWords) {
-                                if (cleanDocName.includes(word) || docEmail.includes(word)) {
-                                    matchCount++;
-                                }
-                            }
-                            if (matchCount === queryWords.length && matchCount > bestScore) {
-                                bestCandidate = { data, id: docSnap.id };
-                                bestScore = matchCount;
-                            }
-                        }
-                    });
-
-                    if (!matchedDoc && bestCandidate) {
-                        matchedDoc = bestCandidate.data;
-                        matchedId = bestCandidate.id;
                     }
                 }
 
-                if (matchedDoc) {
+                if (matchedDoc && matchedId && isPaymentRecordPaid(matchedDoc)) {
                     handlePaidSuccess(matchedDoc, matchedId);
                 } else {
+                    verifiedPaymentSession = null;
+                    window.appState.verifiedFellow = null;
                     handleUnpaidStatus(input);
                 }
             } catch (err) {
@@ -2071,14 +2238,27 @@
         }
 
         function handlePaidSuccess(record, docId) {
+            if (!docId || !isPaymentRecordPaid(record)) {
+                return;
+            }
             const rawName = (record.fullName || "Esteemed Fellow").trim();
             const formattedName = toTitleCase(rawName);
+            const verifiedRef = record.paymentReference || docId || "LG-CERT";
+
+            verifiedPaymentSession = {
+                docId: docId,
+                fullName: formattedName,
+                rawName: rawName,
+                email: (record.email || '').toLowerCase().trim(),
+                reference: verifiedRef,
+                status: String(record.status || '').toLowerCase().trim()
+            };
 
             window.appState.verifiedFellow = {
                 fullName: formattedName,
                 rawName: rawName,
-                email: record.email,
-                reference: record.paymentReference || docId || "LG-CERT",
+                email: verifiedPaymentSession.email,
+                reference: verifiedRef,
                 amount: record.amount,
                 currency: record.currency
             };
@@ -2096,32 +2276,68 @@
             document.getElementById('unverifiedPanel').style.display = 'none';
             document.getElementById('verifiedPanel').style.display = 'block';
 
+            // Unlock download & LinkedIn controls for verified paid fellow
+            const btnPdf = document.getElementById('btnDownloadPdf');
+            const btnPng = document.getElementById('btnDownloadPng');
+            const btnLi = document.getElementById('btnLinkedInAction');
+            if (btnPdf) btnPdf.disabled = false;
+            if (btnPng) btnPng.disabled = false;
+            if (btnLi) btnLi.disabled = false;
+
             // Populate Fellow Data
             const displayName = window.appState.verifiedFellow.fullName;
             updateStudioGreeting();
-            document.getElementById('credIdDisplay').innerText = window.appState.verifiedFellow.reference;
+            document.getElementById('credIdDisplay').innerText = verifiedRef;
             document.getElementById('customNameInput').value = displayName;
-            document.getElementById('liCertId').innerText = window.appState.verifiedFellow.reference;
+            document.getElementById('liCertId').innerText = verifiedRef;
 
-            // Re-render Certificate with fellow's name
+            // Sync active language labels & render clean verified certificate
+            applyLanguage(window.appState.language || 'EN');
             renderCanvas();
             const dict = I18N[window.appState.language || 'EN'] || I18N.EN;
             window.showToast(dict.toastVerified);
         }
 
-        window.handlePaidSuccess = handlePaidSuccess;
+        function lockPortalToUnverified(reasonMsg) {
+            verifiedPaymentSession = null;
+            window.appState.verifiedFellow = null;
+            const btnPdf = document.getElementById('btnDownloadPdf');
+            const btnPng = document.getElementById('btnDownloadPng');
+            const btnLi = document.getElementById('btnLinkedInAction');
+            if (btnPdf) btnPdf.disabled = true;
+            if (btnPng) btnPng.disabled = true;
+            if (btnLi) btnLi.disabled = true;
+            document.getElementById('verifiedPanel').style.display = 'none';
+            document.getElementById('unverifiedPanel').style.display = 'block';
+            renderCanvas();
+            if (reasonMsg) window.showToast(reasonMsg);
+        }
 
-        // Sample Preview Helper
-        window.loadSamplePreview = function () {
-            handlePaidSuccess({
-                fullName: "Dr. Alexandria Morgan",
-                email: "fellow@leadgreenfellowship.org",
-                paymentReference: "LG-FELLOW-2026-9042",
-                amount: "1.99",
-                currency: "USD"
-            }, "LG-DEMO-RECORD");
-            window.showToast("Sample preview loaded");
-        };
+        // MANDATORY LIVE PAYMENT GATE: Always re-check Firestore payment record before approving ANY download
+        async function assertVerifiedPaidRecord() {
+            const dict = I18N[window.appState.language || 'EN'] || I18N.EN;
+            if (!verifiedPaymentSession || !verifiedPaymentSession.docId) {
+                lockPortalToUnverified(dict.paymentRequiredError);
+                return null;
+            }
+            const liveDoc = await fetchPaymentDocLive(verifiedPaymentSession.docId);
+            if (!liveDoc || !isPaymentRecordPaid(liveDoc)) {
+                const lookupHint = verifiedPaymentSession.email || verifiedPaymentSession.fullName || 'this record';
+                lockPortalToUnverified(dict.paymentRequiredError);
+                handleUnpaidStatus(lookupHint);
+                return null;
+            }
+            const liveEmail = (liveDoc.email || '').toLowerCase().trim();
+            if (verifiedPaymentSession.email && liveEmail && liveEmail !== verifiedPaymentSession.email) {
+                lockPortalToUnverified(dict.paymentRequiredError);
+                return null;
+            }
+            return {
+                docId: verifiedPaymentSession.docId,
+                data: liveDoc,
+                reference: liveDoc.paymentReference || verifiedPaymentSession.reference || verifiedPaymentSession.docId
+            };
+        }
 
         // Real-Time Canvas Rendering Engine
         async function renderCanvas() {
@@ -2195,17 +2411,38 @@
 
             ctx.fillText(name, posX, posY);
 
-            // Draw Verification Code at bottom left
-            const certRef = state.verifiedFellow?.reference || '';
+            // Draw Verification Code at bottom left (verified fellows only)
+            const isVerifiedPaid = Boolean(verifiedPaymentSession && verifiedPaymentSession.docId);
+            const certRef = isVerifiedPaid ? (verifiedPaymentSession.reference || '') : '';
             if (certRef) {
                 ctx.font = "12px 'Inter', monospace";
                 ctx.fillStyle = "#6B7280";
                 ctx.textAlign = "left";
                 ctx.fillText(`ID: ${certRef}`, 70, canvas.height - 40);
+            } else {
+                // Subtle diagonal preview watermark until payment is verified
+                ctx.save();
+                ctx.translate(canvas.width / 2, canvas.height / 2);
+                ctx.rotate(-0.32);
+                ctx.font = "700 42px 'Inter', sans-serif";
+                ctx.fillStyle = "rgba(13, 43, 29, 0.12)";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                const wm = isEnglish ? "PREVIEW — VERIFY PAYMENT TO DOWNLOAD" : "APERÇU — VÉRIFIEZ LE PAIEMENT POUR TÉLÉCHARGER";
+                ctx.fillText(wm, 0, -140);
+                ctx.fillText(wm, 0, 180);
+                ctx.restore();
             }
 
             if (overlay) overlay.style.display = 'none';
         }
+
+        // Prevent right-click saving of unverified preview canvas
+        canvas.addEventListener('contextmenu', (e) => {
+            if (!verifiedPaymentSession || !verifiedPaymentSession.docId) {
+                e.preventDefault();
+            }
+        });
 
         // Controls: Name Input Listener
         document.getElementById('customNameInput').addEventListener('input', () => {
@@ -2214,6 +2451,7 @@
 
         // Sign Out / Switch Fellow
         document.getElementById('btnSignOut').addEventListener('click', () => {
+            verifiedPaymentSession = null;
             window.appState.verifiedFellow = null;
             document.getElementById('verifiedPanel').style.display = 'none';
             document.getElementById('unverifiedPanel').style.display = 'block';
@@ -2223,17 +2461,271 @@
             renderCanvas();
         });
 
+        function sanitizeDownloadFilename(name) {
+            return String(name || 'LeadGreen_Fellow')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9_-]+/g, '_')
+                .replace(/^_+|_+$/g, '') || 'LeadGreen_Fellow';
+        }
+
         // -------------------------------------------------------------
-        // EXPORT: CERTIFICATE DOWNLOADING DEACTIVATED
+        // EXPORT: HIGH-RES PNG (EN & FR — LIVE PAYMENT VERIFIED)
         // -------------------------------------------------------------
-        window.downloadHighResPng = function () {
-            window.showToast(window.appState.language === 'FR' ? 'Le téléchargement du certificat sera disponible lors de la remise des diplômes.' : 'Certificate downloading is available upon graduation.');
-            return false;
+        window.downloadHighResPng = async function () {
+            const dict = I18N[window.appState.language || 'EN'] || I18N.EN;
+            const btn = document.getElementById('btnDownloadPng');
+            const btnText = document.getElementById('btnPngText');
+            if (btn) btn.disabled = true;
+            if (btnText) btnText.innerText = dict.btnPngGenerating;
+
+            try {
+                // Always verify live payment status in Firestore before approving download
+                const verified = await assertVerifiedPaidRecord();
+                if (!verified) return false;
+
+                await renderCanvas();
+
+                const name = (document.getElementById('customNameInput').value || verifiedPaymentSession.fullName || 'LeadGreen_Fellow').trim();
+                const cleanName = sanitizeDownloadFilename(name);
+                const filename = `LeadGreen_Certificate_${window.appState.language}_${cleanName}.png`;
+
+                const triggerBlobDownload = (blob) => {
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => window.URL.revokeObjectURL(url), 4000);
+                };
+
+                await new Promise((resolve, reject) => {
+                    if (typeof canvas.toBlob === 'function') {
+                        canvas.toBlob((blob) => {
+                            if (blob) {
+                                triggerBlobDownload(blob);
+                                resolve();
+                            } else {
+                                const a = document.createElement('a');
+                                a.href = canvas.toDataURL('image/png', 1.0);
+                                a.download = filename;
+                                document.body.appendChild(a);
+                                a.click();
+                                document.body.removeChild(a);
+                                resolve();
+                            }
+                        }, 'image/png', 1.0);
+                    } else {
+                        const a = document.createElement('a');
+                        a.href = canvas.toDataURL('image/png', 1.0);
+                        a.download = filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        resolve();
+                    }
+                });
+
+                window.showToast(dict.toastPngDone);
+            } catch (err) {
+                console.error("PNG download failed:", err);
+                window.showToast(window.appState.language === 'FR'
+                    ? "Impossible de vérifier ou télécharger l'image PNG. Réessayez."
+                    : "Could not verify payment or export PNG. Please try again.");
+            } finally {
+                const curDict = I18N[window.appState.language || 'EN'] || I18N.EN;
+                if (btn) btn.disabled = !Boolean(verifiedPaymentSession && verifiedPaymentSession.docId);
+                if (btnText) btnText.innerText = curDict.btnPngText;
+            }
         };
 
-        window.downloadOfficialPdf = function () {
-            window.showToast(window.appState.language === 'FR' ? 'Le téléchargement du certificat sera disponible lors de la remise des diplômes.' : 'Certificate downloading is available upon graduation.');
-            return false;
+        // -------------------------------------------------------------
+        // EXPORT: OFFICIAL VECTOR PDF (EN & FR — LIVE PAYMENT VERIFIED)
+        // -------------------------------------------------------------
+        window.downloadOfficialPdf = async function () {
+            const dict = I18N[window.appState.language || 'EN'] || I18N.EN;
+            const btn = document.getElementById('btnDownloadPdf');
+            const btnText = document.getElementById('btnPdfText');
+            if (btn) btn.disabled = true;
+            if (btnText) btnText.innerText = dict.btnPdfGenerating;
+
+            try {
+                // Always verify live payment status in Firestore before approving PDF download
+                const verified = await assertVerifiedPaidRecord();
+                if (!verified) return false;
+
+                window.showToast(dict.toastPdfGenerating);
+
+                const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
+                const pdfDoc = await PDFDocument.create();
+                if (window.fontkit) pdfDoc.registerFontkit(window.fontkit);
+
+                const baseWidth = canvas.width;   // 1570
+                const baseHeight = canvas.height; // 1123
+                let page = null;
+
+                const isEnglish = window.appState.language === 'EN';
+                const customSrc = isEnglish ? window.appState.customTemplateEn : window.appState.customTemplateFr;
+                const defaultPdf = isEnglish ? 'certificate_template_en.pdf' : 'certificate_template_fr.pdf';
+                const defaultPng = isEnglish ? 'certificate_template_en.png' : 'certificate_template.png';
+
+                // 1. Check custom uploaded template (could be PDF or Image data URL from GLOBAL_LAYOUT_EN / GLOBAL_LAYOUT_FR)
+                if (customSrc) {
+                    try {
+                        let arrayBuffer = null;
+                        if (customSrc.startsWith('data:')) {
+                            const base64Part = customSrc.split(',')[1];
+                            const binaryStr = atob(base64Part);
+                            const bytes = new Uint8Array(binaryStr.length);
+                            for (let i = 0; i < binaryStr.length; i++) {
+                                bytes[i] = binaryStr.charCodeAt(i);
+                            }
+                            arrayBuffer = bytes.buffer;
+                        } else {
+                            const r = await fetch(customSrc);
+                            if (r.ok) arrayBuffer = await r.arrayBuffer();
+                        }
+
+                        if (arrayBuffer && arrayBuffer.byteLength > 8) {
+                            const header = String.fromCharCode(...new Uint8Array(arrayBuffer.slice(0, 5)));
+                            if (header === '%PDF-') {
+                                const donorPdf = await PDFDocument.load(arrayBuffer);
+                                const [donorPage] = await pdfDoc.copyPages(donorPdf, [0]);
+                                page = pdfDoc.addPage(donorPage);
+                            } else {
+                                page = pdfDoc.addPage([baseWidth, baseHeight]);
+                                let bgImage = null;
+                                try {
+                                    bgImage = await pdfDoc.embedJpg(arrayBuffer);
+                                } catch (e1) {
+                                    bgImage = await pdfDoc.embedPng(arrayBuffer);
+                                }
+                                if (bgImage) {
+                                    page.drawImage(bgImage, { x: 0, y: 0, width: baseWidth, height: baseHeight });
+                                }
+                            }
+                        }
+                    } catch (customErr) {
+                        console.warn("Could not embed custom template into PDF, trying defaults:", customErr);
+                    }
+                }
+
+                // 2. Fallback to repository vector PDF donor template (EN or FR)
+                if (!page) {
+                    try {
+                        const pdfRes = await fetch(defaultPdf);
+                        if (pdfRes.ok) {
+                            const pdfBytes = await pdfRes.arrayBuffer();
+                            const donorPdf = await PDFDocument.load(pdfBytes);
+                            const [donorPage] = await pdfDoc.copyPages(donorPdf, [0]);
+                            page = pdfDoc.addPage(donorPage);
+                        }
+                    } catch (pdfErr) {
+                        console.warn("Could not copy default PDF template, trying PNG fallback:", pdfErr);
+                    }
+                }
+
+                // 3. Fallback to default PNG template image
+                if (!page) {
+                    page = pdfDoc.addPage([baseWidth, baseHeight]);
+                    try {
+                        const imgRes = await fetch(defaultPng);
+                        if (imgRes.ok) {
+                            const imgBytes = await imgRes.arrayBuffer();
+                            const bgImage = await pdfDoc.embedPng(imgBytes);
+                            page.drawImage(bgImage, { x: 0, y: 0, width: baseWidth, height: baseHeight });
+                        }
+                    } catch (pngErr) {
+                        console.warn("Could not embed fallback PNG:", pngErr);
+                    }
+                }
+
+                // Scale coordinates proportionally to actual PDF page dimensions
+                const { width: pageW, height: pageH } = page.getSize();
+                const scaleX = pageW / baseWidth;
+                const scaleY = pageH / baseHeight;
+
+                // 4. Embed Font (Official The Seasons Light with Standard fallback)
+                let nameFont = null;
+                if (window.appState.fontBytes) {
+                    try {
+                        nameFont = await pdfDoc.embedFont(window.appState.fontBytes);
+                    } catch (e) {
+                        console.warn("Failed embedding The Seasons Light font in PDF, falling back to TimesRomanBold", e);
+                    }
+                }
+                if (!nameFont) {
+                    nameFont = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
+                }
+
+                // 5. Draw Fellow Name with dynamic sizing, Unicode-safe encoding, and auto-fit
+                const rawDisplayName = (document.getElementById('customNameInput').value || verifiedPaymentSession.fullName || 'LeadGreen Fellow').trim();
+                let name = rawDisplayName;
+                let fontSize = (isEnglish ? (window.appState.defaultFontSizeEn || 54) : (window.appState.defaultFontSizeFr || 54)) * scaleY;
+                try {
+                    nameFont.widthOfTextAtSize(name, fontSize);
+                } catch (encErr) {
+                    console.warn("Font could not encode raw Unicode glyphs, normalizing diacritics:", encErr);
+                    name = rawDisplayName.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^ -~ -ÿ]/g, '') || 'LeadGreen Fellow';
+                }
+                let textWidth = nameFont.widthOfTextAtSize(name, fontSize);
+                const maxNameWidth = 1100 * scaleX;
+                if (textWidth > maxNameWidth) {
+                    fontSize = Math.floor(fontSize * (maxNameWidth / textWidth));
+                    textWidth = nameFont.widthOfTextAtSize(name, fontSize);
+                }
+
+                // Convert Canvas Y (from top) to PDF Y (from bottom)
+                const verticalPos = isEnglish ? window.appState.defaultVerticalPosEn : window.appState.defaultVerticalPosFr;
+                const pdfX = (pageW - textWidth) / 2;
+                const pdfY = pageH - ((verticalPos + 21) * scaleY);
+
+                page.drawText(name, {
+                    x: pdfX,
+                    y: pdfY,
+                    size: fontSize,
+                    font: nameFont,
+                    color: rgb(0.08, 0.1, 0.12)
+                });
+
+                // 6. Draw Verified Credential ID
+                const ref = verified.reference || '';
+                if (ref) {
+                    const codeFont = await pdfDoc.embedFont(StandardFonts.Courier);
+                    page.drawText(`ID: ${ref}`, {
+                        x: 70 * scaleX,
+                        y: 35 * scaleY,
+                        size: 11 * scaleY,
+                        font: codeFont,
+                        color: rgb(0.5, 0.55, 0.6)
+                    });
+                }
+
+                // 7. Save & Download
+                const pdfBytes = await pdfDoc.save();
+                const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+                const url = window.URL.createObjectURL(blob);
+
+                const cleanName = sanitizeDownloadFilename(name);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `LeadGreen_Certificate_${window.appState.language}_${cleanName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => window.URL.revokeObjectURL(url), 5000);
+                window.showToast(dict.toastPdfDone);
+
+            } catch (err) {
+                console.error("PDF generation failed:", err);
+                alert((window.appState.language === 'FR' ? "Impossible de générer le PDF : " : "Could not generate PDF: ") + err.message);
+            } finally {
+                const curDict = I18N[window.appState.language || 'EN'] || I18N.EN;
+                if (btn) btn.disabled = !Boolean(verifiedPaymentSession && verifiedPaymentSession.docId);
+                if (btnText) btnText.innerText = curDict.btnPdfText;
+            }
         };
 
         // Name Formatting Quick Tools
@@ -2292,10 +2784,18 @@
             }, 3500);
         };
 
-        // LinkedIn Modal Helper (Inactive)
-        window.openLinkedInModal = function () {
-            window.showToast(window.appState.language === 'FR' ? 'L\'ajout du certificat à LinkedIn sera disponible lors de la remise des diplômes.' : 'Adding credential to LinkedIn is available upon graduation.');
-            return false;
+        // LinkedIn Modal Helper (Live Payment Verified)
+        window.openLinkedInModal = async function () {
+            try {
+                const verified = await assertVerifiedPaidRecord();
+                if (!verified) return false;
+                document.getElementById('liCertId').innerText = verified.reference;
+                document.getElementById('linkedInModal').style.display = 'flex';
+            } catch (err) {
+                console.error("LinkedIn verification check failed:", err);
+                const dict = I18N[window.appState.language || 'EN'] || I18N.EN;
+                window.showToast(dict.paymentRequiredError);
+            }
         };
 
         window.closeLinkedInModal = function () {
