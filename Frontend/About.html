@@ -4,399 +4,1013 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Cache-Control: Prevent browser from caching stale versions -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>About LeadGreen — Building Africa's Climate Leaders</title>
+    <title>About LeadGreen: Built for African Climate Leaders</title>
     <meta name="description" content="Learn about the LeadGreen Fellowship: our founding story, vision, mission, and continental impact championing youth-led environmental action across Africa.">
     <link rel="canonical" href="https://leadgreenfellowship.com/About.html">
 
-    <!-- Favicon for Google Search & Browsers -->
+    <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="shortcut icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#032F35">
 
-    <!-- OpenGraph & Social Sharing Meta Tags -->
+    <!-- OpenGraph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://leadgreenfellowship.com/About.html">
     <meta property="og:site_name" content="LeadGreen Fellowship">
-    <meta property="og:title" content="About LeadGreen — Building Africa's Climate Leaders">
+    <meta property="og:title" content="About LeadGreen: Built for African Climate Leaders">
     <meta property="og:description" content="Learn about the LeadGreen Fellowship: our founding story, vision, mission, and continental impact championing youth-led environmental action across Africa.">
     <meta property="og:image" content="https://leadgreenfellowship.com/og-image.png">
 
-    <!-- Schema.org BreadcrumbList for Sitelinks Hierarchy -->
+    <!-- Schema.org BreadcrumbList -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://leadgreenfellowship.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "About Us",
-          "item": "https://leadgreenfellowship.com/About.html"
-        }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://leadgreenfellowship.com/" },
+        { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://leadgreenfellowship.com/About.html" }
       ]
     }
     </script>
 
-    <!-- Google Fonts -->
+    <!-- Fonts: Locked Swiss Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- taste-skill-ignore: Inter is pinned by the locked LeadGreen Sustainability Brand Guidelines -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Unified LeadGreen Design System -->
-    <link rel="stylesheet" href="design-system.css?v=20261023">
-    <script src="portal-nav.js?v=20261023" defer></script>
-
+    <script>document.documentElement.classList.add('js');</script>
 
     <style>
+        :root {
+            --color-brand-primary: #032F35;
+            --color-brand-secondary: #10664F;
+            --color-brand-tertiary: #B6ED3E;
+            --color-btn-primary-hover: #A7E02B;
+            --color-bg-canvas: #E6EADC;
+            --color-bg-surface: #FFFFFF;
+            --color-text-primary: #032F35;
+            --color-text-muted: #4E6866;
+
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+            /* Strict 5-Step Type Scale: 14 / 16 / 20 / 36 / 74 px */
+            --fs-display: clamp(34px, 5.14vw, 74px);
+            --fs-h2: clamp(28px, 2.5vw, 36px);
+            --fs-lead: 20px;
+            --fs-body: 16px;
+            --fs-small: 14px;
+
+            --gutter: clamp(20px, 4.5vw, 56px);
+            --max-w: 1320px;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+            --t-press: 140ms;
+            --t-hover: 180ms;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            color-scheme: light;
+            accent-color: var(--color-brand-secondary);
+        }
+
+        ::selection {
+            background-color: var(--color-brand-tertiary);
+            color: var(--color-brand-primary);
+        }
+
         body {
-            background-color: var(--ground);
-            color: var(--ink);
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
+            font-family: var(--font-sans);
+            background-color: var(--color-bg-canvas);
+            color: var(--color-text-primary);
+            font-size: var(--fs-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
         }
 
-        /* Hero Section */
-        .about-hero {
-            background-color: var(--brand-dark);
-            color: #FFFFFF;
-            padding: 72px 32px 84px;
-            text-align: center;
+        img, svg {
+            display: block;
+            max-width: 100%;
         }
 
-        .about-badge-pill {
+        a {
+            color: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--color-brand-secondary);
+            outline-offset: 3px;
+        }
+
+        .on-dark :focus-visible {
+            outline-color: var(--color-brand-tertiary);
+        }
+
+        .wrap {
+            max-width: var(--max-w);
+            margin-inline: auto;
+            padding-inline: var(--gutter);
+        }
+
+        .highlight-luna {
+            background-color: var(--color-brand-tertiary);
+            color: var(--color-brand-primary);
+            padding: 0 6px;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .btn-pill {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #EAF4EE;
-            padding: 6px 16px;
-            border-radius: var(--radius-pill);
-            font-size: 12.5px;
+            min-height: 46px;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            font-family: var(--font-sans);
+            font-size: var(--fs-small);
             font-weight: 600;
-            margin-bottom: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            line-height: 1;
+            white-space: nowrap;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease;
         }
 
-        .about-hero h1 {
-            font-family: var(--font-display);
-            font-size: clamp(26px, 6.5vw, 48px);
-            font-weight: 700;
-            line-height: 1.15;
-            margin-bottom: 16px;
-            color: #FFFFFF;
-            max-width: 860px;
-            margin-left: auto;
-            margin-right: auto;
+        .btn-pill:active {
+            transform: scale(0.97);
         }
 
-        .about-hero p {
-            font-size: 17px;
-            color: #D1E5DA;
-            max-width: 720px;
-            margin: 0 auto;
-            line-height: 1.65;
+        .btn-luna {
+            background-color: var(--color-brand-tertiary);
+            color: var(--color-brand-primary);
         }
 
-        /* Main Container */
-        .about-wrapper {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 60px 32px 90px;
+        @media (hover: hover) and (pointer: fine) {
+            .btn-luna:hover {
+                background-color: var(--color-btn-primary-hover);
+            }
+        }
+
+        .btn-forest {
+            background-color: var(--color-brand-primary);
+            color: var(--color-bg-surface);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-forest:hover {
+                background-color: var(--color-brand-tertiary);
+                color: var(--color-brand-primary);
+            }
+        }
+
+        /* Hero & Navigation (Dark Forest #032F35) */
+        .about-stage {
+            background-color: var(--color-brand-primary);
+            color: var(--color-bg-surface);
+            padding-bottom: clamp(56px, 7vw, 96px);
+        }
+
+        .site-nav {
+            max-width: var(--max-w);
             width: 100%;
-            flex: 1;
+            margin-inline: auto;
+            padding: 24px var(--gutter);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
         }
 
-        /* Story Overview Block */
-        .story-intro-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 44px 40px;
-            margin-bottom: 60px;
-            max-width: 1000px;
-            margin-left: auto;
-            margin-right: auto;
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: clamp(20px, 3vw, 44px);
         }
 
-        .story-intro-tag {
-            font-size: 12px;
+        .brand-lockup {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--color-bg-surface);
+            font-size: var(--fs-body);
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--brand);
-            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .brand-rosette {
+            width: 28px;
+            height: 28px;
+            color: var(--color-brand-tertiary);
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(16px, 2vw, 28px);
+        }
+
+        .nav-item {
+            font-size: var(--fs-body);
+            font-weight: 500;
+            color: var(--color-bg-canvas);
+            text-decoration: none;
+            padding: 6px 2px;
+            transition: color var(--t-hover) ease;
+        }
+
+        .nav-item.is-active {
+            color: var(--color-brand-tertiary);
+            font-weight: 600;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .nav-item:hover {
+                color: var(--color-brand-tertiary);
+            }
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            min-height: 44px;
+            padding: 10px 16px;
+            background-color: var(--color-brand-secondary);
+            color: var(--color-bg-surface);
+            border: none;
+            border-radius: 9999px;
+            font-family: var(--font-sans);
+            font-size: var(--fs-small);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .about-hero-grid {
+            max-width: var(--max-w);
+            margin-inline: auto;
+            padding: clamp(32px, 5vw, 64px) var(--gutter) 0;
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            column-gap: 28px;
+            row-gap: 36px;
+            align-items: end;
+        }
+
+        .about-hero-copy {
+            grid-column: 1 / 7;
+        }
+
+        .about-h1 {
+            font-size: var(--fs-display);
+            font-weight: 700;
+            line-height: 1.03;
+            letter-spacing: -0.035em;
+            color: var(--color-bg-surface);
+            text-wrap: balance;
+        }
+
+        .lines .line {
+            display: block;
+            overflow: hidden;
+            padding-bottom: 0.08em;
+            margin-bottom: -0.08em;
+        }
+
+        .lines [data-line] {
             display: block;
         }
 
-        .story-intro-quote {
-            font-family: var(--font-display);
-            font-size: clamp(22px, 2.5vw, 28px);
-            font-weight: 700;
-            color: var(--ink);
-            line-height: 1.35;
-            margin-bottom: 20px;
+        .about-hero-lead {
+            margin-top: 24px;
+            font-size: var(--fs-body);
+            line-height: 1.6;
+            color: var(--color-bg-canvas);
+            max-width: 44ch;
         }
 
-        .story-intro-body {
-            font-size: 16px;
-            color: var(--ink-muted);
-            line-height: 1.7;
+        .about-hero-photo {
+            grid-column: 7 / 13;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background-color: var(--color-brand-secondary);
         }
 
-        /* Pillar Rows (Vision, Mission, Value Statement) */
+        .about-hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 47, 53, 0.72);
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 240ms ease, visibility 240ms ease;
+        }
+
+        .mobile-drawer-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(86vw, 340px);
+            height: 100dvh;
+            background-color: var(--color-brand-primary);
+            color: var(--color-bg-surface);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 910;
+            transform: translateX(100%);
+            transition: transform 320ms var(--ease-out);
+        }
+
+        .mobile-drawer.is-open {
+            transform: translateX(0);
+        }
+
+        .drawer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-close {
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            border: none;
+            background-color: var(--color-brand-secondary);
+            color: var(--color-bg-surface);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .drawer-link {
+            font-size: var(--fs-lead);
+            font-weight: 600;
+            color: var(--color-bg-surface);
+            text-decoration: none;
+            padding: 12px 0;
+        }
+
+        /* Founding Story Band (#E6EADC) */
+        .story-band {
+            background-color: var(--color-bg-canvas);
+            padding-block: clamp(80px, 10vw, 136px);
+        }
+
+        .story-grid {
+            background-color: var(--color-bg-surface);
+            border-radius: 8px;
+            padding: clamp(32px, 5vw, 60px);
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 32px;
+            align-items: start;
+        }
+
+        .story-quote-col {
+            grid-column: 1 / 6;
+        }
+
+        .story-quote {
+            font-size: var(--fs-lead);
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            line-height: 1.45;
+            color: var(--color-text-primary);
+        }
+
+        .story-body-col {
+            grid-column: 7 / 13;
+        }
+
+        .story-body {
+            font-size: var(--fs-body);
+            color: var(--color-text-primary);
+            line-height: 1.65;
+            max-width: 54ch;
+        }
+
+        .story-body + .story-body {
+            margin-top: 16px;
+        }
+
+        /* Pillars Band (#FFFFFF alternating with #E6EADC) */
+        .pillars-band {
+            background-color: var(--color-bg-surface);
+            padding-block: clamp(80px, 10vw, 136px);
+        }
+
         .pillars-stack {
             display: flex;
             flex-direction: column;
-            gap: 40px;
-            margin-bottom: 70px;
+            gap: clamp(64px, 8vw, 112px);
         }
 
         .pillar-row {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            column-gap: 36px;
+            row-gap: 28px;
             align-items: center;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 36px 40px;
         }
 
-        .pillar-row.reverse {
-            direction: rtl;
-        }
-
-        .pillar-row.reverse .pillar-content {
-            direction: ltr;
-        }
-
-        .pillar-row.reverse .pillar-img-box {
-            direction: ltr;
+        .pillar-content {
+            grid-column: 1 / 6;
         }
 
         .pillar-img-box {
-            border-radius: var(--radius-md);
+            grid-column: 7 / 13;
             overflow: hidden;
-            background: var(--ground);
+            background-color: var(--color-bg-canvas);
             aspect-ratio: 16 / 10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        }
+
+        .pillar-row.is-flipped .pillar-img-box {
+            grid-column: 1 / 7;
+            order: -1;
+        }
+
+        .pillar-row.is-flipped .pillar-content {
+            grid-column: 8 / 13;
         }
 
         .pillar-img-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            display: block;
+            object-position: center 20%;
         }
 
-        .pillar-tag {
-            display: inline-block;
-            background: var(--brand-tint);
-            color: var(--brand-dark);
-            padding: 4px 14px;
-            border-radius: var(--radius-pill);
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 14px;
+        .pillar-img-box.is-clean-crop img {
+            transform: scale(1.08);
+            object-position: center top;
         }
 
         .pillar-heading {
-            font-family: var(--font-display);
-            font-size: 26px;
-            font-weight: 700;
-            color: var(--ink);
-            line-height: 1.25;
-            margin-bottom: 14px;
+            font-size: var(--fs-h2);
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--color-text-primary);
+            line-height: 1.12;
+            text-wrap: balance;
+        }
+
+        .pillar-label {
+            margin-top: 10px;
+            font-size: var(--fs-small);
+            font-weight: 600;
+            color: var(--color-brand-secondary);
         }
 
         .pillar-text {
-            font-size: 15.5px;
-            color: var(--ink-muted);
+            margin-top: 16px;
+            font-size: var(--fs-body);
+            color: var(--color-text-primary);
             line-height: 1.65;
+            max-width: 46ch;
         }
 
-
-        /* Site Footer */
-        .portal-site-footer {
-            margin-top: auto;
-            background: var(--surface);
-            padding: 40px 32px 28px;
-            text-align: center;
-            font-size: 12.5px;
-            color: var(--ink-subtle);
-            line-height: 1.7;
+        /* Secondary Brand Band (#10664F Dartmouth Green) */
+        .cta-band {
+            background-color: var(--color-brand-secondary);
+            color: var(--color-bg-surface);
+            padding-block: clamp(72px, 9vw, 120px);
         }
 
-        .portal-site-footer a {
-            color: var(--brand);
-            text-decoration: none;
+        .cta-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cta-band h2 {
+            font-size: var(--fs-h2);
             font-weight: 600;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+            color: var(--color-bg-surface);
         }
 
-        @media (max-width: 900px) {
-            .pillar-row, .pillar-row.reverse {
+        .cta-band p {
+            margin-top: 12px;
+            font-size: var(--fs-body);
+            color: var(--color-bg-canvas);
+            max-width: 52ch;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Footer (#032F35 Dark Forest Green) */
+        .site-footer {
+            background-color: var(--color-brand-primary);
+            color: var(--color-bg-surface);
+            padding: clamp(56px, 8vw, 96px) 0 40px;
+        }
+
+        .footer-wordmark-row {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 2vw, 24px);
+            margin-bottom: clamp(48px, 6vw, 72px);
+        }
+
+        .footer-rosette {
+            width: clamp(40px, 5vw, 68px);
+            height: clamp(40px, 5vw, 68px);
+            color: var(--color-brand-tertiary);
+            flex-shrink: 0;
+        }
+
+        .footer-wordmark {
+            font-size: var(--fs-display);
+            font-weight: 700;
+            line-height: 0.96;
+            letter-spacing: -0.04em;
+            color: var(--color-bg-surface);
+        }
+
+        .footer-main-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            column-gap: 24px;
+            row-gap: 40px;
+            align-items: start;
+        }
+
+        .footer-reach-col {
+            grid-column: 1 / 6;
+        }
+
+        .footer-tagline {
+            font-size: var(--fs-body);
+            font-weight: 600;
+            color: var(--color-brand-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .footer-email-link {
+            display: inline-block;
+            font-size: var(--fs-lead);
+            font-weight: 600;
+            color: var(--color-bg-surface);
+            text-decoration: none;
+        }
+
+        .footer-blurb {
+            margin-top: 12px;
+            font-size: var(--fs-body);
+            color: var(--color-bg-canvas);
+            max-width: 38ch;
+        }
+
+        .footer-cols {
+            grid-column: 7 / 13;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .footer-col-title {
+            font-size: var(--fs-small);
+            font-weight: 600;
+            color: var(--color-bg-surface);
+            margin-bottom: 12px;
+        }
+
+        .footer-col-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-col-list a {
+            font-size: var(--fs-body);
+            color: var(--color-bg-canvas);
+            text-decoration: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .footer-col-list a:hover,
+            .footer-email-link:hover {
+                color: var(--color-brand-tertiary);
+            }
+        }
+
+        .footer-base {
+            margin-top: clamp(48px, 6vw, 72px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: var(--fs-small);
+            color: var(--color-bg-canvas);
+        }
+
+        /* Progressive Motion Layer */
+        @media (prefers-reduced-motion: no-preference) {
+            .js .lines [data-line] {
+                transform: translateY(105%);
+                animation: lineUp 850ms var(--ease-out) forwards;
+                animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+            }
+
+            .js [data-rise] {
+                opacity: 0;
+                transform: translateY(18px);
+                animation: riseIn 750ms var(--ease-out) forwards;
+                animation-delay: calc(var(--i, 0) * 90ms + 220ms);
+            }
+
+            .js [data-reveal] {
+                opacity: 0;
+                transform: translateY(20px);
+                transition: opacity 650ms var(--ease-out), transform 780ms var(--ease-out);
+                transition-delay: calc(var(--d, 0) * 65ms);
+            }
+
+            .js [data-reveal].is-in {
+                opacity: 1;
+                transform: none;
+            }
+
+            .js [data-photo-settle] img {
+                transform: scale(1.06);
+                transition: transform 950ms var(--ease-soft);
+            }
+
+            .js [data-photo-settle].is-in img {
+                transform: scale(1);
+            }
+
+            .js [data-photo-settle].is-clean-crop.is-in img {
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes lineUp { to { transform: none; } }
+        @keyframes riseIn { to { opacity: 1; transform: none; } }
+
+        @media (max-width: 820px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+
+            .about-hero-grid,
+            .story-grid,
+            .pillar-row,
+            .footer-main-grid {
                 grid-template-columns: 1fr;
-                gap: 28px;
-                direction: ltr;
+            }
+
+            .about-hero-copy,
+            .about-hero-photo,
+            .story-quote-col,
+            .story-body-col,
+            .pillar-content,
+            .pillar-img-box,
+            .pillar-row.is-flipped .pillar-content,
+            .pillar-row.is-flipped .pillar-img-box,
+            .footer-reach-col,
+            .footer-cols {
+                grid-column: 1 / -1;
+                order: 0;
+            }
+
+            .footer-cols {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        @media (max-width: 600px) {
-            .about-hero {
-                padding: 48px 20px 60px;
+        @media (max-width: 520px) {
+            .brand-full-suffix {
+                display: none;
             }
 
-            .about-wrapper {
-                padding: 36px 20px 60px;
-            }
-
-            .story-intro-card, .pillar-row {
-                padding: 28px 20px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .about-hero {
-                padding: 36px 16px 44px;
-            }
-
-            .about-wrapper {
-                padding: 24px 14px 44px;
-            }
-
-            .story-intro-card, .pillar-row {
-                padding: 20px 14px;
-            }
-
-            .stat-card-clean {
-                padding: 20px 14px;
-            }
-
-            .pillar-heading {
-                font-size: 21px;
+            .nav-right .btn-luna {
+                padding: 10px 14px;
             }
         }
     </style>
 </head>
 
-<body>
+<body id="top">
+    <!-- Authentic 8-Petal LeadGreen Rosette -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+        <symbol id="lg-rosette" viewBox="0 0 512 512" fill="currentColor">
+            <polygon points="194,42 260,85 197,185 131,87"/>
+            <polygon points="262,158 288,48 365,62 378,136"/>
+            <polygon points="64,142 141,134 167,249 52,221"/>
+            <polygon points="326,194 422,133 471,195 422,258"/>
+            <polygon points="40,312 91,251 190,312 92,378"/>
+            <polygon points="344,261 461,285 446,365 369,374"/>
+            <polygon points="253,419 313,320 378,421 320,469"/>
+            <polygon points="131,366 250,344 223,459 146,446"/>
+        </symbol>
+    </svg>
 
-    <!-- Unified Top Navigation Bar -->
-    <nav class="portal-nav" aria-label="Official Navigation">
-        <div class="nav-inner">
-            <a href="index.html" class="nav-brand-group">
-                <img src="Logo name green.png" alt="LeadGreen Fellowship" class="nav-brand-img">
-                <span class="nav-registry-tag">About the Fellowship</span>
-            </a>
-            <div class="nav-actions">
-                <a href="index.html" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Home</a>
-                <a href="Fellowspage.html" class="nav-link">Meet Fellows</a>
-                <a href="Contact.html" class="nav-link">Contact</a>
-                <a href="Apply.html" class="nav-link">Apply</a>
+    <!-- Hero & Primary Navigation -->
+    <header class="about-stage on-dark">
+        <nav class="site-nav" aria-label="Primary Navigation">
+            <div class="nav-left">
+                <a href="index.html" class="brand-lockup" aria-label="LeadGreen Fellowship Home">
+                    <svg class="brand-rosette" aria-hidden="true"><use href="#lg-rosette"/></svg>
+                    <span>LeadGreen<span class="brand-full-suffix"> Fellowship</span></span>
+                </a>
+                <div class="nav-links">
+                    <a href="About.html" class="nav-item is-active" aria-current="page">About</a>
+                    <a href="Fellowspage.html" class="nav-item">Fellows</a>
+                    <a href="CertificatePortal.html" class="nav-item">Certificates</a>
+                    <a href="Contact.html" class="nav-item">Contact</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <a href="index.html#newsletter" class="btn-pill btn-luna">Join Waitlist</a>
+                <button type="button" class="mobile-menu-btn" id="openDrawerBtn" aria-label="Open menu" aria-expanded="false">Menu</button>
+            </div>
+        </nav>
+
+        <div class="about-hero-grid">
+            <div class="about-hero-copy">
+                <h1 class="about-h1 lines">
+                    <span class="line"><span data-line style="--i:0">Built for African</span></span>
+                    <span class="line"><span data-line style="--i:1">climate leaders</span></span>
+                </h1>
+                <p class="about-hero-lead" data-rise style="--i:1">
+                    The LeadGreen Fellowship accelerates homegrown African climate solutions by backing youth agency and grassroots innovators across 54 countries.
+                </p>
+            </div>
+            <div class="about-hero-photo" data-rise style="--i:2">
+                <img src="Young2-hero.jpg" alt="LeadGreen climate fellows smiling outdoors on green parkland" width="1200" height="750">
             </div>
         </div>
-    </nav>
-
-    <!-- Hero Header -->
-    <header class="about-hero">
-        <div class="about-badge-pill">
-            <i class="fa-solid fa-leaf"></i>
-            <span>Our Story & Mission</span>
-        </div>
-        <h1>Building Africa's Foremost Network of Climate Leaders</h1>
-        <p>
-            The LeadGreen Fellowship exists to accelerate homegrown African climate solutions by investing in the agency of youth and the ingenuity of grassroots innovators across the continent.
-        </p>
     </header>
 
-    <!-- Main Content Area -->
-    <main class="about-wrapper">
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+    <aside class="mobile-drawer on-dark" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+        <div class="drawer-top">
+            <a href="index.html" class="brand-lockup">
+                <svg class="brand-rosette" aria-hidden="true"><use href="#lg-rosette"/></svg>
+                <span>LeadGreen</span>
+            </a>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <nav class="drawer-links">
+            <a href="index.html" class="drawer-link">Home</a>
+            <a href="About.html" class="drawer-link">About</a>
+            <a href="Fellowspage.html" class="drawer-link">Fellows</a>
+            <a href="CertificatePortal.html" class="drawer-link">Certificates</a>
+            <a href="ProjectSubmission.html" class="drawer-link">Submit Project</a>
+            <a href="Contact.html" class="drawer-link">Contact</a>
+        </nav>
+        <a href="index.html#newsletter" class="btn-pill btn-luna">Join Cohort 5 Waitlist</a>
+    </aside>
 
-        <!-- Story Overview -->
-        <section class="story-intro-card">
-            <span class="story-intro-tag">Founded on Purpose</span>
-            <div class="story-intro-quote">
-                "Leadership is not a title—it is on-the-ground action, measurable impact, and community stewardship."
+    <main>
+        <!-- Founding Story -->
+        <section class="story-band" aria-label="Founding Story">
+            <div class="wrap">
+                <div class="story-grid" data-reveal style="--d:0">
+                    <div class="story-quote-col">
+                        <p class="story-quote">
+                            “Leadership is not a title. It is <span class="highlight-luna">on-the-ground action</span>, measurable impact, and community stewardship.”
+                        </p>
+                    </div>
+                    <div class="story-body-col">
+                        <p class="story-body">
+                            LeadGreen was founded on a straightforward reality: Africa has the youngest population on earth and faces acute climate volatility, yet young innovators frequently lack structured mentorship, verifiable credentials, and pathways to scale grassroots solutions.
+                        </p>
+                        <p class="story-body">
+                            We close that gap by connecting committed changemakers aged 18–30 with a free 12-week curriculum, field mission mentoring, and permanent serialized credentialing across English and French cohorts.
+                        </p>
+                    </div>
+                </div>
             </div>
-            <p class="story-intro-body">
-                LeadGreen was founded with a foundational insight: Africa has the youngest population on earth and faces the most severe vulnerabilities from climate volatility. Yet, youth innovators frequently lack structured mentorship, verifiable serialization, and funding opportunities to scale their grassroots solutions. We bridge that divide by connecting ambitious changemakers with rigorous curriculum, project mentoring, and permanent credentialing.
-            </p>
         </section>
 
         <!-- Vision, Mission & Values -->
-        <section class="pillars-stack" aria-label="Core Pillars">
-            
-            <!-- Vision -->
-            <div class="pillar-row">
-                <div class="pillar-content">
-                    <span class="pillar-tag">Our Vision</span>
-                    <h2 class="pillar-heading">A Thriving, Climate-Resilient African Future</h2>
-                    <p class="pillar-text">
-                        We envision an Africa where every young person, in every community, possesses the agency, tools, and opportunity to shape an ecologically sustainable and economically vibrant future for generations to come.
-                    </p>
+        <section class="pillars-band" aria-label="Vision, Mission, and Values">
+            <div class="wrap pillars-stack">
+                <article class="pillar-row">
+                    <div class="pillar-content" data-reveal style="--d:0">
+                        <h2 class="pillar-heading">A climate-resilient African future</h2>
+                        <div class="pillar-label">Our Vision</div>
+                        <p class="pillar-text">
+                            We envision an Africa where every young person, in every community, holds the practical skills, peer network, and opportunity to build an ecologically resilient and economically vibrant future.
+                        </p>
+                    </div>
+                    <div class="pillar-img-box" data-photo-settle>
+                        <img src="Younf5-opt.jpg" alt="LeadGreen youth speaker addressing peers at a climate summit" width="800" height="500" loading="lazy">
+                    </div>
+                </article>
+
+                <article class="pillar-row is-flipped">
+                    <div class="pillar-content" data-reveal style="--d:1">
+                        <h2 class="pillar-heading">African-led local action</h2>
+                        <div class="pillar-label">Our Mission</div>
+                        <p class="pillar-text">
+                            We accelerate grassroots climate solutions by investing in practical youth mentorship, documented community project execution, verified credentialing, and international fellowship pathways.
+                        </p>
+                    </div>
+                    <div class="pillar-img-box" data-photo-settle>
+                        <img src="Young2-card.jpg" alt="LeadGreen fellows collaborating outdoors" width="800" height="500" loading="lazy">
+                    </div>
+                </article>
+
+                <article class="pillar-row">
+                    <div class="pillar-content" data-reveal style="--d:2">
+                        <h2 class="pillar-heading">Integrity and tangible impact</h2>
+                        <div class="pillar-label">Value Statement</div>
+                        <p class="pillar-text">
+                            We operate with transparency, mutual respect, and zero tolerance for discrimination. We champion locally grounded solutions led by the communities who know their ecosystems best.
+                        </p>
+                    </div>
+                    <div class="pillar-img-box is-clean-crop" data-photo-settle>
+                        <img src="The Glow Report.jpg" alt="African youth leader collecting coastal plastics during a community cleanup" width="800" height="500" loading="lazy">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Secondary Brand CTA Band -->
+        <section class="cta-band on-dark" aria-label="Explore the Fellowship">
+            <div class="wrap cta-inner">
+                <div data-reveal style="--d:0">
+                    <h2>Meet the fellows driving change</h2>
+                    <p>Explore our verified directory of graduates leading solar, waste-to-energy, and conservation missions across Africa.</p>
                 </div>
-                <div class="pillar-img-box">
-                    <img src="Younf5-opt.jpg" alt="LeadGreen Vision" loading="lazy">
+                <div class="cta-actions" data-reveal style="--d:1">
+                    <a href="Fellowspage.html" class="btn-pill btn-luna">Browse Fellows Directory</a>
+                    <a href="Contact.html" class="btn-pill btn-forest">Contact Secretariat</a>
                 </div>
             </div>
-
-            <!-- Mission -->
-            <div class="pillar-row reverse">
-                <div class="pillar-content">
-                    <span class="pillar-tag">Our Mission</span>
-                    <h2 class="pillar-heading">Accelerating African-Led Environmental Action</h2>
-                    <p class="pillar-text">
-                        To accelerate grassroots climate innovations by strategically investing in youth mentorship, practical project execution, verified credentialing, and international fellowship opportunities.
-                    </p>
-                </div>
-                <div class="pillar-img-box">
-                    <img src="Young2-card.jpg" alt="LeadGreen Mission" loading="lazy">
-                </div>
-            </div>
-
-            <!-- Value Statement -->
-            <div class="pillar-row">
-                <div class="pillar-content">
-                    <span class="pillar-tag">Value Statement</span>
-                    <h2 class="pillar-heading">Integrity, Diversity & Tangible Impact</h2>
-                    <p class="pillar-text">
-                        We operate with absolute transparency, mutual respect, and zero tolerance for discrimination. We champion locally grounded climate solutions led by communities who understand their ecosystems best.
-                    </p>
-                </div>
-                <div class="pillar-img-box">
-                    <img src="The Glow Report.jpg" alt="LeadGreen Values" loading="lazy">
-                </div>
-            </div>
-
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="portal-site-footer">
-        <p>&copy; 2024–2026 LeadGreen Fellowship Initiative. Conferred by the Academic & Advisory Council.</p>
-        <p>Championing youth-led environmental leadership and community resilience across Africa. Need support? <a href="mailto:support@leadgreenfellowship.com">Contact Fellow Support</a></p>
+    <!-- Footer (#032F35 Dark Forest Green) -->
+    <footer class="site-footer on-dark">
+        <div class="wrap">
+            <div class="footer-wordmark-row" data-reveal style="--d:0">
+                <svg class="footer-rosette" aria-hidden="true"><use href="#lg-rosette"/></svg>
+                <div class="footer-wordmark">LEADGREEN</div>
+            </div>
+
+            <div class="footer-main-grid">
+                <div class="footer-reach-col">
+                    <div class="footer-tagline">Learn. Act. Measure. Lead.</div>
+                    <a href="mailto:leadgreenfellowship@gmail.com" class="footer-email-link">leadgreenfellowship@gmail.com</a>
+                    <p class="footer-blurb">
+                        Building a continental network of young African changemakers delivering measurable environmental impact across 54 countries.
+                    </p>
+                </div>
+
+                <div class="footer-cols">
+                    <div>
+                        <div class="footer-col-title">Fellowship</div>
+                        <ul class="footer-col-list">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="About.html">About Us</a></li>
+                            <li><a href="Fellowspage.html">Meet Fellows</a></li>
+                            <li><a href="index.html#faq">Eligibility &amp; FAQ</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="footer-col-title">Portals</div>
+                        <ul class="footer-col-list">
+                            <li><a href="Apply.html">Apply</a></li>
+                            <li><a href="CertificatePortal.html">Certificate Portal</a></li>
+                            <li><a href="ProjectSubmission.html">Submit Project</a></li>
+                            <li><a href="Contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="footer-col-title">Community</div>
+                        <ul class="footer-col-list">
+                            <li><a href="https://www.linkedin.com/company/leadgreen-fellowship" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                            <li><a href="https://www.instagram.com/leadgreen_fellowship/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                            <li><a href="https://x.com/Leadgreen_" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+                            <li><a href="https://www.youtube.com/@leadgreenfellowship" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-base">
+                <div>&copy; 2026 LeadGreen Fellowship. All rights reserved.</div>
+                <a href="#top" style="text-decoration: underline; text-underline-offset: 3px;">Back to top</a>
+            </div>
+        </div>
     </footer>
 
+    <script>
+        (function () {
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const revealTargets = Array.from(document.querySelectorAll('[data-reveal], [data-photo-settle]'));
+            function markInView() {
+                const vh = window.innerHeight || 900;
+                for (const el of revealTargets) {
+                    if (el.classList.contains('is-in')) continue;
+                    if (el.getBoundingClientRect().top < vh + 120) el.classList.add('is-in');
+                }
+            }
+            if ('IntersectionObserver' in window && !prefersReduced) {
+                const io = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-in');
+                            io.unobserve(entry.target);
+                        }
+                    }
+                }, { rootMargin: '120px 0px 120px 0px', threshold: 0.01 });
+                revealTargets.forEach((el) => io.observe(el));
+                window.addEventListener('scroll', markInView, { passive: true });
+                markInView();
+            } else {
+                revealTargets.forEach((el) => el.classList.add('is-in'));
+            }
+
+            const openBtn = document.getElementById('openDrawerBtn');
+            const closeBtn = document.getElementById('closeDrawerBtn');
+            const drawer = document.getElementById('mobileDrawer');
+            const backdrop = document.getElementById('drawerBackdrop');
+            function setDrawer(open) {
+                if (!drawer || !backdrop || !openBtn) return;
+                drawer.classList.toggle('is-open', open);
+                backdrop.classList.toggle('is-open', open);
+                drawer.setAttribute('aria-hidden', String(!open));
+                openBtn.setAttribute('aria-expanded', String(open));
+                document.body.style.overflow = open ? 'hidden' : '';
+            }
+            if (openBtn) openBtn.addEventListener('click', () => setDrawer(true));
+            if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false));
+            if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) setDrawer(false);
+            });
+        })();
+    </script>
 </body>
 
 </html>

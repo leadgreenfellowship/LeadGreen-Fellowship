@@ -51,20 +51,22 @@
     }
     </script>
 
+    <meta name="theme-color" content="#032F35">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
-    <!-- Unified LeadGreen Design System -->
-    <link rel="stylesheet" href="design-system.css?v=20261123">
-    <script src="portal-nav.js?v=20261120" defer></script>
+    <!-- Unified LeadGreen V2 Design System -->
+    <link rel="stylesheet" href="design-system.css?v=20261215">
+    <script src="portal-nav.js?v=20261215" defer></script>
 
     <!-- Early global delegators to prevent ReferenceError before async module loads -->
     <script>
@@ -111,25 +113,25 @@
 
     <style>
         :root {
-            --primary: var(--brand, #0E8549);
-            --primary-dark: var(--brand-dark, #085931);
-            --primary-light: var(--brand-tint, #EAF4EE);
-            --primary-glow: rgba(14, 133, 73, 0.15);
-            --accent: var(--amber-button, #C87808);
-            --bg: var(--ground, #F4F7F4);
-            --bg-card: var(--surface, #FFFFFF);
-            --text: var(--ink, #0D2B1D);
-            --text-muted: var(--ink-muted, #3F574A);
-            --text-light: var(--ink-subtle, #6D8275);
-            --input-border: var(--border, #D8E2D7);
-            --error: #EF4444;
+            --primary: #10664F;
+            --primary-dark: #032F35;
+            --primary-light: #E6EADC;
+            --primary-glow: rgba(16, 102, 79, 0.16);
+            --accent: #B6ED3E;
+            --bg: #E6EADC;
+            --bg-card: #FFFFFF;
+            --text: #032F35;
+            --text-muted: #4E6866;
+            --text-light: #4E6866;
+            --input-border: #CFD6C3;
+            --error: #B42318;
             --error-bg: #FEF2F2;
-            --warning: var(--amber-button, #C87808);
-            --warning-bg: var(--amber-bg, #FDF9F0);
-            --info: #3B82F6;
-            --info-bg: #EFF6FF;
-            --success-bg: #ECFDF5;
-            --radius: var(--radius-md, 12px);
+            --warning: #10664F;
+            --warning-bg: #F5F7F2;
+            --info: #10664F;
+            --info-bg: #F5F7F2;
+            --success-bg: #E6EADC;
+            --radius: 8px;
         }
 
         * {
@@ -152,12 +154,13 @@
             overflow-x: clip;
         }
 
-        /* ── Portal Hero Banner ── */
+        /* Portal Hero Banner (Dark Forest #032F35) */
         .portal-hero {
-            background-color: var(--primary-dark, #0A6337);
-            color: #ffffff;
+            background-color: #032F35;
+            color: #FFFFFF;
             padding: 60px 24px 80px;
             text-align: center;
+            border-bottom: 1px solid #10664F;
             position: relative;
         }
 

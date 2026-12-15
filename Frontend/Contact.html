@@ -64,37 +64,38 @@
     }
     </script>
 
+    <meta name="theme-color" content="#032F35">
+
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Unified Design System & Mobile Nav -->
-    <link rel="stylesheet" href="design-system.css?v=20261108">
-    <script src="portal-nav.js?v=20261108" defer></script>
+    <!-- Unified V2 Design System & Mobile Nav -->
+    <link rel="stylesheet" href="design-system.css?v=20261215">
+    <script src="portal-nav.js?v=20261215" defer></script>
 
     <style>
         /* ============================================================
-           PAGE-SPECIFIC CONTACT STYLES
-           Faithfully matching reference with LeadGreen Emerald Brand
+           PAGE-SPECIFIC CONTACT STYLES (LeadGreen V2 Brand System)
         ============================================================ */
         :root {
-            --brand-green: #0E8549;
-            --brand-dark: #0A6337;
-            --brand-tint: #EAF4EE;
-            --ink-main: #0D2B1D;
-            --ink-muted: #4B6354;
-            --ink-subtle: #7A9283;
-            --bg-ground: #F7F9F6;
+            --brand-green: #10664F;
+            --brand-dark: #032F35;
+            --brand-tint: #E6EADC;
+            --ink-main: #032F35;
+            --ink-muted: #4E6866;
+            --ink-subtle: #4E6866;
+            --bg-ground: #E6EADC;
             --bg-surface: #FFFFFF;
-            --border-color: #E2E8F0;
-            --border-focus: #0E8549;
+            --border-color: #CFD6C3;
+            --border-focus: #10664F;
         }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-surface);
+            background-color: var(--bg-ground);
             color: var(--ink-main);
             margin: 0;
             padding: 0;
@@ -173,27 +174,28 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background-color: var(--ink-main);
-            color: #ffffff;
+            background-color: #B6ED3E;
+            color: #032F35;
             font-size: 14px;
             font-weight: 600;
-            padding: 10px 22px;
+            padding: 12px 22px;
+            min-height: 44px;
             border-radius: 9999px;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .btn-nav-talk:hover {
-            background-color: var(--brand-green);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(14, 133, 73, 0.2);
+            background-color: #A7E02B;
+            color: #032F35;
         }
 
-        /* Hero Banner Section */
+        /* Hero Banner Section (High-Impact Dark Forest) */
         .contact-hero {
-            background-color: var(--bg-ground);
-            padding: 56px 24px 64px;
-            border-bottom: 1px solid #EBEFEA;
+            background-color: #032F35;
+            padding: 64px 24px 72px;
+            border-bottom: 1px solid #10664F;
+            color: #FFFFFF;
         }
 
         .contact-hero-inner {
@@ -202,44 +204,43 @@
         }
 
         .contact-breadcrumb {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
-            color: var(--ink-subtle);
-            margin-bottom: 16px;
-            letter-spacing: 0.3px;
+            color: #E6EADC;
+            margin-bottom: 14px;
         }
 
         .contact-breadcrumb a {
-            color: var(--ink-subtle);
+            color: #B6ED3E;
             text-decoration: none;
-            transition: color 0.2s;
+            transition: opacity 0.2s;
             display: inline-block;
-            padding: 8px 0;
+            padding: 6px 0;
         }
 
         .contact-breadcrumb a:hover {
-            color: var(--brand-green);
+            text-decoration: underline;
         }
 
         .contact-breadcrumb span {
             margin: 0 6px;
-            color: #A0AEC0;
+            color: #E6EADC;
         }
 
         .contact-title {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(38px, 4.5vw, 56px);
-            font-weight: 800;
-            color: var(--ink-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: clamp(36px, 4.5vw, 56px);
+            font-weight: 700;
+            color: #FFFFFF;
             margin: 0;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
         }
 
         /* Main Contact Body */
         .contact-main {
-            padding: 72px 24px 96px;
-            background-color: #ffffff;
+            padding: 72px 24px 88px;
+            background-color: #E6EADC;
         }
 
         .contact-container {
@@ -364,7 +365,10 @@
 
         /* Right Column: Form */
         .form-col {
-            background-color: #ffffff;
+            background-color: #FFFFFF;
+            border: 1px solid #CFD6C3;
+            border-radius: 8px;
+            padding: clamp(24px, 3.5vw, 40px);
         }
 
         .form-header {
@@ -405,26 +409,27 @@
 
         .form-control {
             width: 100%;
-            padding: 14px 18px;
+            padding: 13px 16px;
             font-family: inherit;
-            font-size: 15px;
-            color: var(--ink-main);
-            background-color: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
+            font-size: 16px;
+            color: #032F35;
+            background-color: #FFFFFF;
+            border: 1px solid #CFD6C3;
+            border-radius: 6px;
             outline: none;
-            transition: all 0.2s ease;
+            transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
             box-sizing: border-box;
         }
 
         .form-control::placeholder {
-            color: #94A3B8;
-            font-size: 14px;
+            color: #4E6866;
+            font-size: 15px;
         }
 
         .form-control:focus {
-            border-color: var(--border-focus);
-            box-shadow: 0 0 0 3px rgba(14, 133, 73, 0.12);
+            border-color: #10664F;
+            outline: 2px solid #10664F;
+            outline-offset: 2px;
         }
 
         textarea.form-control {
@@ -433,11 +438,12 @@
         }
 
         .btn-submit-message {
-            background-color: var(--brand-green);
-            color: #ffffff;
+            background-color: #B6ED3E;
+            color: #032F35;
             border: none;
-            border-radius: 8px;
-            padding: 16px 32px;
+            border-radius: 9999px;
+            padding: 14px 32px;
+            min-height: 48px;
             font-family: inherit;
             font-size: 15px;
             font-weight: 600;
@@ -446,15 +452,13 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 14px rgba(14, 133, 73, 0.25);
+            transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms ease;
             width: 100%;
         }
 
         .btn-submit-message:hover {
-            background-color: var(--brand-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(14, 133, 73, 0.32);
+            background-color: #A7E02B;
+            color: #032F35;
         }
 
         .btn-submit-message:active {
@@ -578,11 +582,12 @@
             text-decoration: none;
         }
 
-        /* Redesigned Footer (Unified Edition) — styles were missing, links rendered unstyled */
+        /* Redesigned Footer (Unified V2 Dark Forest #032F35) */
         .site-footer-redesign {
-            background: var(--brand-dark);
+            background: #032F35;
             color: #FFFFFF;
-            padding: 56px 24px 28px;
+            padding: 64px 24px 32px;
+            border-top: 1px solid #10664F;
         }
 
         .footer-inner-wrap {
@@ -595,61 +600,65 @@
 
         .footer-brand-title {
             font-family: var(--font-display);
-            font-size: 30px;
-            letter-spacing: 2px;
-            margin: 0 0 6px;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin: 0 0 8px;
         }
 
         .footer-brand-tagline {
-            color: #6EE7B7;
-            letter-spacing: 2px;
+            color: #B6ED3E;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             font-size: 13px;
+            font-weight: 600;
             margin: 0 0 14px;
         }
 
         .footer-brand-desc {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 14px;
-            line-height: 1.7;
+            color: #E6EADC;
+            font-size: 15px;
+            line-height: 1.65;
             max-width: 380px;
             margin: 0;
         }
 
         .footer-nav-heading {
             font-size: 13px;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.08em;
+            color: #FFFFFF;
             margin: 0 0 14px;
         }
 
         .footer-nav-links {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 2px 24px;
+            gap: 4px 24px;
         }
 
         .footer-nav-link {
-            color: rgba(255, 255, 255, 0.7);
+            color: #E6EADC;
             text-decoration: none;
             font-size: 15px;
             display: inline-block;
             padding: 10px 0;
             min-height: 44px;
             box-sizing: border-box;
-            transition: color 0.2s;
+            transition: color 150ms ease;
         }
 
         .footer-nav-link:hover {
-            color: #6EE7B7;
+            color: #B6ED3E;
         }
 
         .footer-bottom-bar {
             max-width: 1140px;
             margin: 40px auto 0;
             padding-top: 24px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid #10664F;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -658,8 +667,8 @@
         }
 
         .footer-copyright {
-            color: rgba(255, 255, 255, 0.45);
-            font-size: 13px;
+            color: #E6EADC;
+            font-size: 14px;
         }
 
         .footer-socials {
@@ -673,11 +682,19 @@
             height: 44px;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
-            color: #FFFFFF;
+            border-radius: 9999px;
+            border: 1px solid #10664F;
+            background: transparent;
+            color: #E6EADC;
             font-size: 16px;
-            transition: background 0.2s;
+            transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+        }
+
+        .footer-social-btn:hover {
+            background: #B6ED3E;
+            border-color: #B6ED3E;
+            color: #032F35;
+        }
         }
 
         .footer-social-btn:hover {
@@ -916,30 +933,31 @@
             margin-top: 14px;
         }
 
+        .newsletter-waves {
+            display: none;
+        }
+
         .nl-submit-btn {
-            background-color: #138A56;
-            color: #ffffff;
+            background-color: #B6ED3E;
+            color: #032F35;
             border: none;
-            border-radius: 4px;
-            padding: 11px 32px;
+            border-radius: 9999px;
+            padding: 12px 28px;
             font-family: 'Inter', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+            transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 110px;
-            height: 44px;
-            box-shadow: 0 2px 8px rgba(19, 138, 86, 0.25);
+            min-width: 120px;
+            min-height: 46px;
         }
 
         .nl-submit-btn:hover {
-            background-color: #0E6C43;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(19, 138, 86, 0.35);
+            background-color: #A7E02B;
+            color: #032F35;
         }
 
         .nl-submit-btn:active {
@@ -1049,20 +1067,20 @@
         }
 
         .nl-modal-done-btn {
-            background-color: #138A56;
-            color: #ffffff;
+            background-color: #10664F;
+            color: #FFFFFF;
             border: none;
-            padding: 10px 24px;
-            border-radius: 6px;
-            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            font-weight: 600;
             font-size: 14px;
             cursor: pointer;
             float: right;
-            transition: background-color 0.2s ease;
+            transition: background-color 150ms ease;
         }
 
         .nl-modal-done-btn:hover {
-            background-color: #0E6C43;
+            background-color: #032F35;
         }
 
         @media (max-width: 900px) {
@@ -1104,16 +1122,16 @@
     <nav class="portal-nav" aria-label="Official Navigation">
         <div class="nav-inner">
             <a href="index.html" class="nav-brand-group">
-                <img src="Logo name green.png" alt="LeadGreen Fellowship" class="nav-brand-img">
+                <svg width="28" height="28" viewBox="0 0 512 512" fill="#10664F" aria-hidden="true" style="flex-shrink:0;"><polygon points="194,42 260,85 197,185 131,87"/><polygon points="262,158 288,48 365,62 378,136"/><polygon points="64,142 141,134 167,249 52,221"/><polygon points="326,194 422,133 471,195 422,258"/><polygon points="40,312 91,251 190,312 92,378"/><polygon points="344,261 461,285 446,365 369,374"/><polygon points="253,419 313,320 378,421 320,469"/><polygon points="131,366 250,344 223,459 146,446"/></svg>
+                <span class="nav-brand-wordmark">LeadGreen Fellowship</span>
             </a>
             <div class="nav-actions">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="About.html" class="nav-link">About</a>
                 <a href="Fellowspage.html" class="nav-link">Fellows</a>
-                <a href="Contact.html" class="nav-link active" aria-current="page">Contact Us</a>
-                <a href="Apply.html" class="btn-nav-talk">
-                    Apply Now <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <a href="CertificatePortal.html" class="nav-link">Certificates</a>
+                <a href="Contact.html" class="nav-link active" aria-current="page">Contact</a>
+                <a href="#newsletter" class="btn-nav-talk">Join Waitlist</a>
             </div>
         </div>
     </nav>
@@ -1141,8 +1159,8 @@
                     A connected network of young African climate leaders and grassroots changemakers driving measurable environmental action. Fill out the form, and our secretariat will respond directly.
                 </p>
 
-                <!-- Inquiry Highlights (Clean card replacing phone/email/secretariat details) -->
-                <div style="background: var(--bg-ground); border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px 26px; margin-bottom: 32px; display: flex; flex-direction: column; gap: 16px;">
+                <!-- Inquiry Highlights -->
+                <div style="background: #FFFFFF; border: 1px solid #CFD6C3; border-radius: 8px; padding: 24px 26px; margin-bottom: 32px; display: flex; flex-direction: column; gap: 16px;">
                     <div style="display: flex; align-items: flex-start; gap: 12px;">
                         <i class="fa-solid fa-seedling" style="color: var(--brand-green); font-size: 16px; margin-top: 3px;"></i>
                         <div>

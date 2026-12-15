@@ -1,27 +1,26 @@
 /**
- * LeadGreen Fellowship — Unified Design System
- * Adopted directly from the Certificate Portal design & typography architecture.
+ * LeadGreen Fellowship — V2 Sustainability Brand Design System
+ * Creative North Star: Swiss Minimalist Climate Leadership
+ *
+ * Locked Palette (WCAG 2.1 AA/AAA Verified):
+ *   - Primary Brand (~30%):   Dark Forest Green  #032F35 (CMYK 92/63/59/59)
+ *   - Secondary (~15%):       Dartmouth Green    #10664F (CMYK 88/36/74/26)
+ *   - Tertiary Accent (~10%): Luna Green         #B6ED3E (Hover #A7E02B · CMYK 33/0/93/0)
+ *   - Canvas Light (~45%):    Kanoko Light Green #E6EADC (CMYK 9/3/14/0)
+ *   - Elevated Surface:       Pure White         #FFFFFF
+ *   - Muted Metadata Ink:     Sage Slate         #4E6866 (6.01:1 on White · 4.91:1 on Kanoko)
+ *   - Structural Borders:     Soft Lichen        #CFD6C3
+ *   - Error State:            Error Crimson      #B42318
  *
  * Typography:
- *   - Headings & Display: 'Playfair Display', 'The Seasons Light', Georgia, serif
- *   - Interface, Forms & Body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
- *   - Signatures / Seals: 'AwesomeScript', cursive
- *
- * Climate & Environmental Editorial Palette:
- *   - Ground: #F6F8F5 (Clean Mineral Ground)
- *   - Surface: #FFFFFF (Crisp Panel Surface)
- *   - Stage Background: #EAEFEA (Recessed Canvas Tint)
- *   - Ink: #0D2B1D (Deep Forest Carbon — High Contrast)
- *   - Brand: #0E8549 (Signature LeadGreen Emerald)
- *   - Brand Dark: #0A6337 (Deep Forest)
- *   - Brand Tint: #EAF4EE (Pale Leaf Tint)
- *   - Amber Accent: #C87808 (Registry & Seal Accent)
+ *   - Interface, Display & Body: Inter (400, 500, 600, 700) with tabular-nums
+ *   - Certificate Canvas Faces preserved: 'The Seasons Light', 'The Seasons', 'AwesomeScript'
  */
 
 /* ==========================================================================
-   1. FONT IMPORTS & LOCAL FACES
+   1. FONT IMPORTS & CERTIFICATE CANVAS FACES
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 @font-face {
     font-family: 'The Seasons Light';
@@ -49,66 +48,103 @@
 }
 
 /* ==========================================================================
-   2. DESIGN TOKENS (:root)
+   2. LOCKED V2 DESIGN TOKENS (:root) + PORTAL ALIASES
    ========================================================================== */
 :root {
-    /* Core Climate & Environmental Editorial Palette (From Certificate Portal) */
-    --ground: #F6F8F5;
-    --surface: #FFFFFF;
-    --stage-bg: #EAEFEA;
-    --ink: #0D2B1D;
-    --ink-muted: #3F574A;
-    --ink-subtle: #6D8275;
-    --brand: #0E8549;
-    --brand-dark: #0A6337;
-    --brand-tint: #EAF4EE;
-    --amber-bg: #FDF9F0;
-    --amber-border: #F0D7A7;
-    --amber-ink: #8A5308;
-    --amber-button: #C87808;
-    --border: #D8E2D7;
-    --border-light: #E7EEE6;
+    /* Core Brand Guidelines Palette */
+    --color-brand-primary: #032F35;
+    --color-brand-secondary: #10664F;
+    --color-brand-tertiary: #B6ED3E;
+    --color-btn-primary-hover: #A7E02B;
+    --color-bg-canvas: #E6EADC;
+    --color-bg-surface: #FFFFFF;
+    --color-bg-subtle: #F5F7F2;
+    --color-text-primary: #032F35;
+    --color-text-muted: #4E6866;
+    --color-border-subtle: #CFD6C3;
+    --color-error: #B42318;
 
-    /* Radii */
+    /* Backward-Compatible Semantic Aliases Across All Portals */
+    --ground: var(--color-bg-canvas);
+    --surface: var(--color-bg-surface);
+    --surface-subtle: var(--color-bg-subtle);
+    --stage-bg: #DCE2D1;
+    --ink: var(--color-text-primary);
+    --ink-muted: var(--color-text-muted);
+    --ink-subtle: var(--color-text-muted);
+    --brand: var(--color-brand-secondary);
+    --brand-dark: var(--color-brand-primary);
+    --brand-tint: var(--color-bg-canvas);
+    --accent: var(--color-brand-tertiary);
+    --accent-hover: var(--color-btn-primary-hover);
+    --border: var(--color-border-subtle);
+    --border-light: #DDE3D2;
+
+    /* Notice / Verification Callout Tokens (Harmonized to V2) */
+    --amber-bg: #F5F7F2;
+    --amber-border: #10664F;
+    --amber-ink: #032F35;
+    --amber-button: #10664F;
+
+    /* Legacy lg-* Aliases */
+    --lg-primary: var(--color-brand-secondary);
+    --lg-primary-dark: var(--color-brand-primary);
+    --lg-primary-light: var(--color-bg-canvas);
+    --lg-secondary: var(--color-brand-secondary);
+    --lg-secondary-light: var(--color-bg-canvas);
+    --lg-secondary-dark: var(--color-brand-primary);
+    --lg-accent: var(--color-brand-tertiary);
+    --lg-ink: var(--color-text-primary);
+    --lg-ink-muted: var(--color-text-muted);
+    --lg-ink-subtle: var(--color-text-muted);
+    --lg-surface: var(--color-bg-surface);
+    --lg-surface-subtle: var(--color-bg-canvas);
+    --lg-border: var(--color-border-subtle);
+
+    /* 8pt Spatial Grid */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-6: 48px;
+    --space-8: 64px;
+    --space-12: 96px;
+
+    /* Architectural Shapes */
+    --radius-highlight: 4px;
     --radius-sm: 6px;
     --radius-md: 8px;
-    --radius-lg: 12px;
+    --radius-lg: 8px;
     --radius-pill: 9999px;
 
-    /* Aliases for cross-page compatibility */
-    --lg-primary: var(--brand);
-    --lg-primary-dark: var(--brand-dark);
-    --lg-primary-light: var(--brand-tint);
-    --lg-secondary: var(--amber-button);
-    --lg-secondary-light: var(--amber-bg);
-    --lg-secondary-dark: var(--amber-ink);
-    --lg-ink: var(--ink);
-    --lg-ink-muted: var(--ink-muted);
-    --lg-ink-subtle: var(--ink-subtle);
-    --lg-surface: var(--surface);
-    --lg-surface-subtle: var(--ground);
-    --lg-border: var(--border);
-
-    /* Typography */
-    --font-display: 'Playfair Display', 'The Seasons Light', Georgia, serif;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* Typography (Swiss Neo-Grotesque Three-Weight Discipline) */
+    --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     --font-script: 'AwesomeScript', cursive;
 
     /* Typographic Scale */
-    --size-display: clamp(32px, 3.8vw, 48px);
-    --size-heading: clamp(22px, 2.5vw, 30px);
-    --size-lead: 16px;
-    --size-body: 15px;
-    --size-small: 13px;
+    --size-display: clamp(2.25rem, 4.2vw, 3.5rem);
+    --size-heading: clamp(1.5rem, 2.6vw, 2.25rem);
+    --size-subhead: clamp(1.25rem, 1.8vw, 1.375rem);
+    --size-lead: 1.125rem;
+    --size-body: 1rem;
+    --size-ui: 0.875rem;
+    --size-small: 0.8125rem;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 3px rgba(13, 43, 29, 0.05);
-    --shadow-card: 0 10px 30px rgba(13, 43, 29, 0.06), 0 2px 6px rgba(13, 43, 29, 0.02);
-    --shadow-hover: 0 16px 40px rgba(13, 43, 29, 0.1);
+    /* Flat Architectural Elevation (No Heavy Drop Shadows) */
+    --shadow-sm: none;
+    --shadow-card: none;
+    --shadow-hover: none;
+
+    /* Motion */
+    --ease-swiss: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
 }
 
 /* ==========================================================================
-   3. CSS RESET & GLOBAL BASICS
+   3. CSS RESET, THEMED BROWSER SURFACES & GLOBAL BASICS
    ========================================================================== */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -119,57 +155,105 @@
 html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+    accent-color: var(--color-brand-secondary);
+}
+
+::selection {
+    background-color: var(--color-brand-tertiary);
+    color: var(--color-brand-primary);
 }
 
 body.lg-theme, body {
     font-family: var(--font-sans);
-    background-color: var(--ground);
-    color: var(--ink);
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
     font-size: var(--size-body);
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 }
 
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.highlight-luna {
+    background-color: var(--color-brand-tertiary);
+    color: var(--color-brand-primary);
+    padding: 0 6px;
+    border-radius: var(--radius-highlight);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-brand-secondary);
+    outline-offset: 2px;
+}
+
 /* ==========================================================================
-   4. NAVIGATION (Adopted from Certificate Portal)
+   4. UNIFIED SWISS PORTAL NAVIGATION BAR (64px)
    ========================================================================== */
 .portal-nav {
-    background: var(--surface);
-    padding: 16px 32px;
+    background-color: var(--color-bg-surface);
+    border-bottom: 1px solid var(--color-border-subtle);
+    padding: 0 32px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
     position: sticky;
     top: 0;
     z-index: 50;
 }
 
 .nav-inner {
-    max-width: 1400px;
+    max-width: 1280px;
+    width: 100%;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 24px;
+    padding: 10px 0;
 }
 
 .nav-brand-group {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     text-decoration: none;
+    color: var(--color-brand-primary);
 }
 
 .nav-brand-img {
-    height: 42px;
+    height: 36px;
     width: auto;
     display: block;
     object-fit: contain;
 }
 
+.nav-brand-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-brand-primary);
+    line-height: 1;
+}
+
 .nav-registry-tag {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--brand-dark);
-    background: var(--brand-tint);
-    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-brand-primary);
+    background-color: var(--color-bg-canvas);
+    border: 1px solid var(--color-border-subtle);
+    padding: 5px 12px;
     border-radius: var(--radius-pill);
     display: inline-flex;
     align-items: center;
@@ -178,38 +262,72 @@ body.lg-theme, body {
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
 }
 
 .nav-link {
     font-size: 14px;
     font-weight: 500;
-    color: var(--ink-muted);
+    color: var(--color-text-primary);
     text-decoration: none;
-    transition: color 0.15s ease;
+    padding: 6px 2px;
+    transition: color var(--duration-fast) var(--ease-swiss);
 }
 
-.nav-link:hover {
-    color: var(--brand);
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-brand-secondary);
+}
+
+.nav-link.active {
+    font-weight: 600;
+}
+
+.nav-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-brand-tertiary);
+    color: var(--color-brand-primary);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 12px 22px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-swiss), transform var(--duration-fast) var(--ease-swiss);
+}
+
+.nav-cta-pill:hover {
+    background-color: var(--color-btn-primary-hover);
+    color: var(--color-brand-primary);
+}
+
+.nav-cta-pill:active {
+    transform: scale(0.98);
 }
 
 /* ==========================================================================
-   5. PANEL CARDS & EDITORIAL CONTAINERS
+   5. PANEL CARDS & ARCHITECTURAL CONTAINERS
    ========================================================================== */
 .panel-card,
 .lg-card-container {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 
 .panel-kicker {
     font-size: 12px;
-    font-weight: 600;
-    color: var(--brand);
+    font-weight: 500;
+    color: var(--color-text-muted);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.08em;
     margin-bottom: 8px;
     display: inline-block;
 }
@@ -217,30 +335,32 @@ body.lg-theme, body {
 .panel-heading {
     font-family: var(--font-display);
     font-size: var(--size-heading);
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.25;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    letter-spacing: -0.025em;
+    line-height: 1.18;
     margin-bottom: 12px;
 }
 
 .panel-lead {
     font-size: var(--size-lead);
-    color: var(--ink-muted);
+    color: var(--color-text-muted);
     line-height: 1.6;
     margin-bottom: 24px;
 }
 
-/* Signature Header Banner (for payment & auth cards) */
+/* High-Impact Dark Forest Header Banner */
 .lg-card-header {
-    background: var(--brand-dark);
-    color: #FFFFFF;
-    padding: 30px 24px;
+    background-color: var(--color-brand-primary);
+    color: var(--color-bg-surface);
+    padding: 32px 24px;
     text-align: center;
     position: relative;
+    border-bottom: 1px solid var(--color-brand-secondary);
 }
 
 .lg-card-header img {
-    height: 40px;
+    height: 36px;
     width: auto;
     margin-bottom: 14px;
     filter: brightness(0) invert(1);
@@ -252,18 +372,18 @@ body.lg-theme, body {
     font-family: var(--font-display);
     font-size: 24px;
     font-weight: 700;
-    margin-bottom: 6px;
-    color: #FFFFFF;
-    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    color: var(--color-bg-surface);
+    line-height: 1.2;
 }
 
 .lg-card-header p,
 .lg-card-header .lg-header-sub {
     font-family: var(--font-sans);
-    font-size: var(--size-small);
+    font-size: 14px;
     font-weight: 400;
-    opacity: 0.92;
-    color: #EAF4EE;
+    color: var(--color-bg-canvas);
 }
 
 .lg-card-body {
@@ -274,10 +394,10 @@ body.lg-theme, body {
    6. BENEFIT & HIGHLIGHT BOXES
    ========================================================================== */
 .lg-highlight-box {
-    background: var(--brand-tint);
-    padding: 20px 22px;
+    background-color: var(--color-bg-canvas);
+    padding: 20px 24px;
     border-radius: var(--radius-md);
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--color-border-subtle);
     margin-bottom: 24px;
 }
 
@@ -287,8 +407,8 @@ body.lg-theme, body {
     gap: 12px;
     margin-bottom: 14px;
     font-size: 14px;
-    line-height: 1.5;
-    color: var(--ink-muted);
+    line-height: 1.55;
+    color: var(--color-text-primary);
 }
 
 .lg-benefit-item:last-child {
@@ -296,18 +416,18 @@ body.lg-theme, body {
 }
 
 .lg-benefit-item i {
-    color: var(--brand);
+    color: var(--color-brand-secondary);
     font-size: 15px;
     margin-top: 3px;
     flex-shrink: 0;
 }
 
 .lg-benefit-item strong {
-    color: var(--ink);
+    color: var(--color-text-primary);
 }
 
 /* ==========================================================================
-   7. FORM CONTROLS & INPUTS (From Certificate Portal)
+   7. FORM CONTROLS & INPUTS (6px radius, 1px Soft Lichen border)
    ========================================================================== */
 .lg-form-group, .auth-form-group {
     margin-bottom: 20px;
@@ -318,39 +438,39 @@ body.lg-theme, body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
     margin-bottom: 8px;
 }
 
 .field-hint, .lg-hint {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
-    color: var(--ink-subtle);
+    color: var(--color-text-muted);
 }
 
 .field-input, .lg-input, .lg-select {
     width: 100%;
-    padding: 13px 16px;
-    font-size: 15px;
+    padding: 12px 16px;
+    font-size: 16px;
     font-family: inherit;
-    color: var(--ink);
-    background: #FFFFFF;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
     outline: none;
-    transition: border-color 0.15s ease;
+    transition: border-color var(--duration-fast) var(--ease-swiss);
 }
 
 .field-input:focus, .lg-input:focus, .lg-select:focus {
-    border-color: var(--brand);
-    outline: 2px solid var(--brand);
-    outline-offset: 1px;
+    border-color: var(--color-brand-secondary);
+    outline: 2px solid var(--color-brand-secondary);
+    outline-offset: 2px;
 }
 
 .field-input::placeholder, .lg-input::placeholder {
-    color: var(--ink-subtle);
+    color: var(--color-text-muted);
 }
 
 /* Status Banners */
@@ -359,11 +479,11 @@ body.lg-theme, body {
     align-items: center;
     gap: 10px;
     padding: 12px 16px;
-    background: var(--brand-tint);
-    border: 1px solid var(--brand);
+    background-color: var(--color-bg-canvas);
+    border: 1px solid var(--color-brand-secondary);
     border-radius: var(--radius-sm);
-    font-size: 13.5px;
-    color: var(--brand-dark);
+    font-size: 14px;
+    color: var(--color-brand-primary);
     margin-bottom: 20px;
 }
 
@@ -372,11 +492,11 @@ body.lg-theme, body {
     align-items: center;
     gap: 10px;
     padding: 12px 16px;
-    background: var(--amber-bg);
-    border: 1px solid var(--amber-border);
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-brand-secondary);
     border-radius: var(--radius-sm);
-    font-size: 13.5px;
-    color: var(--amber-ink);
+    font-size: 14px;
+    color: var(--color-brand-primary);
     margin-bottom: 20px;
 }
 
@@ -388,50 +508,53 @@ body.lg-theme, body {
     justify-content: space-between;
     align-items: center;
     padding: 16px 20px;
-    background: var(--ground);
+    background-color: var(--color-bg-canvas);
     border-radius: var(--radius-md);
-    border: 1px solid var(--border);
+    border: 1px solid var(--color-border-subtle);
     margin-bottom: 24px;
 }
 
 .lg-price-label {
     font-size: 15px;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--color-text-primary);
 }
 
 .lg-price-amount {
     font-family: var(--font-sans);
     font-size: 22px;
-    font-weight: 800;
-    color: var(--brand);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-brand-primary);
 }
 
 /* ==========================================================================
-   9. STANDARDIZED BUTTONS (From Certificate Portal)
+   9. STANDARDIZED FULL-PILL BUTTONS (9999px · WCAG AA/AAA)
    ========================================================================== */
 .btn-solid-primary, .lg-btn-primary {
     width: 100%;
-    padding: 14px 20px;
-    background: var(--brand);
-    color: #FFFFFF;
-    font-size: 15px;
+    padding: 12px 24px;
+    background-color: var(--color-brand-tertiary);
+    color: var(--color-brand-primary);
+    font-size: 14px;
     font-weight: 600;
+    line-height: 1.2;
     border: none;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-pill);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    transition: background 0.15s ease, transform 0.1s ease;
+    transition: background-color var(--duration-fast) var(--ease-swiss), transform var(--duration-fast) var(--ease-swiss);
     font-family: inherit;
     text-decoration: none;
-    min-height: 48px;
+    min-height: 46px;
 }
 
 .btn-solid-primary:hover, .lg-btn-primary:hover {
-    background: var(--brand-dark);
+    background-color: var(--color-btn-primary-hover);
+    color: var(--color-brand-primary);
 }
 
 .btn-solid-primary:active, .lg-btn-primary:active {
@@ -440,58 +563,63 @@ body.lg-theme, body {
 
 .btn-solid-amber, .lg-btn-secondary {
     width: 100%;
-    padding: 14px 20px;
-    background: var(--amber-button);
-    color: #FFFFFF;
-    font-size: 15px;
+    padding: 12px 24px;
+    background-color: var(--color-brand-secondary);
+    color: var(--color-bg-surface);
+    font-size: 14px;
     font-weight: 600;
+    line-height: 1.2;
     border: none;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-pill);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    transition: background 0.15s ease;
+    transition: background-color var(--duration-fast) var(--ease-swiss), transform var(--duration-fast) var(--ease-swiss);
     font-family: inherit;
     text-decoration: none;
-    min-height: 48px;
+    min-height: 46px;
 }
 
 .btn-solid-amber:hover, .lg-btn-secondary:hover {
-    background: #B26605;
+    background-color: var(--color-brand-primary);
+    color: var(--color-bg-surface);
 }
 
 .btn-outline-primary, .lg-btn-outline {
     width: 100%;
-    padding: 13px 20px;
-    background: #FFFFFF;
-    color: var(--ink);
+    padding: 12px 24px;
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
     font-size: 14px;
-    font-weight: 600;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-md);
+    font-weight: 500;
+    line-height: 1.2;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-pill);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: all 0.15s ease;
+    transition: border-color var(--duration-fast) var(--ease-swiss), background-color var(--duration-fast) var(--ease-swiss), color var(--duration-fast) var(--ease-swiss);
     font-family: inherit;
     text-decoration: none;
+    min-height: 46px;
 }
 
 .btn-outline-primary:hover, .lg-btn-outline:hover {
-    border-color: var(--brand);
-    color: var(--brand);
-    background: var(--brand-tint);
+    border-color: var(--color-brand-secondary);
+    color: var(--color-brand-primary);
+    background-color: var(--color-bg-canvas);
 }
 
-.btn-solid-primary:disabled, .lg-btn-primary:disabled {
-    background: #9ca3af;
-    color: #ffffff;
+.btn-solid-primary:disabled,
+.lg-btn-primary:disabled,
+.btn-solid-amber:disabled,
+.lg-btn-secondary:disabled {
+    opacity: 0.45;
     cursor: not-allowed;
-    opacity: 0.7;
     transform: none;
 }
 
@@ -503,64 +631,45 @@ body.lg-theme, body {
     gap: 8px;
     margin-top: 16px;
     font-size: 13px;
-    color: var(--ink-subtle);
-    text-align: center;
-}
-
-/* Security / Trust Seal */
-.lg-trust-badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 16px;
-    font-size: 13px;
-    color: var(--ink-subtle);
+    color: var(--color-text-muted);
     text-align: center;
 }
 
 .lg-trust-badge i {
-    color: var(--brand);
+    color: var(--color-brand-secondary);
 }
 
 /* ==========================================================================
    10. MOBILE NAVIGATION & RESPONSIVE ARCHITECTURE
    ========================================================================== */
-
-/* Mobile Hamburger Button (Hidden on Desktop) */
 .portal-nav-toggle {
     display: none;
-    width: 40px;
-    height: 40px;
-    border: 1.5px solid var(--border);
-    background: var(--surface);
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-bg-surface);
     border-radius: var(--radius-sm);
-    color: var(--ink);
-    font-size: 18px;
+    color: var(--color-brand-primary);
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    transition: background-color var(--duration-fast) var(--ease-swiss), border-color var(--duration-fast) var(--ease-swiss);
     flex-shrink: 0;
 }
 
 .portal-nav-toggle:hover {
-    background: var(--brand-tint);
-    border-color: var(--brand);
-    color: var(--brand);
+    background-color: var(--color-bg-canvas);
+    border-color: var(--color-brand-secondary);
 }
 
-/* Off-canvas Backdrop */
 .portal-nav-backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(13, 43, 29, 0.45);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(3, 47, 53, 0.56);
     z-index: 998;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.25s var(--ease-swiss);
 }
 
 .portal-nav-backdrop.active {
@@ -568,12 +677,10 @@ body.lg-theme, body {
     opacity: 1;
 }
 
-/* Prevent body scrolling when mobile drawer is open */
 body.portal-nav-locked {
     overflow: hidden !important;
 }
 
-/* Keep sticky nav & its slide-out drawer above the backdrop when open */
 body.portal-nav-locked .portal-nav {
     z-index: 1000 !important;
 }
@@ -582,12 +689,9 @@ body.portal-nav-locked .portal-nav {
     display: none;
 }
 
-/* -------------------------------------------------------------
-   TABLET & MOBILE BREAKPOINTS (<= 768px)
-   ------------------------------------------------------------- */
-@media (max-width: 768px) {
+@media (max-width: 820px) {
     .portal-nav {
-        padding: 12px 20px;
+        padding: 0 20px;
     }
 
     .nav-registry-tag,
@@ -596,7 +700,7 @@ body.portal-nav-locked .portal-nav {
     }
 
     .nav-brand-img {
-        height: 34px !important;
+        height: 32px !important;
         max-width: 140px;
         object-fit: contain;
     }
@@ -605,7 +709,6 @@ body.portal-nav-locked .portal-nav {
         display: inline-flex;
     }
 
-    /* Transform nav-actions into an Off-Canvas Sliding Drawer */
     .portal-nav .nav-actions {
         position: fixed;
         top: 0;
@@ -614,13 +717,13 @@ body.portal-nav-locked .portal-nav {
         max-width: 340px;
         height: 100vh;
         height: 100dvh;
-        background: var(--surface);
+        background-color: var(--color-bg-surface);
+        border-left: 1px solid var(--color-border-subtle);
         padding: 24px 20px 40px;
         flex-direction: column;
         align-items: stretch;
-        gap: 8px;
-        box-shadow: -10px 0 35px rgba(13, 43, 29, 0.18);
-        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s ease;
+        gap: 6px;
+        transition: right 0.28s var(--ease-swiss), visibility 0.28s ease;
         z-index: 1001;
         overflow-y: auto;
         visibility: hidden;
@@ -633,182 +736,93 @@ body.portal-nav-locked .portal-nav {
         pointer-events: auto;
     }
 
-    /* Drawer Header */
     .nav-drawer-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-bottom: 18px;
+        padding-bottom: 16px;
         margin-bottom: 12px;
-        border-bottom: 1px solid var(--border-light);
+        border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .drawer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--color-brand-primary);
     }
 
     .drawer-brand img {
-        height: 32px;
+        height: 30px;
         width: auto;
         object-fit: contain;
     }
 
     .drawer-close-btn {
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
         border-radius: var(--radius-sm);
-        border: 1px solid var(--border);
-        background: var(--ground);
-        color: var(--ink-muted);
+        border: 1px solid var(--color-border-subtle);
+        background-color: var(--color-bg-canvas);
+        color: var(--color-brand-primary);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 16px;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color var(--duration-fast) var(--ease-swiss), border-color var(--duration-fast) var(--ease-swiss);
     }
 
     .drawer-close-btn:hover {
-        background: var(--brand-tint);
-        color: var(--brand);
-        border-color: var(--brand);
+        border-color: var(--color-brand-secondary);
+        background-color: var(--color-bg-surface);
     }
 
     .portal-nav .nav-link {
         font-size: 15px;
-        font-weight: 600;
-        padding: 12px 14px;
-        border-radius: var(--radius-md);
+        font-weight: 500;
+        padding: 13px 14px;
+        border-radius: var(--radius-sm);
         display: flex;
         align-items: center;
-        gap: 12px;
-        color: var(--ink);
+        gap: 10px;
+        color: var(--color-brand-primary);
         background: transparent;
-        transition: background 0.15s, color 0.15s;
-        border-bottom: 1px solid rgba(216, 226, 215, 0.4);
+        transition: background-color var(--duration-fast) var(--ease-swiss), color var(--duration-fast) var(--ease-swiss);
     }
 
-    .portal-nav .nav-link:hover {
-        background: var(--brand-tint);
-        color: var(--brand-dark);
+    .portal-nav .nav-link:hover,
+    .portal-nav .nav-link.active {
+        background-color: var(--color-bg-canvas);
+        color: var(--color-brand-secondary);
     }
 
-    .portal-nav .nav-link.nav-link-btn {
-        background: var(--brand-tint);
-        color: var(--brand-dark);
-        border-bottom: none;
-        margin-top: 8px;
-    }
-
-    .portal-nav .nav-link.nav-link-btn:hover {
-        background: var(--brand);
-        color: #FFFFFF;
-    }
-
-    /* Mobile Containers & Grid System */
-    .panel-card,
-    .lg-card-container,
-    .workspace-grid,
-    .split-grid {
-        border-radius: var(--radius-md);
+    .portal-nav .nav-cta-pill {
+        margin-top: 12px;
+        width: 100%;
     }
 
     input, select, textarea, .field-input, .lg-input, .lg-select {
-        font-size: 16px !important; /* Prevents auto-zoom on iOS Safari */
+        font-size: 16px !important;
     }
 }
 
-/* -------------------------------------------------------------
-   SMARTPHONE BREAKPOINTS (<= 480px)
-   ------------------------------------------------------------- */
 @media (max-width: 480px) {
     .portal-nav {
-        padding: 10px 14px;
-    }
-
-    .nav-brand-img {
-        height: 30px !important;
-        max-width: 125px;
-    }
-
-    .portal-nav-toggle {
-        width: 36px;
-        height: 36px;
-        font-size: 16px;
+        padding: 0 16px;
     }
 
     .lg-card-header {
-        padding: 22px 16px;
-    }
-
-    .lg-card-header h1,
-    .lg-card-header .lg-header-title {
-        font-size: 20px;
+        padding: 24px 16px;
     }
 
     .lg-card-body {
-        padding: 20px 14px;
-    }
-
-    .panel-heading {
-        font-size: 22px;
-    }
-
-    .panel-lead {
-        font-size: 14.5px;
-        line-height: 1.55;
+        padding: 24px 16px;
     }
 
     .lg-price-box {
-        padding: 12px 14px;
-    }
-
-    .lg-price-amount {
-        font-size: 19px;
-    }
-
-    .btn-solid-primary,
-    .btn-solid-amber,
-    .btn-outline-primary,
-    .lg-btn-primary,
-    .lg-btn-secondary,
-    .lg-btn-outline {
-        padding: 12px 16px;
-        font-size: 14.5px;
-        min-height: 44px;
-    }
-}
-
-/* -------------------------------------------------------------
-   EXTRA SMALL SCREEN BREAKPOINTS (<= 380px)
-   ------------------------------------------------------------- */
-@media (max-width: 380px) {
-    .portal-nav {
-        padding: 8px 10px;
-    }
-
-    .nav-brand-img {
-        height: 26px !important;
-        max-width: 110px;
-    }
-
-    .portal-nav-toggle {
-        width: 34px;
-        height: 34px;
-        font-size: 15px;
-    }
-
-    .portal-nav .nav-actions {
-        width: 88%;
-        max-width: 300px;
-    }
-
-    .lg-card-header {
-        padding: 18px 12px;
-    }
-
-    .lg-card-body {
-        padding: 16px 10px;
-    }
-
-    .lg-card-title {
-        font-size: 18px;
+        padding: 14px 16px;
     }
 }
 
@@ -821,24 +835,24 @@ body.portal-nav-locked .portal-nav {
 
 html, body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 /* ==========================================================================
-   Redesigned Unified Footer Styles (Fully Responsive)
+   11. UNIFIED V2 DARK FOREST FOOTER (#032F35)
    ========================================================================== */
 .site-footer-redesign {
-    background-color: #0c1824;
-    color: #ffffff;
-    padding: 72px 5% 36px;
-    font-family: var(--font-sans, 'Inter', sans-serif);
-    border-top: 4px solid var(--brand, #0e8549);
+    background-color: var(--color-brand-primary);
+    color: var(--color-bg-surface);
+    padding: 64px 32px 36px;
+    font-family: var(--font-sans);
+    border-top: 1px solid var(--color-brand-secondary);
     position: relative;
     z-index: 10;
 }
 
 .footer-inner-wrap {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -849,118 +863,124 @@ html, body {
 
 .footer-brand-col {
     flex: 1 1 320px;
-    max-width: 480px;
+    max-width: 460px;
 }
 
 .footer-brand-title {
-    font-family: var(--font-sans, 'Inter', sans-serif);
-    font-size: 26px;
-    font-weight: 800;
-    color: #6EE7B7;
-    margin-bottom: 10px;
-    letter-spacing: 1px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-bg-surface);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .footer-brand-tagline {
     font-size: 13px;
-    font-weight: 700;
-    color: #34D399;
+    font-weight: 600;
+    color: var(--color-brand-tertiary);
     text-transform: uppercase;
-    margin-bottom: 18px;
-    letter-spacing: 2px;
+    margin-bottom: 16px;
+    letter-spacing: 0.08em;
 }
 
 .footer-brand-desc {
-    color: #9CA3AF;
+    color: var(--color-bg-canvas);
     font-size: 15px;
-    line-height: 1.7;
-    max-width: 380px;
+    line-height: 1.65;
+    max-width: 400px;
 }
 
 .footer-nav-col {
     flex: 1 1 280px;
-    max-width: 420px;
+    max-width: 440px;
 }
 
 .footer-nav-heading {
-    font-size: 16px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 22px;
-    letter-spacing: 0.5px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-bg-surface);
+    margin-bottom: 18px;
 }
 
 .footer-nav-links {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px 20px;
+    gap: 10px 24px;
 }
 
 .footer-nav-link {
-    color: #D1D5DB;
+    color: var(--color-bg-canvas);
     text-decoration: none;
     font-size: 15px;
-    transition: color 0.2s ease, transform 0.15s ease;
-    display: inline-block;
-    padding: 4px 0;
+    font-weight: 400;
+    transition: color var(--duration-fast) var(--ease-swiss);
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
 }
 
 .footer-nav-link:hover {
-    color: #6EE7B7;
-    transform: translateX(2px);
+    color: var(--color-brand-tertiary);
 }
 
 .footer-bottom-bar {
-    max-width: 1200px;
-    margin: 50px auto 0;
-    padding-top: 28px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 1280px;
+    margin: 48px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-brand-secondary);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 16px;
 }
 
 .footer-copyright {
-    color: #9CA3AF;
+    color: var(--color-bg-canvas);
     font-size: 14px;
 }
 
 .footer-socials {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     align-items: center;
 }
 
 .footer-social-btn {
-    color: #9CA3AF;
-    font-size: 18px;
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-bg-canvas);
+    font-size: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-brand-secondary);
+    background: transparent;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    transition: color 0.2s, background 0.2s, transform 0.2s;
+    transition: color var(--duration-fast) var(--ease-swiss), background-color var(--duration-fast) var(--ease-swiss), border-color var(--duration-fast) var(--ease-swiss);
 }
 
 .footer-social-btn:hover {
-    color: #6EE7B7;
-    background: rgba(110, 231, 183, 0.15);
-    transform: translateY(-2px);
+    color: var(--color-brand-primary);
+    background-color: var(--color-brand-tertiary);
+    border-color: var(--color-brand-tertiary);
 }
 
 @media (max-width: 768px) {
     .site-footer-redesign {
-        padding: 50px 20px 32px;
+        padding: 48px 20px 32px;
     }
 
     .footer-inner-wrap {
         flex-direction: column;
-        gap: 36px;
+        gap: 32px;
     }
 
     .footer-brand-col,
@@ -970,30 +990,12 @@ html, body {
     }
 
     .footer-bottom-bar {
-        margin-top: 36px;
+        margin-top: 32px;
         flex-direction: column;
         text-align: center;
-        gap: 16px;
     }
 
     .footer-socials {
         justify-content: center;
     }
 }
-
-@media (max-width: 440px) {
-    .site-footer-redesign {
-        padding: 40px 16px 24px;
-    }
-
-    .footer-nav-links {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .footer-brand-title {
-        font-size: 22px;
-    }
-}
-
-

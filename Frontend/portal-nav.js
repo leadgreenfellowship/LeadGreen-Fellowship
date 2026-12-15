@@ -1,8 +1,12 @@
 /**
- * LeadGreen Fellowship — Universal Portal Navigation Controller
- * Provides smooth, accessible mobile off-canvas drawer navigation for all pages using .portal-nav
+ * LeadGreen Fellowship — V2 Universal Portal Navigation Controller
+ * Accessible mobile off-canvas drawer for all pages using .portal-nav
  */
 (function () {
+    const MENU_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>';
+    const CLOSE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+    const ROSETTE_SVG = '<svg width="26" height="26" viewBox="0 0 512 512" fill="#10664F" aria-hidden="true"><polygon points="194,42 260,85 197,185 131,87"/><polygon points="262,158 288,48 365,62 378,136"/><polygon points="64,142 141,134 167,249 52,221"/><polygon points="326,194 422,133 471,195 422,258"/><polygon points="40,312 91,251 190,312 92,378"/><polygon points="344,261 461,285 446,365 369,374"/><polygon points="253,419 313,320 378,421 320,469"/><polygon points="131,366 250,344 223,459 146,446"/></svg>';
+
     function initPortalNav() {
         const portalNav = document.querySelector('.portal-nav');
         if (!portalNav) return;
@@ -11,24 +15,18 @@
         const navActions = portalNav.querySelector('.nav-actions');
         if (!navInner || !navActions) return;
 
-        // Count navigation links (cover all portal nav link/button variants)
-        const navLinks = navActions.querySelectorAll('a[href], .nav-link, .nav-btn-studio, .btn-action-primary, .btn-action-outline, .btn-solid-primary');
-        
-        // If there are 2 or fewer simple links and no special classes, mobile can display them as compact pills
-        // But if there are 3+ links, we definitely need the mobile hamburger drawer.
+        const navLinks = navActions.querySelectorAll('a[href], .nav-link, .nav-cta-pill, .nav-btn-studio, .btn-action-primary, .btn-action-outline, .btn-solid-primary');
         const needsDrawer = navLinks.length >= 2;
 
         if (needsDrawer && !navInner.querySelector('.portal-nav-toggle')) {
-            // Create hamburger toggle button
             const toggleBtn = document.createElement('button');
             toggleBtn.className = 'portal-nav-toggle';
             toggleBtn.setAttribute('type', 'button');
             toggleBtn.setAttribute('aria-label', 'Toggle navigation menu');
             toggleBtn.setAttribute('aria-expanded', 'false');
-            toggleBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            toggleBtn.innerHTML = MENU_SVG;
             navInner.appendChild(toggleBtn);
 
-            // Create backdrop if not already present
             let backdrop = document.querySelector('.portal-nav-backdrop');
             if (!backdrop) {
                 backdrop = document.createElement('div');
@@ -36,16 +34,16 @@
                 document.body.appendChild(backdrop);
             }
 
-            // Create drawer header if not exists inside navActions
             if (!navActions.querySelector('.nav-drawer-header')) {
                 const drawerHeader = document.createElement('div');
                 drawerHeader.className = 'nav-drawer-header';
                 drawerHeader.innerHTML = `
                     <div class="drawer-brand">
-                        <img src="Logo name green.png" alt="LeadGreen Fellowship" onerror="this.src='../Logo name green.png'">
+                        ${ROSETTE_SVG}
+                        <span>LeadGreen Fellowship</span>
                     </div>
                     <button class="drawer-close-btn" type="button" aria-label="Close navigation menu">
-                        <i class="fa-solid fa-xmark"></i>
+                        ${CLOSE_SVG}
                     </button>
                 `;
                 navActions.prepend(drawerHeader);
@@ -61,11 +59,7 @@
                 backdrop.classList.add('active');
                 document.body.classList.add('portal-nav-locked');
                 toggleBtn.setAttribute('aria-expanded', 'true');
-                const icon = toggleBtn.querySelector('i');
-                if (icon) {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-xmark');
-                }
+                toggleBtn.innerHTML = CLOSE_SVG;
             }
 
             function closeMenu() {
@@ -73,11 +67,7 @@
                 backdrop.classList.remove('active');
                 document.body.classList.remove('portal-nav-locked');
                 toggleBtn.setAttribute('aria-expanded', 'false');
-                const icon = toggleBtn.querySelector('i');
-                if (icon) {
-                    icon.classList.remove('fa-xmark');
-                    icon.classList.add('fa-bars');
-                }
+                toggleBtn.innerHTML = MENU_SVG;
             }
 
             function toggleMenu() {
@@ -91,17 +81,15 @@
             toggleBtn.addEventListener('click', toggleMenu);
             backdrop.addEventListener('click', closeMenu);
 
-            // Close on escape key
             document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape' && navActions.classList.contains('portal-nav-open')) {
                     closeMenu();
                 }
             });
 
-            // Close on clicking any link inside drawer on mobile
             navActions.querySelectorAll('.nav-link, a').forEach(function (link) {
                 link.addEventListener('click', function () {
-                    if (window.innerWidth <= 768) {
+                    if (window.innerWidth <= 820) {
                         closeMenu();
                     }
                 });

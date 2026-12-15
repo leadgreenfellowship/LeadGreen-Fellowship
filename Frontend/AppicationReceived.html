@@ -19,17 +19,19 @@
     <link rel="shortcut icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
+    <meta name="theme-color" content="#032F35">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Unified LeadGreen Design System -->
-    <link rel="stylesheet" href="design-system.css?v=20261023">
-    <script src="portal-nav.js?v=20261023" defer></script>
+    <!-- Unified LeadGreen V2 Design System -->
+    <link rel="stylesheet" href="design-system.css?v=20261215">
+    <script src="portal-nav.js?v=20261215" defer></script>
 
 
     <style>
@@ -219,9 +221,9 @@
         }
 
         .inbox-sub {
-            font-size: 13.5px;
-            color: #633C05;
-            line-height: 1.5;
+            font-size: 14px;
+            color: var(--color-text-muted);
+            line-height: 1.55;
         }
 
         /* Action Buttons */
@@ -236,29 +238,29 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 13px 24px;
-            background: var(--brand);
-            color: #FFFFFF;
-            border-radius: var(--radius-sm);
+            padding: 13px 26px;
+            background: var(--color-brand-tertiary);
+            color: var(--color-brand-primary);
+            border-radius: var(--radius-pill);
             text-decoration: none;
             font-size: 14.5px;
             font-weight: 600;
-            transition: background 0.15s ease;
+            transition: background-color 0.15s ease;
         }
 
         .btn-action-primary:hover {
-            background: var(--brand-dark);
+            background: var(--color-btn-primary-hover);
         }
 
         .btn-action-outline {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 13px 24px;
+            padding: 13px 26px;
             background: #FFFFFF;
-            color: var(--ink);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-sm);
+            color: var(--color-brand-primary);
+            border: 1px solid var(--color-border-subtle);
+            border-radius: var(--radius-pill);
             text-decoration: none;
             font-size: 14.5px;
             font-weight: 600;
@@ -266,23 +268,24 @@
         }
 
         .btn-action-outline:hover {
-            border-color: var(--brand);
-            color: var(--brand);
+            border-color: var(--color-brand-secondary);
+            color: var(--color-brand-secondary);
         }
 
         /* Site Footer */
         .portal-site-footer {
             margin-top: auto;
-            background: var(--surface);
-            padding: 32px 32px;
+            background: var(--color-brand-primary);
+            border-top: 1px solid var(--color-brand-secondary);
+            padding: 32px;
             text-align: center;
-            font-size: 12.5px;
-            color: var(--ink-subtle);
+            font-size: 14px;
+            color: var(--color-bg-canvas);
         }
 
         .portal-site-footer a {
-            color: var(--brand);
-            text-decoration: none;
+            color: var(--color-brand-tertiary);
+            text-decoration: underline;
             font-weight: 600;
         }
 
@@ -333,8 +336,8 @@
     <nav class="portal-nav" aria-label="Official Navigation">
         <div class="nav-inner">
             <a href="index.html" class="nav-brand-group">
-                <img src="Logo name green.png" alt="LeadGreen Fellowship" class="nav-brand-img">
-                <span class="nav-registry-tag">Fellowship Admissions</span>
+                <svg width="28" height="28" viewBox="0 0 512 512" fill="#10664F" aria-hidden="true" style="flex-shrink:0;"><polygon points="194,42 260,85 197,185 131,87"/><polygon points="262,158 288,48 365,62 378,136"/><polygon points="64,142 141,134 167,249 52,221"/><polygon points="326,194 422,133 471,195 422,258"/><polygon points="40,312 91,251 190,312 92,378"/><polygon points="344,261 461,285 446,365 369,374"/><polygon points="253,419 313,320 378,421 320,469"/><polygon points="131,366 250,344 223,459 146,446"/></svg>
+                <span class="nav-brand-wordmark">LeadGreen Fellowship</span>
             </a>
             <div class="nav-actions">
                 <a href="index.html" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Home</a>

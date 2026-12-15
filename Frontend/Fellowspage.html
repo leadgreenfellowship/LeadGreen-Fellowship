@@ -49,17 +49,19 @@
     }
     </script>
 
+    <meta name="theme-color" content="#032F35">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Unified LeadGreen Design System -->
-    <link rel="stylesheet" href="design-system.css?v=20261123">
-    <script src="portal-nav.js?v=20261120" defer></script>
+    <!-- Unified LeadGreen V2 Design System -->
+    <link rel="stylesheet" href="design-system.css?v=20261215">
+    <script src="portal-nav.js?v=20261215" defer></script>
 
 
     <style>
@@ -73,39 +75,41 @@
 
         /* Hero Header */
         .directory-hero {
-            background-color: var(--brand-dark);
+            background-color: var(--color-brand-primary);
             color: #FFFFFF;
-            padding: 64px 32px 72px;
+            padding: 64px 32px 84px;
             text-align: center;
+            border-bottom: 1px solid var(--color-brand-secondary);
         }
 
         .hero-badge-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #EAF4EE;
+            background: rgba(182, 237, 62, 0.14);
+            color: var(--color-brand-tertiary);
             padding: 6px 16px;
             border-radius: var(--radius-pill);
             font-size: 12.5px;
             font-weight: 600;
             margin-bottom: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(182, 237, 62, 0.35);
         }
 
         .directory-hero h1 {
             font-family: var(--font-display);
-            font-size: clamp(32px, 4vw, 48px);
+            font-size: clamp(32px, 4.2vw, 52px);
             font-weight: 700;
-            line-height: 1.15;
-            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 14px;
             color: #FFFFFF;
         }
 
         .directory-hero p {
             font-size: 16.5px;
-            color: #D1E5DA;
-            max-width: 680px;
+            color: var(--color-bg-canvas);
+            max-width: 660px;
             margin: 0 auto;
             line-height: 1.6;
         }
@@ -195,22 +199,23 @@
 
         .btn-filter-action {
             padding: 12px 24px;
-            background: var(--brand);
-            color: #FFFFFF;
+            background: var(--color-brand-tertiary);
+            color: var(--color-brand-primary);
             border: none;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-pill);
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: background 0.15s ease;
+            min-height: 44px;
+            transition: background-color 0.15s ease;
             font-family: inherit;
         }
 
         .btn-filter-action:hover {
-            background: var(--brand-dark);
+            background: var(--color-btn-primary-hover);
         }
 
         .directory-status-bar {
@@ -368,17 +373,19 @@
         /* Site Footer */
         .portal-site-footer {
             margin-top: auto;
-            background: var(--surface);
-            padding: 36px 32px 24px;
+            background: var(--color-brand-primary);
+            border-top: 1px solid var(--color-brand-secondary);
+            padding: 40px 32px 28px;
             text-align: center;
-            font-size: 12.5px;
-            color: var(--ink-subtle);
+            font-size: 14px;
+            color: var(--color-bg-canvas);
             line-height: 1.7;
         }
 
         .portal-site-footer a {
-            color: var(--brand);
-            text-decoration: none;
+            color: var(--color-brand-tertiary);
+            text-decoration: underline;
+            text-underline-offset: 2px;
             font-weight: 600;
         }
 
@@ -474,12 +481,16 @@
     <nav class="portal-nav" aria-label="Official Navigation">
         <div class="nav-inner">
             <a href="index.html" class="nav-brand-group">
-                <img src="Logo name green.png" alt="LeadGreen Fellowship" class="nav-brand-img">
-                <span class="nav-registry-tag">Fellow & Alumni Registry</span>
+                <svg width="28" height="28" viewBox="0 0 512 512" fill="#10664F" aria-hidden="true" style="flex-shrink:0;"><polygon points="194,42 260,85 197,185 131,87"/><polygon points="262,158 288,48 365,62 378,136"/><polygon points="64,142 141,134 167,249 52,221"/><polygon points="326,194 422,133 471,195 422,258"/><polygon points="40,312 91,251 190,312 92,378"/><polygon points="344,261 461,285 446,365 369,374"/><polygon points="253,419 313,320 378,421 320,469"/><polygon points="131,366 250,344 223,459 146,446"/></svg>
+                <span class="nav-brand-wordmark">LeadGreen Fellowship</span>
             </a>
             <div class="nav-actions">
-                <a href="index.html" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Home</a>
+                <a href="index.html" class="nav-link">Home</a>
                 <a href="About.html" class="nav-link">About</a>
+                <a href="Fellowspage.html" class="nav-link active" aria-current="page">Fellows</a>
+                <a href="CertificatePortal.html" class="nav-link">Certificates</a>
+                <a href="Contact.html" class="nav-link">Contact</a>
+                <a href="index.html#newsletter" class="nav-cta-pill">Join Waitlist</a>
             </div>
         </div>
     </nav>
