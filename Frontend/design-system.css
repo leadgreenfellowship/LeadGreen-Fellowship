@@ -986,7 +986,8 @@ html, body {
     .footer-brand-col,
     .footer-nav-col {
         max-width: 100%;
-        flex: 1 1 100%;
+        width: 100%;
+        flex: 0 0 auto;
     }
 
     .footer-bottom-bar {
