@@ -495,6 +495,36 @@
             background: var(--error);
         }
 
+        .photo-thumb .photo-status-badge {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            right: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            background: rgba(13, 43, 29, 0.78);
+            color: #fff;
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .photo-thumb .photo-status-badge.is-uploaded {
+            background: rgba(16, 102, 79, 0.92);
+        }
+
+        .photo-thumb .photo-status-badge.is-error {
+            background: rgba(180, 35, 24, 0.94);
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            width: calc(100% - 12px);
+        }
+
         /* ── Buttons ── */
         .actions {
             display: flex;
@@ -1376,8 +1406,8 @@
         const MAX_PHOTOS = 8;
         const MAX_RAW_PHOTO_BYTES = 25 * 1024 * 1024;       // Accept modern smartphone photos up to 25 MB
         const MAX_UNCOMPRESSED_FALLBACK = 9.5 * 1024 * 1024; // Cloudinary unsigned 10 MB limit for raw fallback
-        const TARGET_MAX_DIMENSION = 1280;                   // HD web size (~140-300 KB JPEG) for fast 3G/4G uploads
-        const PHOTO_COMPRESS_THRESHOLD = 220 * 1024;         // Compress anything above 220 KB for low-bandwidth phones
+        const TARGET_MAX_DIMENSION = 1280;                   // HD web size (~110-250 KB JPEG) for fast 3G/4G uploads
+        const PHOTO_COMPRESS_THRESHOLD = 160 * 1024;         // Compress anything above 160 KB for low-bandwidth phones
         const NON_IMAGE_EXT_REGEX = /\.(mp4|mov|m4v|avi|mkv|webm|3gp|pdf|docx?|xlsx?|pptx?|csv|txt|zip|rar|7z|mp3|wav|m4a|aac|exe|apk)$/i;
 
         // ── STATE ──
@@ -1385,7 +1415,10 @@
         let fellowData = null;
         let existingMission = null;   // previous project/mission doc if exists
         let existingPhotos = [];      // saved photo URLs from previous submission
-        let photoEntries = [];        // { file, previewUrl, uploadedUrl, name, sizeBytes }
+        let photoEntries = [];        // { id, file, previewUrl, uploadedUrl, name, sizeBytes, status, progress, error }
+        let photoIdSeq = 0;
+        let activeUploadMissionId = null;
+        let bgUploadPromise = null;
         let isCompressingPhotos = false;
         let isSubmitting = false;
 
@@ -1483,8 +1516,9 @@
         }
 
         async function restFindMissionsByEmail(email) {
-            async function runFieldQuery(fieldName) {
-                const resp = await fetchWithTimeout(`${FIRESTORE_REST_BASE}:runQuery`, {
+            const apiKeyParam = `?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+            async function runFieldQuery(fieldName, targetEmail) {
+                const resp = await fetchWithTimeout(`${FIRESTORE_REST_BASE}:runQuery${apiKeyParam}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -1494,7 +1528,7 @@
                                 fieldFilter: {
                                     field: { fieldPath: fieldName },
                                     op: 'EQUAL',
-                                    value: { stringValue: email }
+                                    value: { stringValue: targetEmail }
                                 }
                             },
                             limit: 20
@@ -1519,9 +1553,9 @@
                 return docs;
             }
 
-            let found = await runFieldQuery('fellowEmail');
+            let found = await runFieldQuery('fellowEmail', email);
             if (found.length === 0) {
-                found = await runFieldQuery('email');
+                found = await runFieldQuery('email', email);
             }
             return found;
         }
@@ -1536,8 +1570,9 @@
                 }
             });
 
+            const keyQuery = `key=${encodeURIComponent(firebaseConfig.apiKey)}`;
             if (existingDocId) {
-                const url = `${FIRESTORE_REST_BASE}/missions/${encodeURIComponent(existingDocId)}?${maskParams.join('&')}`;
+                const url = `${FIRESTORE_REST_BASE}/missions/${encodeURIComponent(existingDocId)}?${keyQuery}&${maskParams.join('&')}`;
                 const resp = await fetchWithTimeout(url, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
@@ -1549,7 +1584,7 @@
                 }
                 return true;
             } else {
-                const url = `${FIRESTORE_REST_BASE}/missions`;
+                const url = `${FIRESTORE_REST_BASE}/missions?${keyQuery}`;
                 const resp = await fetchWithTimeout(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -1568,12 +1603,14 @@
         // ═══════════════════════════════════════════
         function getDraftKey() {
             const em = (fellowData && fellowData.email) ? fellowData.email.toLowerCase() : '';
-            return em ? `leadgreen_project_draft_${em}` : '';
+            if (!em) return '';
+            const suffix = existingMission ? `_rev_${existingMission.id}` : '';
+            return `leadgreen_project_draft_${em}${suffix}`;
         }
 
         function saveDraft() {
             const key = getDraftKey();
-            if (!key || existingMission) return;
+            if (!key) return;
             try {
                 const payload = {};
                 DRAFT_FIELDS.forEach(id => {
@@ -1586,7 +1623,7 @@
 
         function restoreDraft() {
             const key = getDraftKey();
-            if (!key || existingMission) return;
+            if (!key) return;
             try {
                 const raw = localStorage.getItem(key);
                 if (!raw) return;
@@ -1745,8 +1782,8 @@
                         return;
                     }
 
-                    // State 3: Revisions requested by Admin
-                    if (mStatus === 'revision_requested') {
+                    // State 3: Revisions requested or disapproved by Admin
+                    if (mStatus === 'revision_requested' || mStatus === 'rejected' || mStatus === 'disapproved') {
                         existingMission = latestMission;
 
                         // Pre-fill form fields
@@ -1996,7 +2033,14 @@
         function blobToDataUrl(blob) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
-                reader.onload = () => resolve(String(reader.result || ''));
+                reader.onload = () => {
+                    let result = String(reader.result || '');
+                    // Guarantee clean image MIME prefix for Android extensionless / octet-stream blobs
+                    if (/^data:(|application\/octet-stream);base64,/i.test(result)) {
+                        result = result.replace(/^data:[^;]*;base64,/i, 'data:image/jpeg;base64,');
+                    }
+                    resolve(result);
+                };
                 reader.onerror = () => reject(new Error('Could not read photo for backup upload'));
                 reader.readAsDataURL(blob);
             });
@@ -2004,17 +2048,29 @@
 
         function getBackupUploadEndpoint() {
             const host = window.location.hostname;
-            if (host === 'www.leadgreenfellowship.com' || host === 'leadgreenfellowship.com' || host.endsWith('.vercel.app')) {
+            // IMPORTANT: Never use relative /api/upload-photo on apex leadgreenfellowship.com because
+            // Vercel returns HTTP 307 to www.leadgreenfellowship.com, which breaks browser CORS preflight.
+            if (host === 'www.leadgreenfellowship.com' || host.endsWith('.vercel.app')) {
                 return '/api/upload-photo';
             }
             return 'https://www.leadgreenfellowship.com/api/upload-photo';
+        }
+
+        function getTargetMissionId() {
+            if (existingMission) {
+                return existingMission.referenceId || existingMission.id;
+            }
+            if (!activeUploadMissionId) {
+                activeUploadMissionId = 'prj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+            }
+            return activeUploadMissionId;
         }
 
         async function compressImageFile(file, maxDim = TARGET_MAX_DIMENSION, primaryQuality = 0.78) {
             // Always detach raw file bytes into memory first so Android content:// picker permissions never expire
             const memFile = await detachFileIntoMemory(file);
 
-            // Skip tiny GIFs or already-compact standard JPEGs/PNGs under 220 KB on default pass
+            // Skip tiny GIFs or already-compact standard JPEGs/PNGs under 160 KB on default pass
             const lowerName = (memFile.name || '').toLowerCase();
             if (memFile.type === 'image/gif' || lowerName.endsWith('.gif')) {
                 return memFile;
@@ -2042,14 +2098,33 @@
                 }
 
                 if (!source) {
-                    const objUrl = URL.createObjectURL(file);
-                    cleanup = () => URL.revokeObjectURL(objUrl);
+                    try {
+                        const objUrl = URL.createObjectURL(file);
+                        cleanup = () => URL.revokeObjectURL(objUrl);
+                        source = await withTimeout(new Promise((resolve, reject) => {
+                            const img = new Image();
+                            img.onload = () => resolve(img);
+                            img.onerror = () => reject(new Error('Object URL image decode failed'));
+                            img.src = objUrl;
+                        }), 7000, 'Image load');
+                        width = source.naturalWidth || source.width;
+                        height = source.naturalHeight || source.height;
+                    } catch (_) {
+                        cleanup();
+                        cleanup = () => { };
+                        source = null;
+                    }
+                }
+
+                // Fallback 3 for restricted Android WebViews where blob: URLs fail to decode into <img>
+                if (!source && file.size <= 12 * 1024 * 1024) {
+                    const dataUrl = await blobToDataUrl(file);
                     source = await withTimeout(new Promise((resolve, reject) => {
                         const img = new Image();
                         img.onload = () => resolve(img);
-                        img.onerror = () => reject(new Error('Image decode unavailable'));
-                        img.src = objUrl;
-                    }), 8000, 'Image load');
+                        img.onerror = () => reject(new Error('Data URL image decode unavailable'));
+                        img.src = dataUrl;
+                    }), 7000, 'Data URL image load');
                     width = source.naturalWidth || source.width;
                     height = source.naturalHeight || source.height;
                 }
@@ -2095,16 +2170,17 @@
                     }
                 });
 
+                // Adaptive JPEG compression keeping photos crisp & lightweight (~110-260 KB) for slow mobile networks
                 let blob = await toBlobSafe(primaryQuality);
-                if (blob && blob.size > 480 * 1024) {
-                    blob = await toBlobSafe(Math.min(primaryQuality, 0.64)) || blob;
+                if (blob && blob.size > 280 * 1024) {
+                    blob = await toBlobSafe(Math.min(primaryQuality, 0.66)) || blob;
                 }
-                if (blob && blob.size > 900 * 1024) {
-                    blob = await toBlobSafe(0.52) || blob;
+                if (blob && blob.size > 420 * 1024) {
+                    blob = await toBlobSafe(0.54) || blob;
                 }
                 if (!blob) {
                     try {
-                        blob = dataUrlToBlob(canvas.toDataURL('image/jpeg', 0.72));
+                        blob = dataUrlToBlob(canvas.toDataURL('image/jpeg', 0.68));
                     } catch (_) {
                         blob = null;
                     }
@@ -2124,7 +2200,7 @@
             };
 
             try {
-                return await withTimeout(doCompress(), 12000, 'Photo optimization');
+                return await withTimeout(doCompress(), 14000, 'Photo optimization');
             } catch (decodeErr) {
                 console.warn('Client compression skipped, using original file:', decodeErr);
                 return file;
@@ -2141,6 +2217,7 @@
             setUploadStatus(`Optimizing ${incoming.length} photo${incoming.length > 1 ? 's' : ''} for fast upload…`);
 
             const issues = [];
+            let addedAny = false;
             try {
                 for (let idx = 0; idx < incoming.length; idx++) {
                     const rawFile = incoming[idx];
@@ -2167,13 +2244,19 @@
                     }
 
                     const previewUrl = URL.createObjectURL(processedFile);
+                    photoIdSeq += 1;
                     photoEntries.push({
+                        id: 'photo_' + photoIdSeq,
                         file: processedFile,
                         previewUrl,
                         uploadedUrl: null,
-                        name: processedFile.name,
-                        sizeBytes: processedFile.size
+                        name: processedFile.name || `photo_${photoIdSeq}.jpg`,
+                        sizeBytes: processedFile.size,
+                        status: 'queued',
+                        progress: 0,
+                        error: null
                     });
+                    addedAny = true;
                 }
             } finally {
                 isCompressingPhotos = false;
@@ -2185,6 +2268,11 @@
                 const msg = issues.join(' ');
                 setStepAlert(3, msg);
                 showToast(msg, true);
+            }
+
+            // Immediately pre-upload selected photos in the background so "Submit Project" finishes rapidly
+            if (addedAny) {
+                startBackgroundUploadQueue();
             }
         }
 
@@ -2220,16 +2308,25 @@
                 container.appendChild(div);
             });
 
-            // Render newly selected photo entries (using lightweight object URLs — no RAM crash!)
+            // Render newly selected photo entries (using lightweight object URLs + live upload status)
             photoEntries.forEach((entry, idx) => {
                 const div = document.createElement('div');
                 div.className = 'photo-thumb';
-                const badgeText = entry.uploadedUrl ? 'Uploaded' : formatBytes(entry.sizeBytes);
-                const badgeBg = entry.uploadedUrl ? 'rgba(14,133,73,0.9)' : 'rgba(13,43,29,0.75)';
+                let statusHtml = '';
+                if (entry.uploadedUrl || entry.status === 'uploaded') {
+                    statusHtml = `<span class="photo-status-badge is-uploaded"><span>Uploaded</span><i class="fa-solid fa-check"></i></span>`;
+                } else if (entry.status === 'uploading') {
+                    const pctText = entry.progress > 0 ? `${Math.round(entry.progress)}%` : 'Uploading…';
+                    statusHtml = `<span class="photo-status-badge"><span>${pctText}</span><i class="fa-solid fa-spinner fa-spin"></i></span>`;
+                } else if (entry.status === 'failed') {
+                    statusHtml = `<button type="button" class="photo-status-badge is-error" onclick="retryPhotoById('${entry.id}')" title="Tap to retry upload"><span>Retry</span><i class="fa-solid fa-rotate-right"></i></button>`;
+                } else {
+                    statusHtml = `<span class="photo-status-badge"><span>${formatBytes(entry.sizeBytes)}</span></span>`;
+                }
                 div.innerHTML = `
                     <img src="${entry.previewUrl}" alt="Photo ${idx + 1}" onerror="this.style.display='none'">
-                    <span style="position:absolute; bottom:6px; left:6px; background:${badgeBg}; color:#fff; font-size:10px; padding:2px 6px; border-radius:4px; font-weight:600;">${badgeText}</span>
-                    <button type="button" class="remove-photo" onclick="removePhoto(${idx})" title="Remove photo"><i class="fa-solid fa-xmark"></i></button>
+                    ${statusHtml}
+                    <button type="button" class="remove-photo" onclick="removePhotoById('${entry.id}')" title="Remove photo"><i class="fa-solid fa-xmark"></i></button>
                 `;
                 container.appendChild(div);
             });
@@ -2240,7 +2337,9 @@
             renderPhotoPreviews();
         }
 
-        window.removePhoto = function (idx) {
+        window.removePhotoById = function (photoId) {
+            const idx = photoEntries.findIndex(e => e.id === photoId);
+            if (idx === -1) return;
             const removed = photoEntries.splice(idx, 1)[0];
             if (removed && removed.previewUrl) {
                 try { URL.revokeObjectURL(removed.previewUrl); } catch (_) { }
@@ -2248,8 +2347,23 @@
             renderPhotoPreviews();
         };
 
+        window.removePhoto = function (idx) {
+            const entry = photoEntries[idx];
+            if (entry) window.removePhotoById(entry.id);
+        };
+
+        window.retryPhotoById = function (photoId) {
+            const entry = photoEntries.find(e => e.id === photoId);
+            if (!entry || entry.uploadedUrl) return;
+            entry.status = 'queued';
+            entry.error = null;
+            entry.progress = 0;
+            renderPhotoPreviews();
+            startBackgroundUploadQueue();
+        };
+
         // ═══════════════════════════════════════════
-        // Upload Photos to Cloudinary (With Retries, 90s Timeout & URL Caching)
+        // Upload Photos to Cloudinary (4-Stage Failover + Background Pre-Upload)
         // ═══════════════════════════════════════════
         function uploadPhotoOnce(file, missionId, onProgress) {
             const formData = new FormData();
@@ -2260,7 +2374,7 @@
             return new Promise((resolve, reject) => {
                 const xhr = new XMLHttpRequest();
                 xhr.open('POST', CLOUDINARY_UPLOAD_URL, true);
-                xhr.timeout = 90000; // 90s per compressed photo for slower 3G/4G connections
+                xhr.timeout = 45000; // 45s fast failover so slow/blocked carriers switch promptly to backup relay
 
                 xhr.upload.onprogress = (e) => {
                     if (e.lengthComputable && e.total > 0) {
@@ -2288,8 +2402,7 @@
                                 errMsg = errRes.error.message;
                             }
                         } catch (_) { }
-                        const retryable = xhr.status >= 500 || xhr.status === 429 || xhr.status === 408 || xhr.status === 0;
-                        reject({ message: errMsg, retryable });
+                        reject({ message: errMsg, retryable: true });
                     }
                 };
 
@@ -2308,42 +2421,125 @@
             const resp = await fetchWithTimeout(CLOUDINARY_UPLOAD_URL, {
                 method: 'POST',
                 body: formData
-            }, 90000);
+            }, 45000);
 
             const data = await resp.json().catch(() => ({}));
             if (resp.ok && data.secure_url) {
                 return data.secure_url;
             }
             const errMsg = (data.error && data.error.message) || `Photo upload failed (HTTP ${resp.status})`;
-            const retryable = resp.status >= 500 || resp.status === 429 || resp.status === 408 || resp.status === 0;
-            throw { message: errMsg, retryable };
+            throw { message: errMsg, retryable: true };
         }
 
         async function uploadPhotoViaBackupRelay(file, missionId) {
             let readyFile = file;
             let imageDataUrl = await blobToDataUrl(readyFile);
-            if (imageDataUrl.length > 4100000) {
+            if (imageDataUrl.length > 3800000) {
                 // Re-compress smoothly so it fits well inside Vercel's 4.5 MB body limit
-                readyFile = await compressImageFile(readyFile, 960, 0.60);
+                readyFile = await compressImageFile(readyFile, 960, 0.56);
                 imageDataUrl = await blobToDataUrl(readyFile);
             }
-            if (imageDataUrl.length > 4100000) {
-                throw { message: 'Photo is too large for backup relay (please choose a smaller photo or screenshot)', retryable: false };
+            if (imageDataUrl.length > 3950000) {
+                throw { message: 'Photo is too large for backup relay (please choose a smaller photo or screenshot)', retryable: true };
             }
 
             const resp = await fetchWithTimeout(getBackupUploadEndpoint(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ imageDataUrl, missionId })
-            }, 90000);
+            }, 60000);
 
             const data = await resp.json().catch(() => ({}));
             if (resp.ok && data.ok && data.secure_url) {
                 return data.secure_url;
             }
             const errMsg = data.error || `Backup photo upload failed (HTTP ${resp.status})`;
-            const retryable = resp.status >= 500 || resp.status === 429 || resp.status === 408 || resp.status === 0;
-            throw { message: errMsg, retryable };
+            throw { message: errMsg, retryable: true };
+        }
+
+        async function uploadSinglePhotoEntry(entry, missionId, labelPrefix, onProgress) {
+            if (entry.uploadedUrl) return entry.uploadedUrl;
+
+            const strategies = [
+                {
+                    label: `${labelPrefix}…`,
+                    run: () => uploadPhotoOnce(entry.file, missionId, (fraction) => {
+                        entry.progress = Math.max(entry.progress || 0, Math.round(fraction * 100));
+                        if (onProgress) onProgress(fraction);
+                    })
+                },
+                {
+                    label: `${labelPrefix} (alternate channel)…`,
+                    run: () => uploadPhotoViaFetch(entry.file, missionId)
+                },
+                {
+                    label: `${labelPrefix} (LeadGreen backup server)…`,
+                    run: () => uploadPhotoViaBackupRelay(entry.file, missionId)
+                },
+                {
+                    label: `${labelPrefix} (low-bandwidth optimization)…`,
+                    run: async () => {
+                        const lighter = await compressImageFile(entry.file, 960, 0.55);
+                        entry.file = lighter;
+                        entry.sizeBytes = lighter.size;
+                        return uploadPhotoViaBackupRelay(lighter, missionId);
+                    }
+                }
+            ];
+
+            let lastErr = null;
+            for (let s = 0; s < strategies.length; s++) {
+                // Abort quietly if user removed this thumbnail mid-upload
+                if (!photoEntries.some(e => e.id === entry.id)) return null;
+                try {
+                    if (isSubmitting) setUploadStatus(strategies[s].label);
+                    const url = await strategies[s].run();
+                    entry.uploadedUrl = url;
+                    entry.status = 'uploaded';
+                    entry.progress = 100;
+                    entry.error = null;
+                    renderPhotoPreviews();
+                    return url;
+                } catch (err) {
+                    lastErr = err;
+                    console.warn(`Photo (${entry.name}) upload strategy ${s + 1} failed:`, err);
+                    if (s < strategies.length - 1) {
+                        await sleep(700);
+                    }
+                }
+            }
+
+            const cleanMsg = String((lastErr && lastErr.message) || 'Upload failed').replace(/\.+$/, '');
+            entry.status = 'failed';
+            entry.error = cleanMsg;
+            renderPhotoPreviews();
+            throw new Error(cleanMsg);
+        }
+
+        function startBackgroundUploadQueue() {
+            if (bgUploadPromise) return bgUploadPromise;
+            const missionId = getTargetMissionId();
+            bgUploadPromise = (async () => {
+                try {
+                    while (true) {
+                        const next = photoEntries.find(e => !e.uploadedUrl && e.status === 'queued');
+                        if (!next) break;
+                        next.status = 'uploading';
+                        next.progress = 5;
+                        renderPhotoPreviews();
+                        try {
+                            await uploadSinglePhotoEntry(next, missionId, `Uploading ${next.name}`, () => {
+                                renderPhotoPreviews();
+                            });
+                        } catch (_) {
+                            // Keep error on thumbnail; user can tap Retry or Submit Project will automatically retry
+                        }
+                    }
+                } finally {
+                    bgUploadPromise = null;
+                }
+            })();
+            return bgUploadPromise;
         }
 
         async function uploadPhotos(missionId) {
@@ -2355,73 +2551,45 @@
             barEl.style.width = '0%';
             progressEl.style.display = 'block';
 
-            for (let i = 0; i < photoEntries.length; i++) {
-                const entry = photoEntries[i];
+            // Wait smoothly for any currently in-flight background photo upload to finish first
+            if (bgUploadPromise) {
+                setUploadStatus('Finishing photo upload already in progress…');
+                try { await bgUploadPromise; } catch (_) { }
+            }
 
-                // Reuse already-uploaded URL if user retried after a momentary drop
+            const snapshot = [...photoEntries];
+            for (let i = 0; i < snapshot.length; i++) {
+                const entry = snapshot[i];
+                if (!photoEntries.some(e => e.id === entry.id)) continue;
+
                 if (entry.uploadedUrl) {
                     uploadedURLs.push(entry.uploadedUrl);
-                    barEl.style.width = (((i + 1) / photoEntries.length) * 100).toFixed(1) + '%';
+                    barEl.style.width = (((i + 1) / snapshot.length) * 100).toFixed(1) + '%';
                     continue;
                 }
 
-                let url = null;
-                let lastErr = null;
+                entry.status = 'uploading';
+                entry.error = null;
+                renderPhotoPreviews();
 
-                // 4-Stage Upload Strategy:
-                //   1. Direct XHR to Cloudinary (shows live % progress)
-                //   2. Direct fetch() to Cloudinary (bypasses Android WebView XHR issues)
-                //   3. Same-origin Vercel backup relay (/api/upload-photo) if carrier drops api.cloudinary.com
-                //   4. Ultra-light 960px re-compress (~80-140 KB) + backup relay for slow 10 KB/s connections
-                const strategies = [
-                    {
-                        label: `Uploading photo ${i + 1} of ${photoEntries.length}…`,
-                        run: () => uploadPhotoOnce(entry.file, missionId, (fraction) => {
-                            const overall = ((i + fraction) / photoEntries.length) * 100;
+                try {
+                    const url = await uploadSinglePhotoEntry(
+                        entry,
+                        missionId,
+                        `Uploading photo ${i + 1} of ${snapshot.length}`,
+                        (fraction) => {
+                            const overall = ((i + fraction) / snapshot.length) * 100;
                             barEl.style.width = overall.toFixed(1) + '%';
-                            setUploadStatus(`Uploading photo ${i + 1} of ${photoEntries.length} (${Math.round(fraction * 100)}%)…`);
-                        })
-                    },
-                    {
-                        label: `Retrying photo ${i + 1} of ${photoEntries.length} over alternate upload channel…`,
-                        run: () => uploadPhotoViaFetch(entry.file, missionId)
-                    },
-                    {
-                        label: `Uploading photo ${i + 1} of ${photoEntries.length} via LeadGreen backup server…`,
-                        run: () => uploadPhotoViaBackupRelay(entry.file, missionId)
-                    },
-                    {
-                        label: `Optimizing photo ${i + 1} of ${photoEntries.length} for slow network & retrying…`,
-                        run: async () => {
-                            const lighter = await compressImageFile(entry.file, 960, 0.58);
-                            entry.file = lighter;
-                            entry.sizeBytes = lighter.size;
-                            return uploadPhotoViaBackupRelay(lighter, missionId);
+                            setUploadStatus(`Uploading photo ${i + 1} of ${snapshot.length} (${Math.round(fraction * 100)}%)…`);
                         }
-                    }
-                ];
-
-                for (let s = 0; s < strategies.length; s++) {
-                    try {
-                        setUploadStatus(strategies[s].label);
-                        url = await strategies[s].run();
-                        break;
-                    } catch (err) {
-                        lastErr = err;
-                        console.warn(`Photo ${i + 1} upload strategy ${s + 1} failed:`, err);
-                        const isRetryable = err && err.retryable !== false;
-                        if (!isRetryable || s === strategies.length - 1) {
-                            const cleanMsg = String((err && err.message) || 'Upload failed').replace(/\.+$/, '');
-                            throw new Error(`Photo ${i + 1} (${entry.name}): ${cleanMsg}. Tap "Submit Project" to retry without losing your progress.`);
-                        }
-                        await sleep(1000);
-                    }
+                    );
+                    if (url) uploadedURLs.push(url);
+                } catch (err) {
+                    const cleanMsg = String((err && err.message) || 'Upload failed').replace(/\.+$/, '');
+                    throw new Error(`Photo ${i + 1} (${entry.name}): ${cleanMsg}. Tap "Submit Project" to retry without losing your progress.`);
                 }
 
-                entry.uploadedUrl = url;
-                uploadedURLs.push(url);
-                renderPhotoPreviews();
-                barEl.style.width = (((i + 1) / photoEntries.length) * 100).toFixed(1) + '%';
+                barEl.style.width = (((i + 1) / snapshot.length) * 100).toFixed(1) + '%';
             }
 
             barEl.style.width = '100%';
@@ -2434,7 +2602,23 @@
         async function submitMission() {
             if (isSubmitting) return;
 
-            // Final validation across Step 3 (and verify earlier steps weren't cleared)
+            // Final validation across Steps 1, 2, and 3 so incomplete drafts/revisions are caught cleanly
+            if (!validateStep(1)) {
+                currentStep = 1;
+                document.getElementById('step1').classList.remove('hidden');
+                document.getElementById('step2').classList.add('hidden');
+                document.getElementById('step3').classList.add('hidden');
+                updateStepper();
+                return;
+            }
+            if (!validateStep(2)) {
+                currentStep = 2;
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+                document.getElementById('step3').classList.add('hidden');
+                updateStepper();
+                return;
+            }
             if (!validateStep(3)) return;
 
             if (!fellowData || !fellowData.email) {
@@ -2449,7 +2633,7 @@
             btn.disabled = true;
 
             try {
-                const targetRefId = existingMission ? (existingMission.referenceId || existingMission.id) : ('prj_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6));
+                const targetRefId = getTargetMissionId();
 
                 // Upload new photos (reuses already-uploaded URLs on retry)
                 const newURLs = await uploadPhotos(targetRefId);
