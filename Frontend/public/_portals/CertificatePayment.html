@@ -10,7 +10,7 @@
     <meta http-equiv="Expires" content="0">
     <title>LeadGreen Fellowship — Claim Official Certificate</title>
     <meta name="description" content="Official LeadGreen Fellowship Certificate of Completion registration. Claim your verified credential, secure your lifetime serial number, and join the official African alumni directory.">
-    <link rel="canonical" href="https://leadgreenfellowship.com/CertificatePayment.html">
+    <link rel="canonical" href="https://leadgreenfellowship.com/certificate-payment">
 
     <!-- Favicon for Google Search & Browsers -->
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
@@ -27,19 +27,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Unified LeadGreen Design System & Navigation Controller -->
-    <link rel="stylesheet" href="design-system.css?v=20261221v2">
+    <!-- Unified LeadGreen Design System + Emil Design Engineering Craft -->
+    <link rel="stylesheet" href="design-system.css?v=20261221v3">
+    <link rel="stylesheet" href="emil-craft.css?v=20261221">
     <script src="portal-nav.js?v=20261120" defer></script>
 
     <style>
         :root {
-            /* Climate & Environmental Editorial Palette (From Certificate Portal & Submission Suite) */
+            /* Deep Forest & Electric Lime v1.0 Palette */
             --ground: #F7F9F8;
             --surface: #FFFFFF;
             --surface-subtle: #EDF3EC;
             --ink: #012722;
             --ink-muted: #385043;
-            --ink-subtle: #687E71;
+            --ink-subtle: #4E615E;
             --brand: #05332D;
             --brand-dark: #012722;
             --brand-tint: #E8F5ED;
@@ -488,25 +489,31 @@
         /* Primary Payment CTA */
         .btn-submit-payment {
             width: 100%;
-            background: var(--brand);
-            color: #FFFFFF;
+            min-height: 50px;
+            background: var(--brand-dark);
+            color: var(--brand-lime);
             font-family: var(--font-sans);
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             border: none;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             padding: 15px 22px;
             cursor: pointer;
-            transition: background 0.15s ease, transform 0.1s ease;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
         }
 
-        .btn-submit-payment:hover {
-            background: var(--brand-dark);
-            transform: translateY(-1px);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-submit-payment:hover {
+                background: var(--brand);
+            }
+        }
+
+        .btn-submit-payment:active:not(:disabled) {
+            transform: scale(0.97);
         }
 
         .btn-submit-payment:disabled {
@@ -685,9 +692,6 @@
     <!-- 2. Portal Hero Banner (Submission & Certificate Signature Header) -->
     <section class="portal-hero">
         <div class="portal-hero-content">
-            <span class="portal-hero-tag">
-                <i class="fa-solid fa-shield-halved"></i> Cohort Verified Record
-            </span>
             <h1 class="portal-hero-title">
                 Make Your LeadGreen Journey Official — <span>Claim Your Verified Certificate</span>
             </h1>
@@ -705,7 +709,6 @@
             <div class="benefits-column">
                 <div class="benefits-panel" data-ui>
                     <div class="panel-header-wrap">
-                        <span class="panel-badge">Lifetime Fellowship Recognition</span>
                         <h2 class="panel-title">Why Claim Your Certificate?</h2>
                     </div>
 
@@ -785,7 +788,6 @@
             <!-- RIGHT COLUMN: Sticky Checkout Card -->
             <div class="checkout-panel-column">
                 <div class="checkout-card" data-ui>
-                    <span class="checkout-tag-pill">Verified Completion</span>
                     <h2 class="checkout-heading">LeadGreen Fellowship Certificate</h2>
                     <p class="checkout-subtext">Enter your registered fellow email to connect your record with Coachli checkout.</p>
 

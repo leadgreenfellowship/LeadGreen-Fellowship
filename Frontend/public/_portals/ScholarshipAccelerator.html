@@ -37,8 +37,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Unified LeadGreen Design System & Navigation Controller -->
-    <link rel="stylesheet" href="design-system.css?v=20261221v2">
+    <!-- Unified LeadGreen Design System + Emil Design Engineering Craft -->
+    <link rel="stylesheet" href="design-system.css?v=20261221v3">
+    <link rel="stylesheet" href="emil-craft.css?v=20261221">
     <script src="portal-nav.js?v=20261120" defer></script>
 
     <style>
@@ -590,33 +591,34 @@
             color: var(--amber-ink);
         }
 
-        /* Primary Payment CTA (Exact CertificatePayment.html Button) */
+        /* Primary Payment CTA (Deep Forest + Electric Lime AAA Contrast + Tactile Press) */
         .btn-submit-payment {
             width: 100%;
             min-height: 52px;
-            background: var(--brand);
-            color: #FFFFFF;
+            background: var(--brand-dark);
+            color: var(--brand-lime);
             font-family: var(--font-sans);
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             border: none;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             padding: 15px 22px;
             cursor: pointer;
-            transition: background 0.15s ease, transform 0.1s ease;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
         }
 
-        .btn-submit-payment:hover {
-            background: var(--brand-dark);
-            transform: translateY(-1px);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-submit-payment:hover {
+                background: var(--brand);
+            }
         }
 
-        .btn-submit-payment:active {
-            transform: translateY(0);
+        .btn-submit-payment:active:not(:disabled) {
+            transform: scale(0.97);
         }
 
         .btn-submit-payment:disabled {
@@ -763,11 +765,11 @@
                 align-items: center;
                 justify-content: space-between;
                 gap: 12px;
-                transition: transform 0.25s ease, opacity 0.25s ease;
+                transition: transform 220ms var(--ease-drawer), opacity 220ms var(--ease-out);
             }
 
             .mobile-sticky-cta.is-hidden {
-                transform: translateY(110%);
+                transform: translateY(100%);
                 opacity: 0;
                 pointer-events: none;
             }

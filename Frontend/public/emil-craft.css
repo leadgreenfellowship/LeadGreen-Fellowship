@@ -1,0 +1,193 @@
+/**
+ * LeadGreen Fellowship — Emil Kowalski Design Engineering Craft Layer
+ * Loaded across all 12 non-homepage portals immediately after design-system.css.
+ * Homepage (index.html) does NOT load this stylesheet and remains 100% untouched.
+ *
+ * Principles encoded:
+ *   1. Custom easing curves (--ease-out, --ease-in-out, --ease-drawer) — never ease-in.
+ *   2. Tactile press physics (:active { transform: scale(0.97); }) on pressable controls.
+ *   3. Fine-pointer hover guards (@media (hover: hover) and (pointer: fine)) — zero sticky mobile hover.
+ *   4. GPU-composited transitions (transform & opacity only) under 300ms.
+ *   5. Scale from 0.96 (never scale(0)) on dialogs, modals, and confirmation emblems.
+ *   6. Subtle blur state-bridging (.emil-blur-swap) for interruptible step/language crossfades.
+ *   7. Typographic polish (text-wrap: balance/pretty, tabular-nums on metrics & serials).
+ *   8. Full @media (prefers-reduced-motion: reduce) support.
+ */
+
+/* ==========================================================================
+   1. TYPOGRAPHIC & SURFACE CRAFT
+   ========================================================================== */
+h1, h2, h3, .panel-heading, .hero-title {
+    text-wrap: balance;
+}
+
+p, .panel-lead {
+    text-wrap: pretty;
+}
+
+.mono-num,
+.stat-num,
+.metric-value,
+.step-counter,
+.serial-code,
+[data-tabular] {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Crisp elevated card craft with soft offset hover ONLY on fine pointers */
+.panel-card,
+.lg-card-container,
+.mission-card,
+.vision-card,
+.pillar-card,
+.contact-card,
+.info-card,
+.step-card,
+.form-card {
+    box-shadow: 0 1px 2px rgba(1, 39, 34, 0.03), 0 4px 16px rgba(1, 39, 34, 0.03);
+    transition: border-color var(--dur-ui, 180ms) ease, box-shadow 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+/* ==========================================================================
+   2. UNIVERSAL TACTILE PRESS PHYSICS (140ms ease-out, scale 0.97)
+   ========================================================================== */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+.btn:not(:disabled),
+.btn-primary:not(:disabled),
+.btn-secondary:not(:disabled),
+.btn-submit:not(:disabled),
+.cta-btn:not(:disabled),
+.filter-btn:not(:disabled),
+.cohort-tab:not(:disabled),
+.lang-toggle-btn:not(:disabled),
+.lang-btn:not(:disabled),
+.step-nav-item,
+.option-card,
+.radio-card,
+.checkbox-card,
+.social-link-card {
+    transition-timing-function: var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active,
+.btn:not(:disabled):active,
+.btn-primary:not(:disabled):active,
+.btn-secondary:not(:disabled):active,
+.btn-submit:not(:disabled):active,
+.cta-btn:not(:disabled):active,
+.filter-btn:not(:disabled):active,
+.cohort-tab:not(:disabled):active,
+.lang-toggle-btn:not(:disabled):active,
+.lang-btn:not(:disabled):active,
+.option-card:active,
+.radio-card:active,
+.checkbox-card:active,
+.social-link-card:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================================================
+   3. INPUT FOCUS MICRO-POLISH (Crisp Ring, Zero Jitter)
+   ========================================================================== */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="url"],
+input[type="search"],
+input[type="password"],
+select,
+textarea {
+    transition: border-color var(--dur-ui, 180ms) ease, background-color var(--dur-ui, 180ms) ease, box-shadow var(--dur-ui, 180ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+/* ==========================================================================
+   4. INTERRUPTIBLE STATE TRANSITIONS & BLUR BRIDGE
+   ========================================================================== */
+.emil-blur-swap {
+    transition: filter 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), opacity 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.emil-blur-swap.is-swapping {
+    filter: blur(2px);
+    opacity: 0.72;
+}
+
+/* Subtle non-blocking entry for confirmation/hero cards (scale 0.96 -> 1) */
+.emil-enter {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+@starting-style {
+    .emil-enter {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+}
+
+/* Fast stagger (40ms step, capped at 6 children, never blocks interaction) */
+@keyframes emilStaggerIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emil-stagger > * {
+    animation: emilStaggerIn 260ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
+}
+
+.emil-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.emil-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.emil-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.emil-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.emil-stagger > *:nth-child(5) { animation-delay: 160ms; }
+.emil-stagger > *:nth-child(6) { animation-delay: 200ms; }
+
+/* Centered Modal Scale-from-0.96 Entry */
+.emil-modal-surface {
+    transform-origin: center center;
+    transition: opacity 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+/* Fine-pointer hover lift utility */
+@media (hover: hover) and (pointer: fine) {
+    .emil-card-interactive:hover {
+        border-color: rgba(1, 39, 34, 0.28);
+        box-shadow: 0 8px 24px rgba(1, 39, 34, 0.08);
+        transform: translateY(-2px);
+    }
+}
+
+/* ==========================================================================
+   5. REDUCED MOTION SAFEGUARD
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .emil-stagger > * {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .emil-blur-swap.is-swapping {
+        filter: none !important;
+    }
+
+    .emil-enter,
+    .emil-modal-surface {
+        transform: none !important;
+        transition: opacity 150ms ease !important;
+    }
+
+    .emil-card-interactive:hover {
+        transform: none !important;
+    }
+}

@@ -10,7 +10,7 @@
     <meta http-equiv="Expires" content="0">
     <title>LeadGreen Fellowship — Application Received</title>
     <meta name="description" content="Your application for the LeadGreen Fellowship has been successfully received. Review your submission details and next selection milestones.">
-    <link rel="canonical" href="https://leadgreenfellowship.com/AppicationReceived.html">
+    <link rel="canonical" href="https://leadgreenfellowship.com/application-received">
 
     <!-- Favicon for Google Search & Browsers -->
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
@@ -27,8 +27,9 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Unified LeadGreen Design System -->
-    <link rel="stylesheet" href="design-system.css?v=20261221v2">
+    <!-- Unified LeadGreen Design System + Emil Design Engineering Craft -->
+    <link rel="stylesheet" href="design-system.css?v=20261221v3">
+    <link rel="stylesheet" href="emil-craft.css?v=20261221">
     <script src="portal-nav.js?v=20261023" defer></script>
 
 
@@ -237,17 +238,24 @@
             align-items: center;
             gap: 8px;
             padding: 13px 24px;
-            background: var(--brand);
-            color: #FFFFFF;
-            border-radius: var(--radius-sm);
+            min-height: 44px;
+            background: var(--brand-forest);
+            color: var(--brand-lime);
+            border-radius: var(--radius-md);
             text-decoration: none;
             font-size: 14.5px;
             font-weight: 600;
-            transition: background 0.15s ease;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
         }
 
-        .btn-action-primary:hover {
-            background: var(--brand-dark);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-action-primary:hover {
+                background: var(--dark-surface);
+            }
+        }
+
+        .btn-action-primary:active {
+            transform: scale(0.97);
         }
 
         .btn-action-outline {
@@ -255,19 +263,27 @@
             align-items: center;
             gap: 8px;
             padding: 13px 24px;
+            min-height: 44px;
             background: #FFFFFF;
             color: var(--ink);
             border: 1.5px solid var(--border);
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             text-decoration: none;
             font-size: 14.5px;
             font-weight: 600;
-            transition: border-color 0.15s ease, color 0.15s ease;
+            transition: border-color var(--dur-ui) ease, color var(--dur-ui) ease, background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
         }
 
-        .btn-action-outline:hover {
-            border-color: var(--brand);
-            color: var(--brand);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-action-outline:hover {
+                border-color: var(--brand);
+                color: var(--brand);
+                background: var(--brand-tint);
+            }
+        }
+
+        .btn-action-outline:active {
+            transform: scale(0.97);
         }
 
         /* Site Footer */
@@ -347,17 +363,13 @@
     <main class="received-container">
         
         <!-- Hero Confirmation -->
-        <div class="received-hero">
+        <div class="received-hero emil-enter">
             <div class="received-emblem">
                 <i class="fa-solid fa-circle-check"></i>
             </div>
-            <div class="received-badge">
-                <i class="fa-solid fa-sparkles"></i>
-                <span>Application Submitted Successfully</span>
-            </div>
-            <h1 class="received-title">Your Application is in Good Hands!</h1>
+            <h1 class="received-title">Application Received — You're in Good Hands</h1>
             <p class="received-subtitle">
-                Thank you for applying to the LeadGreen Fellowship. Our Academic & Selection Council has received your dossier and will evaluate your climate leadership experience with care.
+                Thank you for applying to the LeadGreen Fellowship. Our Academic &amp; Selection Council has received your dossier and will evaluate your climate leadership experience with care.
             </p>
         </div>
 
@@ -370,7 +382,7 @@
                 <h2 class="section-title-text">What Happens Next?</h2>
             </div>
 
-            <div class="timeline-steps-grid">
+            <div class="timeline-steps-grid emil-stagger">
                 <div class="step-block">
                     <div class="step-num-pill">1</div>
                     <div class="step-title-text">Dossier Review</div>

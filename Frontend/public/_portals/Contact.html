@@ -71,7 +71,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- Unified Design System & Mobile Nav -->
-    <link rel="stylesheet" href="design-system.css?v=20261221v2">
+    <link rel="stylesheet" href="design-system.css?v=20261221v3">
+    <link rel="stylesheet" href="emil-craft.css?v=20261221">
     <script src="portal-nav.js?v=20261108" defer></script>
 
     <style>
@@ -179,15 +180,21 @@
             font-size: 14px;
             font-weight: 600;
             padding: 10px 22px;
+            min-height: 44px;
             border-radius: 9999px;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
         }
 
-        .btn-nav-talk:hover {
-            background-color: var(--brand-green);
-            transform: translateY(-1px);
-            box-shadow: none;
+        @media (hover: hover) and (pointer: fine) {
+            .btn-nav-talk:hover {
+                background-color: var(--brand-green);
+                transform: translateY(-1px);
+            }
+        }
+
+        .btn-nav-talk:active {
+            transform: scale(0.97);
         }
 
         /* Hero Banner Section */
@@ -298,13 +305,15 @@
             justify-content: center;
             font-size: 18px;
             flex-shrink: 0;
-            transition: all 0.2s ease;
+            transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease, transform var(--dur-ui) var(--ease-out);
         }
 
-        .contact-item:hover .contact-icon-circle {
-            background-color: var(--brand-green);
-            color: #ffffff;
-            transform: scale(1.05);
+        @media (hover: hover) and (pointer: fine) {
+            .contact-item:hover .contact-icon-circle {
+                background-color: var(--brand-green);
+                color: #ffffff;
+                transform: scale(1.04);
+            }
         }
 
         .contact-item-text {
@@ -352,15 +361,21 @@
             justify-content: center;
             text-decoration: none;
             font-size: 15px;
-            transition: all 0.2s ease;
+            transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease, border-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
             border: 1px solid #E2E8F0;
         }
 
-        .info-social-btn:hover {
-            background-color: var(--brand-green);
-            color: #ffffff;
-            border-color: var(--brand-green);
-            transform: translateY(-2px);
+        @media (hover: hover) and (pointer: fine) {
+            .info-social-btn:hover {
+                background-color: var(--brand-green);
+                color: #ffffff;
+                border-color: var(--brand-green);
+                transform: translateY(-2px);
+            }
+        }
+
+        .info-social-btn:active {
+            transform: scale(0.96);
         }
 
         /* Right Column: Form */
@@ -412,9 +427,9 @@
             color: var(--ink-main);
             background-color: #ffffff;
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             outline: none;
-            transition: all 0.2s ease;
+            transition: border-color var(--dur-ui) ease, background-color var(--dur-ui) ease;
             box-sizing: border-box;
         }
 
@@ -441,6 +456,7 @@
             border: none;
             border-radius: 10px;
             padding: 16px 32px;
+            min-height: 50px;
             font-family: inherit;
             font-size: 15px;
             font-weight: 600;
@@ -449,17 +465,18 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            transition: background-color 0.2s ease, transform 0.2s ease;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
             width: 100%;
         }
 
-        .btn-submit-message:hover {
-            background-color: #05332D;
-            transform: translateY(-1px);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-submit-message:hover {
+                background-color: #05332D;
+            }
         }
 
-        .btn-submit-message:active {
-            transform: translateY(0);
+        .btn-submit-message:active:not(:disabled) {
+            transform: scale(0.97);
         }
 
         .btn-submit-message:disabled {
@@ -925,7 +942,7 @@
             font-weight: 700;
             letter-spacing: 0.3px;
             cursor: pointer;
-            transition: background-color 0.2s ease, transform 0.15s ease;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -933,13 +950,14 @@
             height: 44px;
         }
 
-        .nl-submit-btn:hover {
-            background-color: #05332D;
-            transform: translateY(-1px);
+        @media (hover: hover) and (pointer: fine) {
+            .nl-submit-btn:hover {
+                background-color: #05332D;
+            }
         }
 
-        .nl-submit-btn:active {
-            transform: translateY(0);
+        .nl-submit-btn:active:not(:disabled) {
+            transform: scale(0.97);
         }
 
         .nl-submit-btn:disabled {
@@ -950,14 +968,14 @@
 
         .nl-feedback-msg {
             padding: 14px 18px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 14px;
             font-family: 'Inter', sans-serif;
             margin-top: 18px;
             display: flex;
             align-items: center;
             gap: 10px;
-            animation: nlFadeIn 0.3s ease;
+            animation: nlFadeIn 200ms var(--ease-out);
         }
 
         .nl-feedback-msg.nl-success {
@@ -975,11 +993,11 @@
         @keyframes nlFadeIn {
             from {
                 opacity: 0;
-                transform: translateY(-6px);
+                transform: scale(0.96);
             }
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: scale(1);
             }
         }
 
@@ -988,7 +1006,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(1, 39, 34, 0.56);
             backdrop-filter: blur(4px);
             z-index: 99999;
             align-items: center;
@@ -1002,63 +1020,85 @@
 
         .nl-modal-card {
             background: #ffffff;
-            border-radius: 12px;
+            border-radius: 16px;
+            border: 1px solid #DDE3E0;
             max-width: 560px;
             width: 100%;
             padding: 32px 28px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
             position: relative;
             max-height: 90vh;
             overflow-y: auto;
-            animation: nlFadeIn 0.25s ease;
+            transform-origin: center center;
+            animation: nlFadeIn 220ms var(--ease-out);
         }
 
         .nl-modal-card h3 {
             font-size: 22px;
             font-weight: 800;
-            color: #1a1a1a;
+            color: #012722;
             margin-top: 0;
             margin-bottom: 12px;
         }
 
         .nl-modal-card p {
             font-size: 14.5px;
-            color: #4b5563;
+            color: #4E615E;
             line-height: 1.6;
             margin-bottom: 16px;
         }
 
         .nl-modal-close-btn {
             position: absolute;
-            top: 20px;
-            right: 20px;
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
             background: none;
             border: none;
             font-size: 20px;
-            color: #9ca3af;
+            color: #4E615E;
             cursor: pointer;
-            padding: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
         }
 
-        .nl-modal-close-btn:hover {
-            color: #1f2937;
+        @media (hover: hover) and (pointer: fine) {
+            .nl-modal-close-btn:hover {
+                background: #F7F9F8;
+                color: #012722;
+            }
+        }
+
+        .nl-modal-close-btn:active {
+            transform: scale(0.95);
         }
 
         .nl-modal-done-btn {
-            background-color: #05332D;
-            color: #ffffff;
+            background-color: #012722;
+            color: #D5FF7B;
             border: none;
-            padding: 10px 24px;
-            border-radius: 6px;
+            padding: 11px 24px;
+            min-height: 44px;
+            border-radius: 10px;
             font-weight: 700;
             font-size: 14px;
             cursor: pointer;
             float: right;
-            transition: background-color 0.2s ease;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
         }
 
-        .nl-modal-done-btn:hover {
-            background-color: #0E6C43;
+        @media (hover: hover) and (pointer: fine) {
+            .nl-modal-done-btn:hover {
+                background-color: #05332D;
+            }
+        }
+
+        .nl-modal-done-btn:active {
+            transform: scale(0.97);
         }
 
         @media (max-width: 900px) {

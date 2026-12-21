@@ -10,7 +10,7 @@
     <meta http-equiv="Expires" content="0">
     <title>About LeadGreen — Building Africa's Climate Leaders</title>
     <meta name="description" content="Learn about the LeadGreen Fellowship: our founding story, vision, mission, and continental impact championing youth-led environmental action across Africa.">
-    <link rel="canonical" href="https://leadgreenfellowship.com/About.html">
+    <link rel="canonical" href="https://leadgreenfellowship.com/about">
 
     <!-- Favicon for Google Search & Browsers -->
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
@@ -21,7 +21,7 @@
 
     <!-- OpenGraph & Social Sharing Meta Tags -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://leadgreenfellowship.com/About.html">
+    <meta property="og:url" content="https://leadgreenfellowship.com/about">
     <meta property="og:site_name" content="LeadGreen Fellowship">
     <meta property="og:title" content="About LeadGreen — Building Africa's Climate Leaders">
     <meta property="og:description" content="Learn about the LeadGreen Fellowship: our founding story, vision, mission, and continental impact championing youth-led environmental action across Africa.">
@@ -43,7 +43,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "About Us",
-          "item": "https://leadgreenfellowship.com/About.html"
+          "item": "https://leadgreenfellowship.com/about"
         }
       ]
     }
@@ -57,8 +57,9 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Unified LeadGreen Design System -->
-    <link rel="stylesheet" href="design-system.css?v=20261221v2">
+    <!-- Unified LeadGreen Design System + Emil Design Engineering Craft -->
+    <link rel="stylesheet" href="design-system.css?v=20261221v3">
+    <link rel="stylesheet" href="emil-craft.css?v=20261221">
     <script src="portal-nav.js?v=20261023" defer></script>
 
 
@@ -73,34 +74,22 @@
 
         /* Hero Section */
         .about-hero {
-            background-color: var(--brand-dark);
+            background-color: var(--brand-forest);
             color: #FFFFFF;
-            padding: 72px 32px 84px;
+            padding: 72px 32px 76px;
             text-align: center;
-        }
-
-        .about-badge-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #EEF3F1;
-            padding: 6px 16px;
-            border-radius: var(--radius-pill);
-            font-size: 12.5px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid var(--dark-border);
         }
 
         .about-hero h1 {
             font-family: var(--font-display);
-            font-size: clamp(26px, 6.5vw, 48px);
-            font-weight: 700;
-            line-height: 1.15;
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
             margin-bottom: 16px;
             color: #FFFFFF;
-            max-width: 860px;
+            max-width: 840px;
             margin-left: auto;
             margin-right: auto;
         }
@@ -108,9 +97,35 @@
         .about-hero p {
             font-size: 17px;
             color: #DDE3E0;
-            max-width: 720px;
-            margin: 0 auto;
+            max-width: 680px;
+            margin: 0 auto 28px;
             line-height: 1.65;
+        }
+
+        .about-hero-metrics {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px 24px;
+            padding: 12px 24px;
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-pill);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 600;
+            color: #F7F9F8;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .about-hero-metrics strong {
+            color: var(--brand-lime);
+            font-weight: 700;
+        }
+
+        .about-metric-sep {
+            color: var(--dark-border);
         }
 
         /* Main Container */
@@ -198,6 +213,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 1px solid var(--border-light);
         }
 
         .pillar-img-box img {
@@ -205,6 +221,71 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 280ms var(--ease-out);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .pillar-row:hover {
+                border-color: rgba(1, 39, 34, 0.25);
+                box-shadow: 0 8px 24px rgba(1, 39, 34, 0.06);
+            }
+
+            .pillar-row:hover .pillar-img-box img {
+                transform: scale(1.025);
+            }
+        }
+
+        .about-cta-band {
+            background: var(--brand-forest);
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-lg);
+            padding: 44px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .about-cta-band h2 {
+            font-family: var(--font-display);
+            font-size: clamp(22px, 2.8vw, 30px);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #F7F9F8;
+            margin-bottom: 8px;
+        }
+
+        .about-cta-band p {
+            font-size: 15px;
+            color: #A3B8B4;
+            max-width: 540px;
+            line-height: 1.6;
+        }
+
+        .about-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 26px;
+            background: var(--brand-lime);
+            color: var(--brand-forest);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            min-height: 48px;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .about-cta-btn:hover {
+                background: var(--brand-lime-hover);
+            }
+        }
+
+        .about-cta-btn:active {
+            transform: scale(0.97);
         }
 
         .pillar-tag {
@@ -319,32 +400,34 @@
 
     <!-- Hero Header -->
     <header class="about-hero">
-        <div class="about-badge-pill">
-            <i class="fa-solid fa-leaf"></i>
-            <span>Our Story & Mission</span>
-        </div>
         <h1>Building Africa's Foremost Network of Climate Leaders</h1>
         <p>
             The LeadGreen Fellowship exists to accelerate homegrown African climate solutions by investing in the agency of youth and the ingenuity of grassroots innovators across the continent.
         </p>
+        <div class="about-hero-metrics" aria-label="Verified continental reach">
+            <span><strong>2,000</strong> Fellows</span>
+            <span class="about-metric-sep" aria-hidden="true">|</span>
+            <span><strong>54</strong> African Countries</span>
+            <span class="about-metric-sep" aria-hidden="true">|</span>
+            <span><strong>200+</strong> Local Projects</span>
+        </div>
     </header>
 
     <!-- Main Content Area -->
     <main class="about-wrapper">
 
         <!-- Story Overview -->
-        <section class="story-intro-card">
-            <span class="story-intro-tag">Founded on Purpose</span>
-            <div class="story-intro-quote">
+        <section class="story-intro-card emil-enter">
+            <h2 class="story-intro-quote">
                 "Leadership is not a title—it is on-the-ground action, measurable impact, and community stewardship."
-            </div>
+            </h2>
             <p class="story-intro-body">
                 LeadGreen was founded with a foundational insight: Africa has the youngest population on earth and faces the most severe vulnerabilities from climate volatility. Yet, youth innovators frequently lack structured mentorship, verifiable serialization, and funding opportunities to scale their grassroots solutions. We bridge that divide by connecting ambitious changemakers with rigorous curriculum, project mentoring, and permanent credentialing.
             </p>
         </section>
 
         <!-- Vision, Mission & Values -->
-        <section class="pillars-stack" aria-label="Core Pillars">
+        <section class="pillars-stack emil-stagger" aria-label="Core Pillars">
             
             <!-- Vision -->
             <div class="pillar-row">
@@ -385,6 +468,15 @@
                 </div>
             </div>
 
+        </section>
+
+        <!-- Cohort V Call to Action -->
+        <section class="about-cta-band" aria-label="Cohort V Applications">
+            <div>
+                <h2>Ready to Lead Measurable Local Climate Action?</h2>
+                <p>Cohort V applications are now open for young Africans aged 30 and under — 12 weeks of 100% free online training and a collaborative community mission.</p>
+            </div>
+            <a href="/apply" class="about-cta-btn">Apply for Cohort V <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </section>
     </main>
 

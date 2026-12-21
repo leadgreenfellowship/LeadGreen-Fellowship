@@ -1,21 +1,17 @@
 /**
- * LeadGreen Fellowship — Unified Design System
- * Adopted directly from the Certificate Portal design & typography architecture.
+ * LeadGreen Fellowship — Unified Portal Design System
+ * Deep Forest & Electric Lime v1.0 + Emil Kowalski Design Engineering Motion System
+ *
+ * Palette:
+ *   - Brand Core: Deep Forest (#012722), Electric Lime (#D5FF7B), Hover (#E2FF9E), Muted (#B8E655)
+ *   - Dark Surfaces: Void Deep (#001714), Dark Surface (#05332D), Dark Border (#0F4A42)
+ *   - Light Surfaces: Canvas (#F7F9F8), Surface (#FFFFFF), Subtle Border (#DDE3E0), Muted Ink (#4E615E)
  *
  * Typography:
- *   - Headings & Display: 'Playfair Display', 'The Seasons Light', Georgia, serif
- *   - Interface, Forms & Body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif
- *   - Signatures / Seals: 'AwesomeScript', cursive
+ *   - Headings & UI: 'Plus Jakarta Sans', 'Inter', sans-serif
+ *   - Tabular Metrics, Serials & Code: 'JetBrains Mono', monospace
  *
- * Climate & Environmental Editorial Palette:
- *   - Ground: #F6F8F5 (Clean Mineral Ground)
- *   - Surface: #FFFFFF (Crisp Panel Surface)
- *   - Stage Background: #EAEFEA (Recessed Canvas Tint)
- *   - Ink: #0D2B1D (Deep Forest Carbon — High Contrast)
- *   - Brand: #0E8549 (Signature LeadGreen Emerald)
- *   - Brand Dark: #0A6337 (Deep Forest)
- *   - Brand Tint: #EAF4EE (Pale Leaf Tint)
- *   - Amber Accent: #C87808 (Registry & Seal Accent)
+ * Scope: Non-homepage portals only (index.html uses global.css and remains untouched).
  */
 
 /* ==========================================================================
@@ -126,9 +122,18 @@
     --size-small: 12px;
 
     /* Elevation (Flat 1px borders + ambient overlay shadow) */
-    --shadow-sm: none;
-    --shadow-card: none;
-    --shadow-hover: 0 12px 32px rgba(1, 39, 34, 0.14);
+    --shadow-sm: 0 1px 2px rgba(1, 39, 34, 0.04);
+    --shadow-card: 0 4px 16px rgba(1, 39, 34, 0.04);
+    --shadow-hover: 0 12px 32px rgba(1, 39, 34, 0.12);
+
+    /* Emil Kowalski Design Engineering Motion Tokens */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --dur-press: 140ms;
+    --dur-ui: 180ms;
+    --dur-overlay: 240ms;
+    --dur-drawer: 300ms;
 }
 
 /* ==========================================================================
@@ -181,7 +186,10 @@ body.lg-theme, body {
    4. NAVIGATION (Adopted from Certificate Portal)
    ========================================================================== */
 .portal-nav {
-    background: var(--surface);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
     padding: 12px 32px;
     position: sticky;
     top: 0;
@@ -232,11 +240,17 @@ body.lg-theme, body {
     font-weight: 500;
     color: var(--ink-muted);
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
 }
 
-.nav-link:hover {
-    color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+        color: var(--brand);
+    }
+}
+
+.nav-link:active {
+    transform: scale(0.97);
 }
 
 /* ==========================================================================
@@ -448,14 +462,15 @@ body.lg-theme, body {
 }
 
 .lg-price-amount {
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
     font-size: 22px;
     font-weight: 800;
     color: var(--brand);
+    font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
-   9. STANDARDIZED BUTTONS (From Certificate Portal)
+   9. STANDARDIZED BUTTONS (Tactile Press Physics + Fine-Pointer Hover)
    ========================================================================== */
 .btn-solid-primary, .lg-btn-primary {
     width: 100%;
@@ -471,24 +486,26 @@ body.lg-theme, body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    transition: background 0.15s ease, transform 0.1s ease;
+    transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
     font-family: inherit;
     text-decoration: none;
     min-height: 44px;
 }
 
-.btn-solid-primary:hover, .lg-btn-primary:hover {
-    background: var(--dark-surface);
+@media (hover: hover) and (pointer: fine) {
+    .btn-solid-primary:hover, .lg-btn-primary:hover {
+        background: var(--dark-surface);
+    }
 }
 
-.btn-solid-primary:active, .lg-btn-primary:active {
-    transform: scale(0.98);
+.btn-solid-primary:active:not(:disabled), .lg-btn-primary:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 .btn-solid-amber, .lg-btn-secondary {
     width: 100%;
     padding: 14px 20px;
-    background: var(--amber-button);
+    background: #92400E;
     color: #FFFFFF;
     font-size: 15px;
     font-weight: 600;
@@ -499,14 +516,20 @@ body.lg-theme, body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    transition: background 0.15s ease;
+    transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
     font-family: inherit;
     text-decoration: none;
     min-height: 48px;
 }
 
-.btn-solid-amber:hover, .lg-btn-secondary:hover {
-    background: #B26605;
+@media (hover: hover) and (pointer: fine) {
+    .btn-solid-amber:hover, .lg-btn-secondary:hover {
+        background: #78350F;
+    }
+}
+
+.btn-solid-amber:active:not(:disabled), .lg-btn-secondary:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 .btn-outline-primary, .lg-btn-outline {
@@ -523,15 +546,22 @@ body.lg-theme, body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: all 0.15s ease;
+    transition: border-color var(--dur-ui) ease, color var(--dur-ui) ease, background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
     font-family: inherit;
     text-decoration: none;
+    min-height: 44px;
 }
 
-.btn-outline-primary:hover, .lg-btn-outline:hover {
-    border-color: var(--brand);
-    color: var(--brand);
-    background: var(--brand-tint);
+@media (hover: hover) and (pointer: fine) {
+    .btn-outline-primary:hover, .lg-btn-outline:hover {
+        border-color: var(--brand);
+        color: var(--brand);
+        background: var(--brand-tint);
+    }
+}
+
+.btn-outline-primary:active:not(:disabled), .lg-btn-outline:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 .btn-solid-primary:disabled, .lg-btn-primary:disabled {
@@ -554,18 +584,6 @@ body.lg-theme, body {
     text-align: center;
 }
 
-/* Security / Trust Seal */
-.lg-trust-badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 16px;
-    font-size: 13px;
-    color: var(--ink-subtle);
-    text-align: center;
-}
-
 .lg-trust-badge i {
     color: var(--brand);
 }
@@ -574,11 +592,13 @@ body.lg-theme, body {
    10. MOBILE NAVIGATION & RESPONSIVE ARCHITECTURE
    ========================================================================== */
 
-/* Mobile Hamburger Button (Hidden on Desktop) */
+/* Mobile Hamburger Button (Hidden on Desktop, >=44px tap target) */
 .portal-nav-toggle {
     display: none;
-    width: 40px;
-    height: 40px;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
     border: 1.5px solid var(--border);
     background: var(--surface);
     border-radius: var(--radius-sm);
@@ -587,32 +607,40 @@ body.lg-theme, body {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    transition: background-color var(--dur-ui) ease, border-color var(--dur-ui) ease, color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
     flex-shrink: 0;
 }
 
-.portal-nav-toggle:hover {
-    background: var(--brand-tint);
-    border-color: var(--brand);
-    color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+    .portal-nav-toggle:hover {
+        background: var(--brand-tint);
+        border-color: var(--brand);
+        color: var(--brand);
+    }
 }
 
-/* Off-canvas Backdrop */
+.portal-nav-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Off-canvas Backdrop (GPU interruptible visibility + opacity, never display:none) */
 .portal-nav-backdrop {
-    display: none;
     position: fixed;
     inset: 0;
-    background: rgba(13, 43, 29, 0.45);
+    background: rgba(1, 39, 34, 0.48);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     z-index: 998;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-out), visibility 220ms var(--ease-out);
 }
 
 .portal-nav-backdrop.active {
-    display: block;
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 /* Prevent body scrolling when mobile drawer is open */
@@ -652,11 +680,11 @@ body.portal-nav-locked .portal-nav {
         display: inline-flex;
     }
 
-    /* Transform nav-actions into an Off-Canvas Sliding Drawer */
+    /* Transform nav-actions into a GPU-composited Off-Canvas Sliding Drawer */
     .portal-nav .nav-actions {
         position: fixed;
         top: 0;
-        right: -100%;
+        right: 0;
         width: 82%;
         max-width: 340px;
         height: 100vh;
@@ -666,16 +694,18 @@ body.portal-nav-locked .portal-nav {
         flex-direction: column;
         align-items: stretch;
         gap: 8px;
-        box-shadow: -10px 0 35px rgba(13, 43, 29, 0.18);
-        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s ease;
+        box-shadow: -12px 0 36px rgba(1, 39, 34, 0.16);
+        transform: translateX(100%);
+        transition: transform var(--dur-drawer) var(--ease-drawer), visibility var(--dur-drawer) var(--ease-drawer);
         z-index: 1001;
         overflow-y: auto;
         visibility: hidden;
         pointer-events: none;
+        will-change: transform;
     }
 
     .portal-nav .nav-actions.portal-nav-open {
-        right: 0;
+        transform: translateX(0);
         visibility: visible;
         pointer-events: auto;
     }
@@ -697,8 +727,10 @@ body.portal-nav-locked .portal-nav {
     }
 
     .drawer-close-btn {
-        width: 36px;
-        height: 36px;
+        min-width: 44px;
+        min-height: 44px;
+        width: 44px;
+        height: 44px;
         border-radius: var(--radius-sm);
         border: 1px solid var(--border);
         background: var(--ground);
@@ -708,13 +740,19 @@ body.portal-nav-locked .portal-nav {
         justify-content: center;
         font-size: 16px;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease, border-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
     }
 
-    .drawer-close-btn:hover {
-        background: var(--brand-tint);
-        color: var(--brand);
-        border-color: var(--brand);
+    @media (hover: hover) and (pointer: fine) {
+        .drawer-close-btn:hover {
+            background: var(--brand-tint);
+            color: var(--brand);
+            border-color: var(--brand);
+        }
+    }
+
+    .drawer-close-btn:active {
+        transform: scale(0.95);
     }
 
     .portal-nav .nav-link {
@@ -727,13 +765,15 @@ body.portal-nav-locked .portal-nav {
         gap: 12px;
         color: var(--ink);
         background: transparent;
-        transition: background 0.15s, color 0.15s;
-        border-bottom: 1px solid rgba(216, 226, 215, 0.4);
+        transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+        border-bottom: 1px solid rgba(221, 227, 224, 0.6);
     }
 
-    .portal-nav .nav-link:hover {
-        background: var(--brand-tint);
-        color: var(--brand-dark);
+    @media (hover: hover) and (pointer: fine) {
+        .portal-nav .nav-link:hover {
+            background: var(--brand-tint);
+            color: var(--brand-dark);
+        }
     }
 
     .portal-nav .nav-link.nav-link-btn {
@@ -743,9 +783,11 @@ body.portal-nav-locked .portal-nav {
         margin-top: 8px;
     }
 
-    .portal-nav .nav-link.nav-link-btn:hover {
-        background: var(--brand);
-        color: #FFFFFF;
+    @media (hover: hover) and (pointer: fine) {
+        .portal-nav .nav-link.nav-link-btn:hover {
+            background: var(--brand);
+            color: var(--brand-lime);
+        }
     }
 
     /* Mobile Containers & Grid System */
@@ -775,9 +817,11 @@ body.portal-nav-locked .portal-nav {
     }
 
     .portal-nav-toggle {
-        width: 36px;
-        height: 36px;
-        font-size: 16px;
+        min-width: 44px;
+        min-height: 44px;
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
     }
 
     .lg-card-header {
@@ -836,9 +880,11 @@ body.portal-nav-locked .portal-nav {
     }
 
     .portal-nav-toggle {
-        width: 34px;
-        height: 34px;
-        font-size: 15px;
+        min-width: 44px;
+        min-height: 44px;
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
     }
 
     .portal-nav .nav-actions {
@@ -948,14 +994,20 @@ html, body {
     color: #A3B8B4;
     text-decoration: none;
     font-size: 15px;
-    transition: color 0.2s ease, transform 0.15s ease;
+    transition: color var(--dur-ui) ease, transform var(--dur-ui) var(--ease-out);
     display: inline-block;
     padding: 4px 0;
 }
 
-.footer-nav-link:hover {
-    color: #D5FF7B;
-    transform: translateX(2px);
+@media (hover: hover) and (pointer: fine) {
+    .footer-nav-link:hover {
+        color: #D5FF7B;
+        transform: translateX(3px);
+    }
+}
+
+.footer-nav-link:active {
+    transform: scale(0.97);
 }
 
 .footer-bottom-bar {
@@ -984,8 +1036,8 @@ html, body {
 .footer-social-btn {
     color: #A3B8B4;
     font-size: 18px;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 10px;
     background: #05332D;
     border: 1px solid #0F4A42;
@@ -993,14 +1045,20 @@ html, body {
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    transition: color 0.2s, background 0.2s, transform 0.2s;
+    transition: color var(--dur-ui) ease, background-color var(--dur-ui) ease, border-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
 }
 
-.footer-social-btn:hover {
-    color: #012722;
-    background: #D5FF7B;
-    border-color: #D5FF7B;
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .footer-social-btn:hover {
+        color: #012722;
+        background: #D5FF7B;
+        border-color: #D5FF7B;
+        transform: translateY(-2px);
+    }
+}
+
+.footer-social-btn:active {
+    transform: scale(0.96);
 }
 
 @media (max-width: 768px) {
@@ -1043,6 +1101,34 @@ html, body {
 
     .footer-brand-title {
         font-size: 22px;
+    }
+}
+
+/* ==========================================================================
+   11. REDUCED MOTION POLICY (Emil Kowalski Accessibility Standard)
+   Keep comprehension-aiding opacity/color fades; remove transform motion.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .portal-nav .nav-actions {
+        transition: opacity 150ms ease, visibility 150ms ease !important;
+    }
+
+    button:active,
+    a:active,
+    .btn-solid-primary:active,
+    .btn-outline-primary:active,
+    .footer-social-btn:active {
+        transform: none !important;
     }
 }
 

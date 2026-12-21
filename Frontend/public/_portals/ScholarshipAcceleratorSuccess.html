@@ -11,7 +11,7 @@
     <title>Thank You — Study Abroad Scholarship Accelerator Programme | LeadGreen Fellowship</title>
     <meta name="description"
         content="Payment confirmed for the LeadGreen Fellowship Study Abroad Scholarship Accelerator Programme. You will receive an email with instructions on how to join and what to do next.">
-    <link rel="canonical" href="https://www.leadgreenfellowship.com/ScholarshipAcceleratorSuccess.html">
+    <link rel="canonical" href="https://www.leadgreenfellowship.com/scholarship-accelerator-success">
     <meta name="robots" content="noindex, nofollow">
 
     <!-- Favicons -->
@@ -32,8 +32,9 @@
     <!-- Canvas Confetti Celebration -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 
-    <!-- Unified LeadGreen Design System & Navigation Controller -->
-    <link rel="stylesheet" href="design-system.css?v=20261221v2">
+    <!-- Unified LeadGreen Design System + Emil Design Engineering Craft -->
+    <link rel="stylesheet" href="design-system.css?v=20261221v3">
+    <link rel="stylesheet" href="emil-craft.css?v=20261221">
     <script src="portal-nav.js?v=20261120" defer></script>
 
     <style>
@@ -43,7 +44,7 @@
             --surface-subtle: #EDF3EC;
             --ink: #012722;
             --ink-muted: #385043;
-            --ink-subtle: #687E71;
+            --ink-subtle: #4E615E;
             --brand: #05332D;
             --brand-dark: #012722;
             --brand-tint: #E8F5ED;
@@ -238,19 +239,19 @@
             align-items: center;
             font-size: 36px;
             margin: 0 auto;
-            animation: emblemPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: emblemPop 260ms var(--ease-out) forwards;
         }
 
         .emblem-ring-glow {
             position: absolute;
             inset: -6px;
             border-radius: 50%;
-            border: 2px dashed rgba(14, 133, 73, 0.35);
+            border: 2px dashed rgba(1, 39, 34, 0.25);
             animation: spinSlow 24s linear infinite;
         }
 
         @keyframes emblemPop {
-            0% { transform: scale(0.85); opacity: 0; }
+            0% { transform: scale(0.95); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
 
@@ -432,22 +433,27 @@
             min-height: 50px;
             padding: 14px 22px;
             background: var(--brand);
-            color: #FFFFFF;
+            color: var(--brand-lime);
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             border: none;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
             text-decoration: none;
-            transition: background 0.15s ease, transform 0.1s ease;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
         }
 
-        .btn-primary-home:hover {
-            background: var(--brand-dark);
-            transform: translateY(-1px);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-primary-home:hover {
+                background: var(--brand-dark);
+            }
+        }
+
+        .btn-primary-home:active {
+            transform: scale(0.97);
         }
 
         .support-note {
