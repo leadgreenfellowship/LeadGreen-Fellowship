@@ -2,6 +2,10 @@
 .env*
 node_modules/
 Frontend/node_modules/
+.next/
+Frontend/.next/
+Frontend/out/
+*.tsbuildinfo
 *.mp4
 *.mov
 *.MOV

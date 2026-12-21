@@ -1,7 +1,31 @@
 {
   "name": "leadgreen-fellowship-frontend",
+  "version": "2.0.0",
   "private": true,
+  "description": "LeadGreen Fellowship Main Website — Next.js App Router, TypeScript, Tailwind CSS (Deep Forest & Electric Lime v1.0), Firebase Firestore, Resend/Gmail Email, and Payment Webhooks.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
-    "nodemailer": "^6.9.16"
+    "firebase": "^11.6.0",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.2",
+    "nodemailer": "^6.9.16",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "resend": "^4.5.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.5",
+    "@types/node": "^22.15.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "tailwindcss": "^4.1.5",
+    "typescript": "^5.8.3"
   }
 }
