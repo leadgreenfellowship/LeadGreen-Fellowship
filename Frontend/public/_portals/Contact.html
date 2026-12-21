@@ -67,11 +67,11 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- Unified Design System & Mobile Nav -->
-    <link rel="stylesheet" href="design-system.css?v=20261108">
+    <link rel="stylesheet" href="design-system.css?v=20261221v2">
     <script src="portal-nav.js?v=20261108" defer></script>
 
     <style>
@@ -80,20 +80,20 @@
            Faithfully matching reference with LeadGreen Emerald Brand
         ============================================================ */
         :root {
-            --brand-green: #0E8549;
-            --brand-dark: #0A6337;
-            --brand-tint: #EAF4EE;
-            --ink-main: #0D2B1D;
-            --ink-muted: #4B6354;
-            --ink-subtle: #7A9283;
-            --bg-ground: #F7F9F6;
+            --brand-green: #05332D;
+            --brand-dark: #012722;
+            --brand-tint: #EEF3F1;
+            --ink-main: #012722;
+            --ink-muted: #4E615E;
+            --ink-subtle: #4E615E;
+            --bg-ground: #F7F9F8;
             --bg-surface: #FFFFFF;
             --border-color: #E2E8F0;
-            --border-focus: #0E8549;
+            --border-focus: #05332D;
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-surface);
             color: var(--ink-main);
             margin: 0;
@@ -104,7 +104,7 @@
         /* Top Navigation override to mirror reference bar */
         .portal-nav {
             background: #ffffff;
-            border-bottom: 1px solid #ECEFEA;
+            border-bottom: 1px solid #DDE3E0;
             padding: 0 24px;
             position: sticky;
             top: 0;
@@ -194,7 +194,7 @@
         .contact-hero {
             background-color: var(--bg-ground);
             padding: 56px 24px 64px;
-            border-bottom: 1px solid #EBEFEA;
+            border-bottom: 1px solid #DDE3E0;
         }
 
         .contact-hero-inner {
@@ -228,7 +228,7 @@
         }
 
         .contact-title {
-            font-family: 'Playfair Display', Georgia, serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: clamp(38px, 4.5vw, 56px);
             font-weight: 800;
             color: var(--ink-main);
@@ -482,8 +482,8 @@
 
         .status-box.success {
             display: flex;
-            background-color: #EAF4EE;
-            color: #0A6337;
+            background-color: #EEF3F1;
+            color: #012722;
             border: 1px solid #B8DEC7;
         }
 
@@ -517,7 +517,7 @@
         }
 
         .footer-brand-title {
-            font-family: 'Playfair Display', Georgia, serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 24px;
             font-weight: 700;
             color: #ffffff;
@@ -536,7 +536,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: #6EE7B7;
+            color: #D5FF7B;
             margin-bottom: 20px;
         }
 
@@ -557,7 +557,7 @@
         }
 
         .footer-nav-list a:hover {
-            color: #6EE7B7;
+            color: #D5FF7B;
         }
 
         .footer-bottom {
@@ -575,7 +575,7 @@
         }
 
         .footer-bottom a {
-            color: #6EE7B7;
+            color: #D5FF7B;
             text-decoration: none;
         }
 
@@ -602,7 +602,7 @@
         }
 
         .footer-brand-tagline {
-            color: #6EE7B7;
+            color: #D5FF7B;
             letter-spacing: 2px;
             text-transform: uppercase;
             font-size: 13px;
@@ -643,7 +643,7 @@
         }
 
         .footer-nav-link:hover {
-            color: #6EE7B7;
+            color: #D5FF7B;
         }
 
         .footer-bottom-bar {
@@ -771,7 +771,7 @@
         }
 
         .newsletter-headline {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             font-size: clamp(32px, 3.4vw, 44px);
             font-weight: 800;
             color: #202020;
@@ -838,7 +838,7 @@
 
         .newsletter-field input[type="text"]:focus,
         .newsletter-field input[type="email"]:focus {
-            border-color: #138A56;
+            border-color: #05332D;
             box-shadow: 0 0 0 3px rgba(19, 138, 86, 0.15);
         }
 
@@ -874,7 +874,7 @@
         }
 
         .nl-privacy-link {
-            color: #138A56;
+            color: #05332D;
             text-decoration: none;
             font-weight: 600;
             transition: opacity 0.2s ease;
@@ -907,7 +907,7 @@
         .nl-checkbox-label input[type="checkbox"] {
             width: 17px;
             height: 17px;
-            accent-color: #138A56;
+            accent-color: #05332D;
             cursor: pointer;
             border-radius: 3px;
             margin: 0;
@@ -918,7 +918,7 @@
         }
 
         .nl-submit-btn {
-            background-color: #138A56;
+            background-color: #05332D;
             color: #ffffff;
             border: none;
             border-radius: 4px;
@@ -1050,7 +1050,7 @@
         }
 
         .nl-modal-done-btn {
-            background-color: #138A56;
+            background-color: #05332D;
             color: #ffffff;
             border: none;
             padding: 10px 24px;

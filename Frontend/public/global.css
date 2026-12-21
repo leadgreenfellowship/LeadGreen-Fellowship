@@ -1,10 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
-    --accent-color: #0D643E;
-    --primary-green: #0e8549;
-    --primary-yellow: #fddf4f;
-    --text-dark: #333333;
-    --text-light: #ffffff;
-    --bg-light: #ffffff;
+    --brand-forest: #012722;
+    --brand-lime: #D5FF7B;
+    --brand-lime-hover: #E2FF9E;
+    --brand-lime-muted: #B8E655;
+    --void-deep: #001714;
+    --dark-surface: #05332D;
+    --dark-border: #0F4A42;
+    --bg-canvas: #F7F9F8;
+    --bg-surface: #FFFFFF;
+    --text-primary: #012722;
+    --text-secondary: #4E615E;
+    --border-subtle: #DDE3E0;
+
+    --accent-color: #012722;
+    --primary-green: #05332D;
+    --primary-yellow: #D5FF7B;
+    --text-dark: #012722;
+    --text-light: #F7F9F8;
+    --bg-light: #FFFFFF;
 }
 
 * {
@@ -18,14 +33,16 @@ html {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background-color: #f8f9fa;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F7F9F8;
+    color: #012722;
 }
 
-/* Top Banner */
+/* Top Banner — Deep Forest & Electric Lime v1.0 */
 .top-banner {
-    background-color: var(--accent-color);
-    color: var(--text-light);
+    background-color: #012722;
+    color: #F7F9F8;
+    border-bottom: 1px solid #0F4A42;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -44,24 +61,25 @@ body {
 }
 
 .btn-apply-now {
-    background-color: var(--primary-yellow);
-    color: #000;
+    background-color: #D5FF7B;
+    color: #012722;
     text-decoration: none;
-    padding: 5px 12px;
-    border-radius: 4px;
-    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-weight: 700;
     font-size: 12px;
-    transition: opacity 0.2s;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s;
 }
 
 .btn-apply-now:hover {
-    opacity: 0.9;
+    background-color: #E2FF9E;
 }
 
 .close-banner {
     background: none;
     border: none;
-    color: var(--text-light);
+    color: #A3B8B4;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
@@ -69,15 +87,18 @@ body {
     padding: 2px;
 }
 
+.close-banner:hover {
+    color: #D5FF7B;
+}
+
 /* Main Header */
 header {
-    background-color: var(--bg-light);
+    background-color: #FFFFFF;
     padding: 12px 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #ECEFEA;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    border-bottom: 1px solid #DDE3E0;
 }
 
 .header-actions {
@@ -172,7 +193,7 @@ header {
 
 .nav-link {
     text-decoration: none;
-    color: #333333;
+    color: #012722;
     font-size: 13.5px;
     font-weight: 600;
     text-transform: uppercase;
@@ -182,25 +203,25 @@ header {
 }
 
 .nav-link:hover {
-    color: var(--accent-color);
+    color: #05332D;
 }
 
 .btn-apply-main {
-    background-color: var(--accent-color);
-    color: var(--text-light);
+    background-color: #012722;
+    color: #D5FF7B;
     text-decoration: none;
     padding: 10px 24px;
-    border-radius: 8px;
+    border-radius: 9999px;
     font-weight: 700;
     font-size: 14px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.6px;
     transition: background-color 0.2s, transform 0.1s;
     margin-left: 10px;
 }
 
 .btn-apply-main:hover {
-    background-color: #831428;
+    background-color: #05332D;
     transform: translateY(-1px);
 }
 
@@ -464,11 +485,11 @@ body.nav-locked {
    Redesigned Unified Footer Styles (Fully Responsive)
    ========================================================================== */
 .site-footer-redesign {
-    background-color: #0c1824;
-    color: #ffffff;
+    background-color: #012722;
+    color: #F7F9F8;
     padding: 72px 5% 36px;
-    font-family: 'Inter', sans-serif;
-    border-top: 4px solid var(--primary-green, #0e8549);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    border-top: 2px solid #D5FF7B;
     position: relative;
     z-index: 10;
 }
@@ -489,25 +510,26 @@ body.nav-locked {
 }
 
 .footer-brand-title {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-size: 26px;
     font-weight: 800;
-    color: #6EE7B7;
+    color: #D5FF7B;
     margin-bottom: 10px;
-    letter-spacing: 1px;
+    letter-spacing: -0.02em;
 }
 
 .footer-brand-tagline {
-    font-size: 13px;
-    font-weight: 700;
-    color: #34D399;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D5FF7B;
     text-transform: uppercase;
     margin-bottom: 18px;
-    letter-spacing: 2px;
+    letter-spacing: 0.1em;
 }
 
 .footer-brand-desc {
-    color: #9CA3AF;
+    color: #A3B8B4;
     font-size: 15px;
     line-height: 1.7;
     max-width: 380px;
@@ -521,7 +543,7 @@ body.nav-locked {
 .footer-nav-heading {
     font-size: 16px;
     font-weight: 700;
-    color: #ffffff;
+    color: #F7F9F8;
     margin-bottom: 22px;
     letter-spacing: 0.5px;
 }
@@ -533,7 +555,7 @@ body.nav-locked {
 }
 
 .footer-nav-link {
-    color: #D1D5DB;
+    color: #A3B8B4;
     text-decoration: none;
     font-size: 15px;
     transition: color 0.2s ease, transform 0.15s ease;
@@ -545,7 +567,7 @@ body.nav-locked {
 }
 
 .footer-nav-link:hover {
-    color: #6EE7B7;
+    color: #D5FF7B;
     transform: translateX(2px);
 }
 
@@ -553,7 +575,7 @@ body.nav-locked {
     max-width: 1200px;
     margin: 50px auto 0;
     padding-top: 28px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid #0F4A42;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -562,7 +584,7 @@ body.nav-locked {
 }
 
 .footer-copyright {
-    color: #9CA3AF;
+    color: #A3B8B4;
     font-size: 14px;
 }
 
@@ -573,12 +595,13 @@ body.nav-locked {
 }
 
 .footer-social-btn {
-    color: #9CA3AF;
+    color: #A3B8B4;
     font-size: 18px;
     width: 42px;
     height: 42px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    background: #05332D;
+    border: 1px solid #0F4A42;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -587,8 +610,9 @@ body.nav-locked {
 }
 
 .footer-social-btn:hover {
-    color: #6EE7B7;
-    background: rgba(110, 231, 183, 0.15);
+    color: #012722;
+    background: #D5FF7B;
+    border-color: #D5FF7B;
     transform: translateY(-2px);
 }
 

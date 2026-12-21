@@ -19,9 +19,9 @@
  */
 
 /* ==========================================================================
-   1. FONT IMPORTS & LOCAL FACES
+   1. FONT IMPORTS & LOCAL FACES — Deep Forest & Electric Lime v1.0
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @font-face {
     font-family: 'The Seasons Light';
@@ -52,32 +52,55 @@
    2. DESIGN TOKENS (:root)
    ========================================================================== */
 :root {
-    /* Core Climate & Environmental Editorial Palette (From Certificate Portal) */
-    --ground: #F6F8F5;
-    --surface: #FFFFFF;
-    --stage-bg: #EAEFEA;
-    --ink: #0D2B1D;
-    --ink-muted: #3F574A;
-    --ink-subtle: #6D8275;
-    --brand: #0E8549;
-    --brand-dark: #0A6337;
-    --brand-tint: #EAF4EE;
-    --amber-bg: #FDF9F0;
-    --amber-border: #F0D7A7;
-    --amber-ink: #8A5308;
-    --amber-button: #C87808;
-    --border: #D8E2D7;
-    --border-light: #E7EEE6;
+    /* Deep Forest & Electric Lime v1.0 — Core Tokens */
+    --brand-forest: #012722;
+    --brand-lime: #D5FF7B;
+    --brand-lime-hover: #E2FF9E;
+    --brand-lime-muted: #B8E655;
+    --void-deep: #001714;
+    --dark-surface: #05332D;
+    --dark-border: #0F4A42;
+    --text-muted-dark: #A3B8B4;
 
-    /* Radii */
+    /* Light Mode Neutrals */
+    --bg-canvas: #F7F9F8;
+    --bg-surface: #FFFFFF;
+    --text-primary: #012722;
+    --text-secondary: #4E615E;
+    --border-subtle: #DDE3E0;
+
+    /* Semantic Status */
+    --status-success: #16A34A;
+    --status-warning: #D97706;
+    --status-error: #DC2626;
+    --status-info: #0284C7;
+
+    /* Legacy Alias Mapping (Preserves 100% of existing portal layouts) */
+    --ground: #F7F9F8;
+    --surface: #FFFFFF;
+    --stage-bg: #EEF2F0;
+    --ink: #012722;
+    --ink-muted: #4E615E;
+    --ink-subtle: #4E615E;
+    --brand: #012722;
+    --brand-dark: #05332D;
+    --brand-tint: #EEF3F1;
+    --amber-bg: #FEF3C7;
+    --amber-border: #F59E0B;
+    --amber-ink: #92400E;
+    --amber-button: #D97706;
+    --border: #DDE3E0;
+    --border-light: #E8EEEC;
+
+    /* Radii (v1.0) */
     --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
     --radius-pill: 9999px;
 
     /* Aliases for cross-page compatibility */
-    --lg-primary: var(--brand);
-    --lg-primary-dark: var(--brand-dark);
+    --lg-primary: var(--brand-forest);
+    --lg-primary-dark: var(--dark-surface);
     --lg-primary-light: var(--brand-tint);
     --lg-secondary: var(--amber-button);
     --lg-secondary-light: var(--amber-bg);
@@ -89,22 +112,23 @@
     --lg-surface-subtle: var(--ground);
     --lg-border: var(--border);
 
-    /* Typography */
-    --font-display: 'Playfair Display', 'The Seasons Light', Georgia, serif;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* Typography (v1.0: Plus Jakarta Sans + JetBrains Mono) */
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --font-script: 'AwesomeScript', cursive;
 
     /* Typographic Scale */
     --size-display: clamp(32px, 3.8vw, 48px);
-    --size-heading: clamp(22px, 2.5vw, 30px);
-    --size-lead: 16px;
+    --size-heading: clamp(22px, 2.5vw, 28px);
+    --size-lead: 18px;
     --size-body: 15px;
-    --size-small: 13px;
+    --size-small: 12px;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 3px rgba(13, 43, 29, 0.05);
-    --shadow-card: 0 10px 30px rgba(13, 43, 29, 0.06), 0 2px 6px rgba(13, 43, 29, 0.02);
-    --shadow-hover: 0 16px 40px rgba(13, 43, 29, 0.1);
+    /* Elevation (Flat 1px borders + ambient overlay shadow) */
+    --shadow-sm: none;
+    --shadow-card: none;
+    --shadow-hover: 0 12px 32px rgba(1, 39, 34, 0.14);
 }
 
 /* ==========================================================================
@@ -232,8 +256,8 @@ body.lg-theme, body {
 
 /* Signature Header Banner (for payment & auth cards) */
 .lg-card-header {
-    background: var(--brand-dark);
-    color: #FFFFFF;
+    background: var(--brand-forest);
+    color: #F7F9F8;
     padding: 30px 24px;
     text-align: center;
     position: relative;
@@ -262,8 +286,8 @@ body.lg-theme, body {
     font-family: var(--font-sans);
     font-size: var(--size-small);
     font-weight: 400;
-    opacity: 0.92;
-    color: #EAF4EE;
+    opacity: 0.95;
+    color: #A3B8B4;
 }
 
 .lg-card-body {
@@ -332,20 +356,21 @@ body.lg-theme, body {
 
 .field-input, .lg-input, .lg-select {
     width: 100%;
-    padding: 13px 16px;
+    min-height: 44px;
+    padding: 11px 16px;
     font-size: 15px;
     font-family: inherit;
     color: var(--ink);
     background: #FFFFFF;
-    border: 1.5px solid var(--border);
+    border: 1px solid var(--border);
     border-radius: var(--radius-md);
     outline: none;
     transition: border-color 0.15s ease;
 }
 
 .field-input:focus, .lg-input:focus, .lg-select:focus {
-    border-color: var(--brand);
-    outline: 2px solid var(--brand);
+    border-color: var(--brand-forest);
+    outline: 2px solid var(--brand-forest);
     outline-offset: 1px;
 }
 
@@ -412,9 +437,9 @@ body.lg-theme, body {
    ========================================================================== */
 .btn-solid-primary, .lg-btn-primary {
     width: 100%;
-    padding: 14px 20px;
-    background: var(--brand);
-    color: #FFFFFF;
+    padding: 13px 20px;
+    background: var(--brand-forest);
+    color: var(--brand-lime);
     font-size: 15px;
     font-weight: 600;
     border: none;
@@ -427,11 +452,11 @@ body.lg-theme, body {
     transition: background 0.15s ease, transform 0.1s ease;
     font-family: inherit;
     text-decoration: none;
-    min-height: 48px;
+    min-height: 44px;
 }
 
 .btn-solid-primary:hover, .lg-btn-primary:hover {
-    background: var(--brand-dark);
+    background: var(--dark-surface);
 }
 
 .btn-solid-primary:active, .lg-btn-primary:active {
@@ -828,11 +853,11 @@ html, body {
    Redesigned Unified Footer Styles (Fully Responsive)
    ========================================================================== */
 .site-footer-redesign {
-    background-color: #0c1824;
-    color: #ffffff;
+    background-color: #012722;
+    color: #F7F9F8;
     padding: 72px 5% 36px;
-    font-family: var(--font-sans, 'Inter', sans-serif);
-    border-top: 4px solid var(--brand, #0e8549);
+    font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', sans-serif);
+    border-top: 2px solid #D5FF7B;
     position: relative;
     z-index: 10;
 }
@@ -853,25 +878,26 @@ html, body {
 }
 
 .footer-brand-title {
-    font-family: var(--font-sans, 'Inter', sans-serif);
+    font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', sans-serif);
     font-size: 26px;
     font-weight: 800;
-    color: #6EE7B7;
+    color: #D5FF7B;
     margin-bottom: 10px;
-    letter-spacing: 1px;
+    letter-spacing: -0.02em;
 }
 
 .footer-brand-tagline {
-    font-size: 13px;
-    font-weight: 700;
-    color: #34D399;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 12px;
+    font-weight: 600;
+    color: #D5FF7B;
     text-transform: uppercase;
     margin-bottom: 18px;
-    letter-spacing: 2px;
+    letter-spacing: 0.1em;
 }
 
 .footer-brand-desc {
-    color: #9CA3AF;
+    color: #A3B8B4;
     font-size: 15px;
     line-height: 1.7;
     max-width: 380px;
@@ -897,7 +923,7 @@ html, body {
 }
 
 .footer-nav-link {
-    color: #D1D5DB;
+    color: #A3B8B4;
     text-decoration: none;
     font-size: 15px;
     transition: color 0.2s ease, transform 0.15s ease;
@@ -906,7 +932,7 @@ html, body {
 }
 
 .footer-nav-link:hover {
-    color: #6EE7B7;
+    color: #D5FF7B;
     transform: translateX(2px);
 }
 
@@ -914,7 +940,7 @@ html, body {
     max-width: 1200px;
     margin: 50px auto 0;
     padding-top: 28px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid #0F4A42;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -923,7 +949,7 @@ html, body {
 }
 
 .footer-copyright {
-    color: #9CA3AF;
+    color: #A3B8B4;
     font-size: 14px;
 }
 
@@ -934,12 +960,13 @@ html, body {
 }
 
 .footer-social-btn {
-    color: #9CA3AF;
+    color: #A3B8B4;
     font-size: 18px;
     width: 42px;
     height: 42px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    background: #05332D;
+    border: 1px solid #0F4A42;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -948,8 +975,9 @@ html, body {
 }
 
 .footer-social-btn:hover {
-    color: #6EE7B7;
-    background: rgba(110, 231, 183, 0.15);
+    color: #012722;
+    background: #D5FF7B;
+    border-color: #D5FF7B;
     transform: translateY(-2px);
 }
 

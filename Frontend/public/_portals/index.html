@@ -20,7 +20,7 @@
     <link rel="shortcut icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#085931">
+    <meta name="theme-color" content="#012722">
 
     <!-- OpenGraph & Social Sharing Meta Tags -->
     <meta property="og:type" content="website">
@@ -159,16 +159,14 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="global.css?v=20261221">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css?v=20261221v2">
     <style>
         /* Hero Section — 6×3 Sharp Alumni Mosaic + Atmospheric Dark-Forest Gradient & Typography */
         .hero {
             position: relative;
             width: 100%;
-            background-color: #01242A;
+            background-color: #012722;
             padding-bottom: clamp(128px, 13vw, 192px);
             box-sizing: border-box;
             overflow: hidden;
@@ -194,7 +192,7 @@
             right: 0;
             bottom: -1px;
             height: clamp(72px, 8vw, 120px);
-            background: linear-gradient(180deg, rgba(2, 38, 43, 0) 0%, rgba(2, 38, 43, 0.78) 68%, #02262B 100%);
+            background: linear-gradient(180deg, rgba(1, 39, 34, 0) 0%, rgba(1, 39, 34, 0.78) 68%, #001714 100%);
             pointer-events: none;
             z-index: 2;
         }
@@ -202,7 +200,7 @@
         .hero-tile {
             position: relative;
             overflow: hidden;
-            background-color: #E6EADC;
+            background-color: #F7F9F8;
         }
 
         .hero-tile.is-photo img {
@@ -222,31 +220,32 @@
         }
 
         .hero-block-forest {
-            background-color: #032F35;
+            background-color: #012722;
             color: #FFFFFF;
         }
 
         .hero-block-kanoko {
-            background-color: #E6EADC;
-            color: #032F35;
+            background-color: #F7F9F8;
+            color: #012722;
         }
 
         .hero-block-dartmouth {
-            background-color: #10664F;
+            background-color: #05332D;
             color: #FFFFFF;
         }
 
         .hero-block-kicker {
-            font-family: 'Inter', sans-serif;
+            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: #B6ED3E;
+            color: #D5FF7B;
         }
 
         .hero-block-heading {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: clamp(18px, 1.65vw, 25px);
             font-weight: 700;
             line-height: 1.1;
@@ -256,7 +255,7 @@
         }
 
         .hero-block-fact {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: clamp(13px, 1vw, 15px);
             font-weight: 500;
             line-height: 1.4;
@@ -271,14 +270,14 @@
             z-index: 2;
             pointer-events: none;
             background:
-                radial-gradient(ellipse 68% 36% at 50% 51%, rgba(2, 38, 43, 0.36) 0%, rgba(2, 38, 43, 0) 100%),
+                radial-gradient(ellipse 68% 36% at 50% 51%, rgba(1, 39, 34, 0.36) 0%, rgba(1, 39, 34, 0) 100%),
                 linear-gradient(180deg,
-                    rgba(3, 47, 53, 0.42) 0%,
-                    rgba(3, 47, 53, 0.46) 40%,
-                    rgba(2, 38, 43, 0.72) 62%,
-                    rgba(2, 38, 43, 0.94) 75%,
-                    #022926 84%,
-                    #022926 100%);
+                    rgba(1, 39, 34, 0.42) 0%,
+                    rgba(1, 39, 34, 0.46) 40%,
+                    rgba(1, 39, 34, 0.72) 62%,
+                    rgba(1, 39, 34, 0.94) 75%,
+                    #012722 84%,
+                    #012722 100%);
         }
 
         /* Centered Typographic Hero Headline Overlay */
@@ -295,7 +294,7 @@
         }
 
         .hero-headline {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: clamp(30px, 3.65vw, 53px);
             font-weight: 800;
             color: #FFFFFF;
@@ -304,11 +303,11 @@
             max-width: 980px;
             margin: 0 auto;
             text-align: center;
-            text-shadow: 0 4px 28px rgba(1, 36, 42, 0.68), 0 1px 6px rgba(1, 36, 42, 0.48);
+            text-shadow: 0 4px 28px rgba(0, 23, 20, 0.68), 0 1px 6px rgba(0, 23, 20, 0.48);
         }
 
         .hero-highlight {
-            color: #C4F842;
+            color: #D5FF7B;
         }
 
         /* Responsive Layout Overrides */
@@ -363,11 +362,11 @@
 
             .hero-scrim {
                 background: linear-gradient(180deg,
-                        rgba(3, 47, 53, 0.42) 0%,
-                        rgba(3, 47, 53, 0.46) 46%,
-                        rgba(2, 38, 43, 0.76) 65%,
-                        rgba(2, 38, 43, 0.96) 77%,
-                        #022926 90%);
+                        rgba(1, 39, 34, 0.42) 0%,
+                        rgba(1, 39, 34, 0.46) 46%,
+                        rgba(1, 39, 34, 0.76) 65%,
+                        rgba(1, 39, 34, 0.96) 77%,
+                        #012722 90%);
             }
 
             .hero-overlay {
@@ -433,17 +432,17 @@
         }
 
         .info-headline {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 40px;
             font-weight: 800;
-            color: #333333;
+            color: #012722;
             line-height: 1.25;
             margin-bottom: 30px;
             letter-spacing: -0.5px;
         }
 
         .info-headline-green {
-            background: linear-gradient(135deg, #16A34A, #10B981);
+            background: linear-gradient(135deg, #012722, #05332D);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -451,7 +450,7 @@
         }
 
         .info-text {
-            color: #4a4a4a;
+            color: #4E615E;
             font-size: 15px;
             line-height: 1.6;
             margin-bottom: 24px;
@@ -459,16 +458,16 @@
 
         .info-right {
             flex: 0.9;
-            background-color: #0c1824;
+            background-color: #012722;
             border-radius: 6px;
             padding: 60px 50px;
             display: flex;
             align-items: center;
-            box-shadow: 0 10px 30px rgba(19, 138, 86, 0.2);
+            box-shadow: 0 10px 30px rgba(1, 39, 34, 0.2);
         }
 
         .info-stat {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             color: #ffffff;
             font-size: 34px;
             font-weight: 700;
@@ -492,7 +491,7 @@
                 flex: none;
                 padding: 50px 35px;
                 border-radius: 16px;
-                box-shadow: 0 15px 35px rgba(19, 138, 86, 0.15);
+                box-shadow: 0 15px 35px rgba(1, 39, 34, 0.15);
             }
 
             .info-headline {
@@ -529,25 +528,25 @@
 
         /* Our Impact Section */
         .impact-section {
-            background-color: #FAFCFB;
+            background-color: #F7F9F8;
             padding: 85px 5% 95px;
             text-align: center;
         }
 
         .impact-headline {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: clamp(32px, 3.8vw, 44px);
             font-weight: 800;
-            color: #0E2519;
+            color: #012722;
             margin-bottom: 16px;
             letter-spacing: -0.8px;
             line-height: 1.2;
         }
 
         .impact-desc {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 16px;
-            color: #555F59;
+            color: #4E615E;
             max-width: 820px;
             margin: 0 auto 52px auto;
             line-height: 1.65;
@@ -564,7 +563,7 @@
 
         .impact-card {
             background: #FFFFFF;
-            border: 1px solid #E5E9EB;
+            border: 1px solid #DDE3E0;
             border-radius: 16px;
             padding: 48px 24px 44px;
             display: flex;
@@ -578,8 +577,8 @@
 
         .impact-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(19, 138, 86, 0.09);
-            border-color: rgba(19, 138, 86, 0.3);
+            box-shadow: 0 12px 30px rgba(1, 39, 34, 0.09);
+            border-color: rgba(1, 39, 34, 0.3);
         }
 
         .impact-icon-wrapper {
@@ -587,7 +586,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #138A56;
+            color: #012722;
             font-size: 32px;
             width: auto;
             height: auto;
@@ -603,24 +602,26 @@
 
         .impact-icon-wrapper i {
             font-size: 32px;
-            color: #138A56;
+            color: #012722;
         }
 
         .impact-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
             font-family: 'Playfair Display', Georgia, serif;
             font-size: clamp(34px, 3.2vw, 42px);
             font-weight: 800;
-            color: #0E2519;
+            color: #012722;
             margin-bottom: 10px;
             line-height: 1.15;
             letter-spacing: -0.5px;
         }
 
         .impact-label {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 14.5px;
             font-weight: 500;
-            color: #555F59;
+            color: #4E615E;
             line-height: 1.45;
         }
 
@@ -683,7 +684,7 @@
         /* ── Fellows in Action Video Section ─────────────────── */
         .fellows-video-section {
             padding: 80px 5%;
-            background: #FAFCFB;
+            background: #F7F9F8;
             text-align: center;
         }
 
@@ -693,15 +694,15 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1.8px;
-            color: #138A56;
+            color: #012722;
             margin-bottom: 14px;
         }
 
         .fellows-video-headline {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: clamp(28px, 3.5vw, 42px);
             font-weight: 800;
-            color: #0E2519;
+            color: #012722;
             line-height: 1.2;
             margin-bottom: 12px;
             letter-spacing: -0.5px;
@@ -709,7 +710,7 @@
 
         .fellows-video-desc {
             font-size: 16px;
-            color: #555F59;
+            color: #4E615E;
             max-width: 600px;
             margin: 0 auto 48px;
             line-height: 1.65;
@@ -735,12 +736,12 @@
         }
 
         .fellows-video-card:focus-visible {
-            box-shadow: 0 0 0 3px rgba(19, 138, 86, 0.45), 0 4px 20px rgba(0, 0, 0, 0.07);
+            box-shadow: 0 0 0 3px rgba(1, 39, 34, 0.45), 0 4px 20px rgba(0, 0, 0, 0.07);
         }
 
         .fellows-video-card:hover:not(.is-playing) {
             transform: translateY(-5px);
-            box-shadow: 0 12px 36px rgba(19, 138, 86, 0.15);
+            box-shadow: 0 12px 36px rgba(1, 39, 34, 0.15);
         }
 
         .fellows-video-card.is-playing {
@@ -750,7 +751,7 @@
         .fellows-video-frame-wrap {
             position: relative;
             overflow: hidden;
-            background: #0E2519;
+            background: #012722;
             /* 16:9 landscape crop */
             aspect-ratio: 16 / 9;
         }
@@ -821,7 +822,7 @@
         .fellows-video-caption p {
             font-size: 14px;
             font-weight: 600;
-            color: #1B3A2A;
+            color: #012722;
             line-height: 1.45;
             margin: 0;
         }
@@ -834,8 +835,8 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: #138A56;
-            color: #fff;
+            background: #012722;
+            color: #D5FF7B;
             font-size: 14.5px;
             font-weight: 700;
             padding: 13px 28px;
@@ -845,7 +846,7 @@
         }
 
         .fellows-video-cta a:hover {
-            background: #0F6E44;
+            background: #05332D;
             transform: translateY(-2px);
         }
 
@@ -882,11 +883,11 @@
 
         /* Experience Section */
         .experience-section {
-            background-color: #0c1824;
+            background-color: #012722;
             /* deep navy slate */
             background-image:
-                radial-gradient(circle at top right, rgba(19, 138, 86, 0.25) 0%, transparent 40%),
-                radial-gradient(circle at bottom left, rgba(19, 138, 86, 0.15) 0%, transparent 40%);
+                radial-gradient(circle at top right, rgba(1, 39, 34, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at bottom left, rgba(1, 39, 34, 0.15) 0%, transparent 40%);
             padding: 90px 5%;
             margin: 40px 0;
             display: flex;
@@ -899,7 +900,7 @@
         }
 
         .experience-tag {
-            color: #5ce1e6;
+            color: #D5FF7B;
             margin-bottom: 20px;
             font-size: 14px;
             font-weight: 800;
@@ -909,10 +910,10 @@
         }
 
         .experience-headline {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 48px;
             font-weight: 900;
-            background: linear-gradient(135deg, #ffffff 40%, #5ce1e6 100%);
+            background: linear-gradient(135deg, #F7F9F8 55%, #D5FF7B 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -923,9 +924,9 @@
         }
 
         .experience-desc {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 18px;
-            color: #E5E7EB;
+            color: #A3B8B4;
             max-width: 1000px;
             margin-bottom: 60px;
             line-height: 1.6;
@@ -953,11 +954,11 @@
 
         .experience-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(92, 225, 230, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(213, 255, 123, 0.3);
         }
 
         .experience-card-title {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 24px;
             font-weight: 800;
             color: #FFFFFF;
@@ -967,9 +968,9 @@
         }
 
         .experience-card-text {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 16px;
-            color: #E5E7EB;
+            color: #A3B8B4;
             line-height: 1.6;
         }
 
@@ -1049,13 +1050,13 @@
         .testimo-name {
             font-size: 18px;
             font-weight: 700;
-            color: #333333;
+            color: #012722;
             margin-bottom: 5px;
         }
 
         .testimo-details {
             font-size: 14px;
-            color: #666666;
+            color: #4E615E;
         }
 
         /* Right Side: Content */
@@ -1074,47 +1075,47 @@
 
         .quote-icon i {
             font-size: 55px;
-            color: #138A56;
+            color: #012722;
             line-height: 1;
             margin-top: 0px;
         }
 
         .quote-text {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-style: italic;
             font-size: 24px;
             font-weight: 600;
-            color: #138A56;
+            color: #012722;
             line-height: 1.6;
             letter-spacing: -0.2px;
         }
 
         .testimo-body {
             font-size: 16px;
-            color: #333333;
+            color: #012722;
             line-height: 1.6;
             margin-bottom: 40px;
         }
 
         .impact-card-gray {
-            background-color: #F8F9FA;
+            background-color: #F7F9F8;
             border-radius: 8px;
             padding: 30px 40px;
             margin-bottom: 40px;
-            border-left: 4px solid #138A56;
+            border-left: 4px solid #012722;
         }
 
         .card-title-green {
             font-size: 14px;
             font-weight: 800;
-            color: #138A56;
+            color: #012722;
             margin-bottom: 15px;
             letter-spacing: 1.5px;
         }
 
         .card-body {
             font-size: 15px;
-            color: #333333;
+            color: #012722;
             line-height: 1.6;
         }
 
@@ -1126,8 +1127,8 @@
         }
 
         .btn-apply-now-large {
-            background-color: #138A56;
-            color: #ffffff;
+            background-color: #012722;
+            color: #D5FF7B;
             text-decoration: none;
             padding: 14px 28px;
             border-radius: 6px;
@@ -1138,12 +1139,12 @@
         }
 
         .btn-apply-now-large:hover {
-            background-color: #14532D;
+            background-color: #05332D;
         }
 
         .link-more-stories {
-            background-color: #FDF6F0;
-            color: #138A56;
+            background-color: #EEF3F1;
+            color: #012722;
             text-decoration: none;
             padding: 14px 24px;
             border-radius: 6px;
@@ -1266,7 +1267,7 @@
             width: auto;
             margin-top: -30px;
             padding: 16px;
-            color: #138A56;
+            color: #012722;
             font-weight: bold;
             font-size: 30px;
             transition: 0.3s ease;
@@ -1285,7 +1286,7 @@
 
         .slideshow-prev:hover,
         .slideshow-next:hover {
-            background-color: rgba(19, 138, 86, 0.1);
+            background-color: rgba(1, 39, 34, 0.1);
         }
 
         .slideshow-dots {
@@ -1305,7 +1306,7 @@
 
         .active-dot,
         .dot:hover {
-            background-color: #138A56;
+            background-color: #012722;
         }
 
         .fade {
@@ -1337,7 +1338,7 @@
 
         /* Redesigned Premium Cohorts Section */
         .cohorts-section {
-            background-color: #FAFAFA;
+            background-color: #F7F9F8;
             /* Soft light background */
             padding: 60px 5%;
             display: flex;
@@ -1352,7 +1353,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, rgba(19, 138, 86, 0.15) 0%, rgba(19, 138, 86, 0.03) 40%, transparent 60%);
+            background: linear-gradient(135deg, rgba(1, 39, 34, 0.15) 0%, rgba(1, 39, 34, 0.03) 40%, transparent 60%);
             pointer-events: none;
         }
 
@@ -1371,22 +1372,22 @@
         }
 
         .cohorts-headline {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 46px;
             font-weight: 900;
-            color: #222222;
+            color: #012722;
             margin-bottom: 25px;
             line-height: 1.15;
             letter-spacing: -1px;
         }
 
         .cohorts-headline span {
-            color: #138A56;
+            color: #012722;
         }
 
         .cohorts-subheadline {
             font-size: 18px;
-            color: #666666;
+            color: #4E615E;
             line-height: 1.7;
             margin-bottom: 45px;
             max-width: 500px;
@@ -1406,7 +1407,7 @@
             padding: 35px 40px;
             border-radius: 16px;
             background-color: #FFFFFF;
-            border: 1px solid #EEEEEE;
+            border: 1px solid #DDE3E0;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
@@ -1418,12 +1419,12 @@
 
         .cohort-card.open {
             background-color: #FFFFFF;
-            border: 1px solid rgba(19, 138, 86, 0.3);
-            box-shadow: 0 10px 30px rgba(19, 138, 86, 0.08);
+            border: 1px solid rgba(1, 39, 34, 0.3);
+            box-shadow: 0 10px 30px rgba(1, 39, 34, 0.08);
         }
 
         .cohort-card.open:hover {
-            box-shadow: 0 15px 40px rgba(19, 138, 86, 0.12);
+            box-shadow: 0 15px 40px rgba(1, 39, 34, 0.12);
         }
 
         .cohort-info {
@@ -1435,18 +1436,18 @@
         .cohort-title {
             font-size: 22px;
             font-weight: 800;
-            color: #222222;
+            color: #012722;
             letter-spacing: 0.5px;
         }
 
         .cohort-card.closed .cohort-title,
         .cohort-card.closed .cohort-dates {
-            color: #888888;
+            color: #4E615E;
         }
 
         .cohort-dates {
             font-size: 16px;
-            color: #555555;
+            color: #4E615E;
             font-weight: 500;
             display: flex;
             align-items: center;
@@ -1454,20 +1455,20 @@
         }
 
         .cohort-dates i {
-            color: #138A56;
+            color: #012722;
         }
 
         .cohort-status-text {
             font-size: 16px;
             font-weight: 700;
-            color: #888888;
+            color: #4E615E;
             letter-spacing: 1px;
             text-transform: uppercase;
         }
 
         .btn-cohort-open {
-            background: linear-gradient(135deg, #138A56 0%, #16A34A 100%);
-            color: #FFFFFF;
+            background: #012722;
+            color: #D5FF7B;
             border: none;
             padding: 12px 30px;
             border-radius: 30px;
@@ -1475,19 +1476,19 @@
             font-size: 13px;
             letter-spacing: 1.5px;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(19, 138, 86, 0.4);
+            box-shadow: 0 4px 15px rgba(1, 39, 34, 0.4);
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .btn-cohort-open:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(19, 138, 86, 0.6);
+            box-shadow: 0 6px 20px rgba(1, 39, 34, 0.6);
         }
 
         .btn-cohorts-apply {
             display: inline-block;
-            background-color: #138A56;
-            color: #FFFFFF;
+            background-color: #012722;
+            color: #D5FF7B;
             text-decoration: none;
             padding: 18px 40px;
             border-radius: 30px;
@@ -1495,14 +1496,14 @@
             font-size: 15px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(19, 138, 86, 0.3);
+            box-shadow: 0 4px 15px rgba(1, 39, 34, 0.3);
             transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
         }
 
         .btn-cohorts-apply:hover {
-            background-color: #14532D;
+            background-color: #05332D;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(19, 138, 86, 0.5);
+            box-shadow: 0 6px 20px rgba(1, 39, 34, 0.5);
         }
 
         @media (max-width: 992px) {
@@ -1599,30 +1600,30 @@
         }
 
         .who-label {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 16px;
             font-weight: 800;
-            color: #138A56;
+            color: #012722;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             margin-bottom: 22px;
         }
 
         .who-headline {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 48px;
             font-weight: 800;
-            color: #1a1a1a;
+            color: #012722;
             margin-bottom: 25px;
             letter-spacing: -1.2px;
             line-height: 1.2;
         }
 
         .who-body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 20px;
             font-weight: 400;
-            color: #4a4a4a;
+            color: #4E615E;
             line-height: 1.6;
             margin-bottom: 50px;
         }
@@ -1630,7 +1631,7 @@
         /* Clean Accordion */
         .faq-accordion {
             margin: 50px auto 0;
-            border-top: 1px dashed #cccccc;
+            border-top: 1px dashed #DDE3E0;
             max-width: 1000px;
             /* Stretched wider as requested */
             width: 100%;
@@ -1638,7 +1639,7 @@
         }
 
         .faq-item {
-            border-bottom: 1px dashed #cccccc;
+            border-bottom: 1px dashed #DDE3E0;
         }
 
         .faq-question {
@@ -1651,29 +1652,29 @@
             padding: 30px 0;
             cursor: pointer;
             text-align: left;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 22px;
             font-weight: 700;
-            color: #1a1a1a;
+            color: #012722;
         }
 
         .faq-question:hover {
-            color: #138A56;
+            color: #012722;
         }
 
         .faq-icon {
             font-size: 22px;
-            color: #1a1a1a;
+            color: #012722;
             transition: transform 0.3s ease;
         }
 
         .faq-item.active .faq-icon {
             transform: rotate(45deg);
-            color: #138A56;
+            color: #012722;
         }
 
         .faq-item.active .faq-question {
-            color: #138A56;
+            color: #012722;
         }
 
         .faq-answer {
@@ -1684,7 +1685,7 @@
 
         .faq-answer p {
             font-size: 18px;
-            color: #555555;
+            color: #4E615E;
             line-height: 1.6;
             padding-bottom: 30px;
             margin: 0;
@@ -1722,10 +1723,10 @@
 
         /* ----- Footer Section ----- */
         footer.site-footer {
-            background-color: #1a1816;
-            color: #E0E0E0;
+            background-color: #012722;
+            color: #F7F9F8;
             padding: 60px 5%;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         }
 
         .footer-container {
@@ -1754,13 +1755,13 @@
             margin-bottom: 25px;
             letter-spacing: 0.5px;
             text-transform: uppercase;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         }
 
         .footer-text {
             font-size: 15px;
             line-height: 1.8;
-            color: #BBBBBB;
+            color: #A3B8B4;
             margin-bottom: 20px;
         }
 
@@ -1777,7 +1778,7 @@
             align-items: center;
             width: 44px;
             height: 44px;
-            background-color: #2E2A27;
+            background-color: #05332D;
             color: #FFFFFF;
             border-radius: 6px;
             text-decoration: none;
@@ -1786,7 +1787,8 @@
         }
 
         .social-link:hover {
-            background-color: #138A56;
+            background-color: #D5FF7B;
+            color: #012722;
             transform: translateY(-3px);
         }
 
@@ -1807,17 +1809,17 @@
         }
 
         .footer-links a:hover {
-            color: #138A56;
+            color: #D5FF7B;
         }
 
         .footer-bottom {
             max-width: 1200px;
             margin: 0 auto;
             padding-top: 30px;
-            border-top: 1px solid #2E2A27;
+            border-top: 1px solid #05332D;
             text-align: center;
             font-size: 14px;
-            color: #888888;
+            color: #4E615E;
         }
 
         .footer-bottom strong {
@@ -1826,7 +1828,7 @@
         }
 
         .footer-bottom a {
-            color: #888888;
+            color: #4E615E;
             text-decoration: none;
             transition: color 0.2s ease;
         }
@@ -1843,7 +1845,7 @@
 
         /* ----- Video Section ----- */
         .video-section {
-            background-color: #F4F7F9;
+            background-color: #F7F9F8;
             padding: 60px 5%;
         }
 
@@ -1949,7 +1951,7 @@
         }
 
         .yt-play-btn {
-            background-color: #138A56;
+            background-color: #012722;
             color: #FFF;
             width: 68px;
             height: 48px;
@@ -1965,7 +1967,7 @@
         }
 
         .yt-play-btn:hover {
-            background-color: #14532D;
+            background-color: #05332D;
         }
 
         .yt-subtitle-text {
@@ -2021,15 +2023,15 @@
         }
 
         .video-caption {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 16px;
-            color: #1a1a1a;
+            color: #012722;
             text-align: center;
             margin-top: 15px;
         }
 
         .video-section {
-            background-color: #F4F7F9;
+            background-color: #F7F9F8;
             /* Light Gray */
             padding: 60px 5%;
             display: flex;
@@ -2086,7 +2088,7 @@
 
         .active-dot,
         .dot:hover {
-            background-color: #138A56;
+            background-color: #012722;
         }
 
         /* Consolidated cohorts media rules moved above */
@@ -2094,16 +2096,16 @@
         /* ── Newsletter Section (Exact Match to Design) ── */
         .newsletter-section {
             position: relative;
-            background-color: #ededed;
+            background-color: #F7F9F8;
             background-image:
                 radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.85) 0%, transparent 60%),
                 radial-gradient(ellipse at 80% 70%, rgba(255, 255, 255, 0.75) 0%, transparent 60%),
-                linear-gradient(135deg, #e7e8ec 0%, #f3f4f6 50%, #e5e7eb 100%);
+                linear-gradient(135deg, #EEF3F1 0%, #F7F9F8 50%, #EEF3F1 100%);
             padding: 85px 5%;
             overflow: hidden;
             display: flex;
             justify-content: center;
-            border-top: 1px solid #E2E4E8;
+            border-top: 1px solid #DDE3E0;
         }
 
         .newsletter-waves {
@@ -2132,10 +2134,10 @@
         }
 
         .newsletter-headline {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             font-size: clamp(32px, 3.4vw, 44px);
             font-weight: 800;
-            color: #202020;
+            color: #012722;
             line-height: 1.22;
             letter-spacing: -0.6px;
             margin: 0;
@@ -2167,17 +2169,17 @@
             display: flex;
             align-items: baseline;
             gap: 6px;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 14.5px;
             font-weight: 600;
-            color: #2b2b2b;
+            color: #012722;
             margin-bottom: 7px;
         }
 
         .nl-required {
             font-size: 13px;
             font-weight: 500;
-            color: #5b4282;
+            color: #DC2626;
             letter-spacing: -0.2px;
         }
 
@@ -2187,11 +2189,11 @@
             height: 44px;
             padding: 10px 14px;
             background: #ffffff;
-            border: 1.5px solid #d1d5db;
+            border: 1.5px solid #DDE3E0;
             border-radius: 4px;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 14.5px;
-            color: #1f2937;
+            color: #012722;
             box-sizing: border-box;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -2199,8 +2201,8 @@
 
         .newsletter-field input[type="text"]:focus,
         .newsletter-field input[type="email"]:focus {
-            border-color: #138A56;
-            box-shadow: 0 0 0 3px rgba(19, 138, 86, 0.15);
+            border-color: #012722;
+            box-shadow: 0 0 0 3px rgba(1, 39, 34, 0.15);
         }
 
         .newsletter-field.has-error input {
@@ -2227,15 +2229,15 @@
         }
 
         .nl-privacy-note {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 13px;
-            color: #555555;
+            color: #4E615E;
             line-height: 1.55;
             margin: 0 0 10px 0;
         }
 
         .nl-privacy-link {
-            color: #138A56;
+            color: #012722;
             text-decoration: none;
             font-weight: 600;
             transition: opacity 0.2s ease;
@@ -2258,17 +2260,17 @@
             align-items: center;
             gap: 10px;
             cursor: pointer;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 14px;
             font-weight: 500;
-            color: #2b2b2b;
+            color: #012722;
             user-select: none;
         }
 
         .nl-checkbox-label input[type="checkbox"] {
             width: 17px;
             height: 17px;
-            accent-color: #138A56;
+            accent-color: #012722;
             cursor: pointer;
             border-radius: 3px;
             margin: 0;
@@ -2279,12 +2281,12 @@
         }
 
         .nl-submit-btn {
-            background-color: #138A56;
-            color: #ffffff;
+            background-color: #012722;
+            color: #D5FF7B;
             border: none;
             border-radius: 4px;
             padding: 11px 32px;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 15px;
             font-weight: 700;
             letter-spacing: 0.3px;
@@ -2295,13 +2297,13 @@
             justify-content: center;
             min-width: 110px;
             height: 44px;
-            box-shadow: 0 2px 8px rgba(19, 138, 86, 0.25);
+            box-shadow: 0 2px 8px rgba(1, 39, 34, 0.25);
         }
 
         .nl-submit-btn:hover {
-            background-color: #0E6C43;
+            background-color: #05332D;
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(19, 138, 86, 0.35);
+            box-shadow: 0 6px 16px rgba(1, 39, 34, 0.35);
         }
 
         .nl-submit-btn:active {
@@ -2318,7 +2320,7 @@
             padding: 14px 18px;
             border-radius: 6px;
             font-size: 14px;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             margin-top: 18px;
             display: flex;
             align-items: center;
@@ -2383,14 +2385,14 @@
         .nl-modal-card h3 {
             font-size: 22px;
             font-weight: 800;
-            color: #1a1a1a;
+            color: #012722;
             margin-top: 0;
             margin-bottom: 12px;
         }
 
         .nl-modal-card p {
             font-size: 14.5px;
-            color: #4b5563;
+            color: #4E615E;
             line-height: 1.6;
             margin-bottom: 16px;
         }
@@ -2408,11 +2410,11 @@
         }
 
         .nl-modal-close-btn:hover {
-            color: #1f2937;
+            color: #012722;
         }
 
         .nl-modal-done-btn {
-            background-color: #138A56;
+            background-color: #012722;
             color: #ffffff;
             border: none;
             padding: 10px 24px;
@@ -2425,7 +2427,7 @@
         }
 
         .nl-modal-done-btn:hover {
-            background-color: #0E6C43;
+            background-color: #05332D;
         }
 
         @media (max-width: 900px) {
@@ -2508,7 +2510,7 @@
         <div class="header-right" id="navMenu">
             <!-- Main navigation links -->
             <nav class="main-nav">
-                <a href="/" class="nav-link" style="color: #1a1a1a; font-weight: 700;">Home</a>
+                <a href="/" class="nav-link" style="color: #012722; font-weight: 700;">Home</a>
                 <a href="/about" class="nav-link">About</a>
                 <a href="/fellows" class="nav-link">Fellows</a>
                 <a href="#impact" class="nav-link">Impact</a>
