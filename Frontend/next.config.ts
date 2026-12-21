@@ -7,21 +7,82 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/About.html", destination: "/about", permanent: true },
+      { source: "/Fellowspage.html", destination: "/fellows", permanent: true },
+      { source: "/Apply.html", destination: "/apply", permanent: true },
       {
-        source: "/index.html",
-        destination: "/",
+        source: "/AppicationReceived.html",
+        destination: "/application-received",
         permanent: true,
       },
       {
-        source: "/About.html",
-        destination: "/about",
+        source: "/CertificatePortal.html",
+        destination: "/certificate-studio",
         permanent: true,
       },
       {
-        source: "/Fellowspage.html",
-        destination: "/fellows",
+        source: "/CertificateSuccess.html",
+        destination: "/certificate-success",
         permanent: true,
       },
+      {
+        source: "/CertificatePayment.html",
+        destination: "/certificate-payment",
+        permanent: true,
+      },
+      {
+        source: "/ProjectSubmission.html",
+        destination: "/project-submission",
+        permanent: true,
+      },
+      {
+        source: "/ScholarshipAccelerator.html",
+        destination: "/scholarship-accelerator",
+        permanent: true,
+      },
+      {
+        source: "/ScholarshipAcceleratorSuccess.html",
+        destination: "/scholarship-accelerator-success",
+        permanent: true,
+      },
+      { source: "/Contact.html", destination: "/contact", permanent: true },
+      { source: "/Thankyou.html", destination: "/thank-you", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: "/apply", destination: "/_portals/Apply.html" },
+      {
+        source: "/application-received",
+        destination: "/_portals/AppicationReceived.html",
+      },
+      {
+        source: "/certificate-studio",
+        destination: "/_portals/CertificatePortal.html",
+      },
+      {
+        source: "/certificate-success",
+        destination: "/_portals/CertificateSuccess.html",
+      },
+      {
+        source: "/certificate-payment",
+        destination: "/_portals/CertificatePayment.html",
+      },
+      {
+        source: "/project-submission",
+        destination: "/_portals/ProjectSubmission.html",
+      },
+      {
+        source: "/scholarship-accelerator",
+        destination: "/_portals/ScholarshipAccelerator.html",
+      },
+      {
+        source: "/scholarship-accelerator-success",
+        destination: "/_portals/ScholarshipAcceleratorSuccess.html",
+      },
+      { source: "/contact", destination: "/_portals/Contact.html" },
+      { source: "/thank-you", destination: "/_portals/Thankyou.html" },
     ];
   },
 };

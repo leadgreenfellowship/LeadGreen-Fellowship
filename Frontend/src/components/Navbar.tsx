@@ -76,7 +76,7 @@ export function Navbar() {
             )}
           </button>
 
-          <ButtonLink href="/Apply.html" size="sm" pill>
+          <ButtonLink href="/apply" size="sm" pill>
             Apply
           </ButtonLink>
         </div>
@@ -145,7 +145,7 @@ export function Navbar() {
             })}
             <div className="pt-2">
               <ButtonLink
-                href="/Apply.html"
+                href="/apply"
                 size="md"
                 pill
                 className="w-full"

@@ -134,7 +134,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/Apply.html" variant="lime" pill>
+            <ButtonLink href="/apply" variant="lime" pill>
               Cohort V Application
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>

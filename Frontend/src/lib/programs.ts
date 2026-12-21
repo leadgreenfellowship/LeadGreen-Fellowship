@@ -77,7 +77,7 @@ export const LEADGREEN_PROGRAMS: LeadGreenProgram[] = [
       "Optional paid official verified lifetime certificate (English & French)",
     ],
     ctaLabel: "Open Cohort V Portal",
-    ctaHref: "/Apply.html",
+    ctaHref: "/apply",
   },
   {
     id: "career-accelerator",
@@ -96,7 +96,7 @@ export const LEADGREEN_PROGRAMS: LeadGreenProgram[] = [
       "Mock interviews and strategic career roadmaps for impact roles",
     ],
     ctaLabel: "Apply via Fellowship Track",
-    ctaHref: "/Apply.html",
+    ctaHref: "/apply",
   },
   {
     id: "tech-future-academy",
@@ -115,7 +115,7 @@ export const LEADGREEN_PROGRAMS: LeadGreenProgram[] = [
       "Capstone prototypes solving measurable local sustainability gaps",
     ],
     ctaLabel: "Register Interest",
-    ctaHref: "/Apply.html",
+    ctaHref: "/apply",
   },
   {
     id: "scholarship-accelerator",
@@ -134,6 +134,6 @@ export const LEADGREEN_PROGRAMS: LeadGreenProgram[] = [
       "Verified completion resources curated by successful scholarship alumni",
     ],
     ctaLabel: "Verify Credentials",
-    ctaHref: "/ScholarshipAccelerator.html",
+    ctaHref: "/scholarship-accelerator",
   },
 ];

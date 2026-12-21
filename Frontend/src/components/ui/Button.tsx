@@ -88,6 +88,19 @@ export function Button({
   );
 }
 
+const PORTAL_REWRITE_PATHS = new Set([
+  "/apply",
+  "/application-received",
+  "/certificate-studio",
+  "/certificate-success",
+  "/certificate-payment",
+  "/project-submission",
+  "/scholarship-accelerator",
+  "/scholarship-accelerator-success",
+  "/contact",
+  "/thank-you",
+]);
+
 export function ButtonLink({
   href,
   variant = "primary",
@@ -100,7 +113,13 @@ export function ButtonLink({
   children,
 }: ButtonLinkProps) {
   const classes = getButtonClasses({ variant, size, pill, className });
-  if (href.endsWith(".html") || href.startsWith("http") || href.startsWith("mailto:")) {
+  const baseHref = href.split("?")[0].split("#")[0];
+  if (
+    PORTAL_REWRITE_PATHS.has(baseHref) ||
+    href.endsWith(".html") ||
+    href.startsWith("http") ||
+    href.startsWith("mailto:")
+  ) {
     return (
       <a
         href={href}

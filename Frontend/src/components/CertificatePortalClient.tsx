@@ -410,7 +410,7 @@ export function CertificatePortalClient() {
                   : "Les boursiers vérifiés peuvent générer et télécharger leurs certificats PDF en anglais et en français dans le Studio."}
               </p>
               <ButtonLink
-                href="/CertificatePortal.html"
+                href="/certificate-studio"
                 variant="primary"
                 size="sm"
                 pill

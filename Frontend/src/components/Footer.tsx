@@ -39,22 +39,22 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="/CertificatePortal.html" className="hover:text-[#F7F9F8]">
+                <a href="/certificate-studio" className="hover:text-[#F7F9F8]">
                   Certificate Download Studio
                 </a>
               </li>
               <li>
-                <a href="/ProjectSubmission.html" className="hover:text-[#F7F9F8]">
+                <a href="/project-submission" className="hover:text-[#F7F9F8]">
                   Mission Submission Portal
                 </a>
               </li>
               <li>
-                <a href="/Apply.html" className="hover:text-[#F7F9F8]">
+                <a href="/apply" className="hover:text-[#F7F9F8]">
                   Cohort V Application
                 </a>
               </li>
               <li>
-                <a href="/Contact.html" className="hover:text-[#F7F9F8]">
+                <a href="/contact" className="hover:text-[#F7F9F8]">
                   Contact Us
                 </a>
               </li>

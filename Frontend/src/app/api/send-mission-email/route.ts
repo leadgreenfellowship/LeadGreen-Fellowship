@@ -425,7 +425,7 @@ export async function POST(req: Request) {
     if (fellowName && fellowName !== "Unknown Fellow") {
       params.set("name", fellowName);
     }
-    const portalUrl = `${PORTAL_BASE_URL}/ProjectSubmission.html?${params.toString()}`;
+    const portalUrl = `${PORTAL_BASE_URL}/project-submission?${params.toString()}`;
 
     const emailContent =
       decision === "approved"

@@ -103,7 +103,7 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <ButtonLink href="/Apply.html" variant="lime" size="lg" pill>
+                <ButtonLink href="/apply" variant="lime" size="lg" pill>
                   Apply for Cohort V
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </ButtonLink>
@@ -245,7 +245,7 @@ export default function HomePage() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#0F4A42] pt-6">
-              <ButtonLink href="/Apply.html" variant="lime" pill>
+              <ButtonLink href="/apply" variant="lime" pill>
                 Start Cohort V Application
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
