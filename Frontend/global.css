@@ -72,11 +72,18 @@ body {
 /* Main Header */
 header {
     background-color: var(--bg-light);
-    padding: 15px 40px;
+    padding: 12px 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #ECEFEA;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.header-actions {
+    display: none;
+    align-items: center;
+    gap: 12px;
 }
 
 /* Logo Area */
@@ -160,16 +167,17 @@ header {
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 24px;
 }
 
 .nav-link {
     text-decoration: none;
     color: #333333;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
     transition: color 0.2s;
 }
 
@@ -240,6 +248,10 @@ header {
         height: 40px !important;
         max-width: 160px;
         object-fit: contain;
+    }
+
+    .header-actions {
+        display: flex;
     }
 
     .menu-toggle {

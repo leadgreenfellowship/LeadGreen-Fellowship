@@ -136,7 +136,7 @@ body.lg-theme, body {
    ========================================================================== */
 .portal-nav {
     background: var(--surface);
-    padding: 16px 32px;
+    padding: 12px 32px;
     position: sticky;
     top: 0;
     z-index: 50;
@@ -158,7 +158,7 @@ body.lg-theme, body {
 }
 
 .nav-brand-img {
-    height: 42px;
+    height: 40px;
     width: auto;
     display: block;
     object-fit: contain;
