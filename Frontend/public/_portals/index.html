@@ -162,24 +162,38 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="global.css?v=20261221v3">
     <style>
-        /* Hero Section — 6×3 Sharp Alumni Mosaic + Atmospheric Dark-Forest Gradient & Typography */
+        /* Hero Section — Full-Viewport 6×3 Alumni Mosaic + Atmospheric Dark-Forest Scrim */
+        :root {
+            --hero-offset: 111px;
+        }
+
+        body.banner-dismissed {
+            --hero-offset: 67px;
+        }
+
         .hero {
             position: relative;
             width: 100%;
+            height: calc(100svh - var(--hero-offset));
+            min-height: 540px;
             background-color: #012722;
-            padding-bottom: clamp(128px, 13vw, 192px);
+            padding-bottom: 16px;
             box-sizing: border-box;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
         .hero-mosaic {
             position: relative;
+            flex: 1 1 auto;
             display: grid;
             grid-template-columns: repeat(6, minmax(0, 1fr));
-            grid-template-rows: repeat(3, clamp(150px, 12.6vw, 186px));
-            gap: 7px;
-            padding: 7px 7px 0;
+            grid-template-rows: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            padding: 6px 6px 0;
             width: 100%;
+            height: 100%;
             background-color: #FFFFFF;
             box-sizing: border-box;
         }
@@ -191,8 +205,8 @@
             left: 0;
             right: 0;
             bottom: -1px;
-            height: clamp(72px, 8vw, 120px);
-            background: linear-gradient(180deg, rgba(1, 39, 34, 0) 0%, rgba(1, 39, 34, 0.78) 68%, #001714 100%);
+            height: clamp(84px, 14%, 150px);
+            background: linear-gradient(180deg, rgba(1, 39, 34, 0) 0%, rgba(1, 39, 34, 0.78) 68%, #012722 100%);
             pointer-events: none;
             z-index: 2;
         }
@@ -201,13 +215,14 @@
             position: relative;
             overflow: hidden;
             background-color: #F7F9F8;
+            min-height: 0;
         }
 
         .hero-tile.is-photo img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 42%;
+            object-position: center 24%;
             display: block;
         }
 
@@ -270,13 +285,12 @@
             z-index: 2;
             pointer-events: none;
             background:
-                radial-gradient(ellipse 68% 36% at 50% 51%, rgba(1, 39, 34, 0.36) 0%, rgba(1, 39, 34, 0) 100%),
+                radial-gradient(ellipse 68% 42% at 50% 50%, rgba(1, 39, 34, 0.44) 0%, rgba(1, 39, 34, 0) 100%),
                 linear-gradient(180deg,
-                    rgba(1, 39, 34, 0.42) 0%,
-                    rgba(1, 39, 34, 0.46) 40%,
-                    rgba(1, 39, 34, 0.72) 62%,
-                    rgba(1, 39, 34, 0.94) 75%,
-                    #012722 84%,
+                    rgba(1, 39, 34, 0.36) 0%,
+                    rgba(1, 39, 34, 0.46) 44%,
+                    rgba(1, 39, 34, 0.72) 72%,
+                    rgba(1, 39, 34, 0.94) 90%,
                     #012722 100%);
         }
 
@@ -285,7 +299,7 @@
             position: absolute;
             left: 0;
             right: 0;
-            top: 50.5%;
+            top: 54%;
             transform: translateY(-50%);
             z-index: 3;
             padding: 0 clamp(20px, 5vw, 64px);
@@ -295,10 +309,10 @@
 
         .hero-headline {
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(30px, 3.65vw, 53px);
+            font-size: clamp(30px, 3.85vw, 56px);
             font-weight: 800;
             color: #FFFFFF;
-            line-height: 1.18;
+            line-height: 1.16;
             letter-spacing: -0.025em;
             max-width: 980px;
             margin: 0 auto;
@@ -312,28 +326,27 @@
 
         /* Responsive Layout Overrides */
         @media (max-width: 1120px) {
-            .hero {
-                padding-bottom: clamp(118px, 13.5vw, 160px);
-            }
-
-            .hero-mosaic {
-                grid-template-rows: repeat(3, clamp(134px, 13.8vw, 162px));
-            }
-
             .hero-headline {
-                font-size: clamp(27px, 3.6vw, 43px);
+                font-size: clamp(28px, 3.8vw, 44px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            :root {
+                --hero-offset: 65px;
             }
         }
 
         @media (max-width: 900px) {
             .hero {
-                padding-bottom: clamp(148px, 34vw, 196px);
+                height: calc(100svh - 65px);
+                min-height: 520px;
+                padding-bottom: 0;
             }
 
             .hero-mosaic {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
-                grid-template-rows: none;
-                grid-auto-rows: clamp(114px, 29vw, 180px);
+                grid-template-rows: repeat(4, minmax(0, 1fr));
                 gap: 5px;
                 padding: 5px 5px 0;
             }
@@ -362,16 +375,16 @@
 
             .hero-scrim {
                 background: linear-gradient(180deg,
-                        rgba(1, 39, 34, 0.42) 0%,
-                        rgba(1, 39, 34, 0.46) 46%,
-                        rgba(1, 39, 34, 0.76) 65%,
-                        rgba(1, 39, 34, 0.96) 77%,
-                        #012722 90%);
+                        rgba(1, 39, 34, 0.36) 0%,
+                        rgba(1, 39, 34, 0.48) 48%,
+                        rgba(1, 39, 34, 0.78) 72%,
+                        rgba(1, 39, 34, 0.96) 88%,
+                        #012722 100%);
             }
 
             .hero-overlay {
                 top: auto;
-                bottom: clamp(26px, 6vw, 52px);
+                bottom: clamp(28px, 7vh, 56px);
                 transform: none;
                 padding: 0 20px;
                 text-align: center;
@@ -386,6 +399,12 @@
 
             .hero-br {
                 display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: calc(100svh - 57px);
             }
         }
 
@@ -1752,7 +1771,7 @@
         <span>Cohort V Applications are Now Open — 12-Week Online Fellowship (Ages 30 &amp; Under &middot; English)</span>
         <div class="top-banner-actions">
             <a href="/apply" class="btn-apply-now">Apply Now</a>
-            <button class="close-banner" aria-label="Close banner" onclick="this.closest('.top-banner').style.display='none'">&times;</button>
+            <button class="close-banner" aria-label="Close banner" onclick="this.closest('.top-banner').style.display='none'; document.body.classList.add('banner-dismissed');">&times;</button>
         </div>
     </div>
 
