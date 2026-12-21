@@ -60,17 +60,6 @@ html {
     color: #012722;
 }
 
-/* Signature Editorial Electric Lime Highlight Mark (WCAG AAA ~14:1 on light surfaces) */
-.lg-mark {
-    background-color: #D5FF7B;
-    color: #012722;
-    padding: 0.02em 0.14em 0.05em;
-    border-radius: 3px;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-    font-weight: inherit;
-}
-
 a {
     text-underline-offset: 3px;
 }
