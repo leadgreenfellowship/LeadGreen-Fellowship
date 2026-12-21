@@ -28,8 +28,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Unified LeadGreen Design System + Emil Design Engineering Craft -->
-    <link rel="stylesheet" href="design-system.css?v=20261221v3">
-    <link rel="stylesheet" href="emil-craft.css?v=20261221">
+    <link rel="stylesheet" href="design-system.css?v=20261221v4">
+    <link rel="stylesheet" href="emil-craft.css?v=20261221v2">
     <script src="portal-nav.js?v=20261023" defer></script>
 
 
@@ -90,10 +90,11 @@
 
         .thankyou-title {
             font-family: var(--font-display);
-            font-size: 30px;
-            font-weight: 700;
+            font-size: clamp(28px, 3.4vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
             color: var(--ink);
-            line-height: 1.25;
+            line-height: 1.06;
             margin-bottom: 12px;
         }
 
@@ -210,7 +211,7 @@
                 <i class="fa-solid fa-circle-check"></i>
             </div>
 
-            <h1 class="thankyou-title">Payment Received — Thank You, Fellow!</h1>
+            <h1 class="thankyou-title">Payment Received — <span class="hl-mark">Thank You, Fellow!</span></h1>
             <p class="thankyou-lead">
                 Thank you for completing your LeadGreen Fellowship credential payment. Your transaction has been recorded.
             </p>

@@ -58,8 +58,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Unified LeadGreen Design System + Emil Design Engineering Craft -->
-    <link rel="stylesheet" href="design-system.css?v=20261221v3">
-    <link rel="stylesheet" href="emil-craft.css?v=20261221">
+    <link rel="stylesheet" href="design-system.css?v=20261221v4">
+    <link rel="stylesheet" href="emil-craft.css?v=20261221v2">
     <script src="portal-nav.js?v=20261023" defer></script>
 
 
@@ -83,10 +83,10 @@
 
         .about-hero h1 {
             font-family: var(--font-display);
-            font-size: clamp(28px, 5vw, 48px);
+            font-size: clamp(30px, 4.6vw, 54px);
             font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
+            letter-spacing: -0.035em;
+            line-height: 1.06;
             margin-bottom: 16px;
             color: #FFFFFF;
             max-width: 840px;
@@ -161,10 +161,11 @@
 
         .story-intro-quote {
             font-family: var(--font-display);
-            font-size: clamp(22px, 2.5vw, 28px);
-            font-weight: 700;
+            font-size: clamp(24px, 2.8vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
             color: var(--ink);
-            line-height: 1.35;
+            line-height: 1.12;
             margin-bottom: 20px;
         }
 
@@ -249,9 +250,10 @@
 
         .about-cta-band h2 {
             font-family: var(--font-display);
-            font-size: clamp(22px, 2.8vw, 30px);
+            font-size: clamp(24px, 2.8vw, 32px);
             font-weight: 800;
-            letter-spacing: -0.025em;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
             color: #F7F9F8;
             margin-bottom: 8px;
         }
@@ -303,10 +305,11 @@
 
         .pillar-heading {
             font-family: var(--font-display);
-            font-size: 26px;
-            font-weight: 700;
+            font-size: clamp(23px, 2.1vw, 28px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
             color: var(--ink);
-            line-height: 1.25;
+            line-height: 1.12;
             margin-bottom: 14px;
         }
 
@@ -400,7 +403,7 @@
 
     <!-- Hero Header -->
     <header class="about-hero">
-        <h1>Building Africa's Foremost Network of Climate Leaders</h1>
+        <h1>Building Africa's Foremost Network of <span class="hl-ink">Climate Leaders</span></h1>
         <p>
             The LeadGreen Fellowship exists to accelerate homegrown African climate solutions by investing in the agency of youth and the ingenuity of grassroots innovators across the continent.
         </p>
@@ -473,7 +476,7 @@
         <!-- Cohort V Call to Action -->
         <section class="about-cta-band" aria-label="Cohort V Applications">
             <div>
-                <h2>Ready to Lead Measurable Local Climate Action?</h2>
+                <h2>Ready to Lead Measurable <span class="hl-ink">Local Climate Action</span>?</h2>
                 <p>Cohort V applications are now open for young Africans aged 30 and under — 12 weeks of 100% free online training and a collaborative community mission.</p>
             </div>
             <a href="/apply" class="about-cta-btn">Apply for Cohort V <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>

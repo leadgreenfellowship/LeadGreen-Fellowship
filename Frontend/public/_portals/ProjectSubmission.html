@@ -61,8 +61,8 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
     <!-- Unified LeadGreen Design System + Emil Design Engineering Craft -->
-    <link rel="stylesheet" href="design-system.css?v=20261221v3">
-    <link rel="stylesheet" href="emil-craft.css?v=20261221">
+    <link rel="stylesheet" href="design-system.css?v=20261221v4">
+    <link rel="stylesheet" href="emil-craft.css?v=20261221v2">
     <script src="portal-nav.js?v=20261120" defer></script>
 
     <!-- Early global delegators to prevent ReferenceError before async module loads -->
@@ -187,12 +187,16 @@
 
         .portal-hero-title {
             font-family: var(--font-display, 'Plus Jakarta Sans', 'Inter', sans-serif);
-            font-size: clamp(30px, 3.8vw, 44px);
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            line-height: 1.2;
+            font-size: clamp(30px, 4.4vw, 52px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.06;
             margin-bottom: 14px;
             color: #ffffff;
+        }
+
+        .portal-hero-title span {
+            color: var(--brand-lime);
         }
 
         .portal-hero-desc {
@@ -317,7 +321,9 @@
 
         .card-title {
             font-size: 24px;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
             margin-bottom: 6px;
         }
 
@@ -660,7 +666,9 @@
 
         .verify-card h2 {
             font-size: 26px;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
             margin-bottom: 10px;
         }
 
@@ -729,7 +737,9 @@
 
         .success-card h2 {
             font-size: 28px;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
             margin-bottom: 12px;
             color: var(--primary);
         }
@@ -985,7 +995,7 @@
     <!-- ── Hero Banner ── -->
     <section class="portal-hero">
         <div class="portal-hero-content">
-            <h1 class="portal-hero-title">Fellowship Project Submission</h1>
+            <h1 class="portal-hero-title">Fellowship <span>Project Submission</span></h1>
             <p class="portal-hero-desc">Document and submit your community climate action project. Share your measurable
                 impact, execution details, and photo evidence with the LeadGreen Fellowship Committee.</p>
         </div>

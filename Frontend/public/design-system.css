@@ -114,6 +114,11 @@
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --font-script: 'AwesomeScript', cursive;
 
+    /* Field Ledger heading scale (mirrors homepage typography) */
+    --heading-weight: 800;
+    --heading-leading: 1.1;
+    --heading-tracking: -0.035em;
+
     /* Typographic Scale */
     --size-display: clamp(32px, 3.8vw, 48px);
     --size-heading: clamp(22px, 2.5vw, 28px);
@@ -180,6 +185,28 @@ body.lg-theme, body {
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+}
+
+/* Field Ledger heading system — shared heading typography across portals */
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: var(--heading-weight);
+    letter-spacing: var(--heading-tracking);
+    line-height: var(--heading-leading);
+    text-wrap: balance;
+}
+
+/* Lime ink accent — for headings on deep-forest / dark surfaces */
+.hl-ink {
+    color: var(--brand-lime);
+}
+
+/* Lime highlighter mark — for headings on light surfaces */
+.hl-mark {
+    background-image: linear-gradient(180deg, transparent 62%, var(--brand-lime) 62%, var(--brand-lime) 94%, transparent 94%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-inline: 0.04em;
 }
 
 /* ==========================================================================
@@ -277,9 +304,10 @@ body.lg-theme, body {
 .panel-heading {
     font-family: var(--font-display);
     font-size: var(--size-heading);
-    font-weight: 700;
+    font-weight: 800;
     color: var(--ink);
-    line-height: 1.25;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
     margin-bottom: 12px;
 }
 
@@ -311,10 +339,11 @@ body.lg-theme, body {
 .lg-card-header .lg-header-title {
     font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     margin-bottom: 6px;
     color: #FFFFFF;
-    line-height: 1.25;
+    line-height: 1.12;
 }
 
 .lg-card-header p,
@@ -947,12 +976,13 @@ html, body {
 }
 
 .footer-brand-title {
-    font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', sans-serif);
+    font-family: var(--font-display);
     font-size: 26px;
     font-weight: 800;
     color: #D5FF7B;
+    line-height: 1.1;
     margin-bottom: 10px;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
 }
 
 .footer-brand-tagline {
@@ -978,11 +1008,13 @@ html, body {
 }
 
 .footer-nav-heading {
-    font-size: 16px;
+    font-family: var(--font-display);
+    font-size: 15px;
     font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 22px;
-    letter-spacing: 0.5px;
+    color: #F7F9F8;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    letter-spacing: 0.02em;
 }
 
 .footer-nav-links {

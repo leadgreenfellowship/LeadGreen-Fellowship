@@ -162,22 +162,220 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="global.css?v=20261221v3">
     <style>
-        /* Hero Section — Full-Viewport 6×3 Alumni Mosaic + Atmospheric Dark-Forest Scrim */
+        /* ==========================================================================
+           LEADGREEN FELLOWSHIP — HOMEPAGE LAYOUT REDESIGN
+           "Field Ledger" — editorial 12-column system, hairline rules, ledger rows.
+           Tokens preserved: Deep Forest & Electric Lime v1.0 (DESIGN.md).
+           Craft: /impeccable v4.13.16 (craft-floor) + /emil-design-eng motion.
+           Layout only — every sentence of copy is unchanged.
+           ========================================================================== */
+
         :root {
+            --forest: #012722;
+            --lime: #D5FF7B;
+            --lime-hover: #E2FF9E;
+            --void: #001714;
+            --surface-dark: #05332D;
+            --line-dark: #0F4A42;
+            --canvas: #F7F9F8;
+            --ink-2: #4E615E;
+            --muted-dark: #A3B8B4;
+            --line: #DDE3E0;
+            --pad: clamp(20px, 4.4vw, 64px);
+            --maxw: 1320px;
             --hero-offset: 67px;
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+            --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
         }
+
+        html {
+            scroll-padding-top: calc(var(--hero-offset) + 16px);
+        }
+
+        /* ---------- Layout primitives ---------- */
+
+        .wrap {
+            width: 100%;
+            max-width: var(--maxw);
+            margin-inline: auto;
+            padding-left: var(--pad);
+            padding-right: var(--pad);
+        }
+
+        .g12 {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            column-gap: clamp(16px, 1.9vw, 28px);
+            row-gap: clamp(24px, 3vw, 40px);
+        }
+
+        .section {
+            padding-top: clamp(72px, 8.5vw, 124px);
+            padding-bottom: clamp(72px, 8.5vw, 124px);
+        }
+
+        /* ---------- Type scale ---------- */
+
+        .sec-title {
+            font-size: clamp(28px, 3.6vw, 50px);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+            color: var(--forest);
+            text-wrap: balance;
+            margin: 0;
+        }
+
+        .sec-desc {
+            font-size: 16px;
+            line-height: 1.68;
+            color: var(--ink-2);
+            max-width: 46ch;
+            margin: 0;
+            text-wrap: pretty;
+        }
+
+        .sec-head {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+            column-gap: clamp(24px, 4vw, 72px);
+            align-items: end;
+            margin-bottom: clamp(36px, 4.5vw, 64px);
+        }
+
+        .is-dark .sec-title {
+            color: #F7F9F8;
+        }
+
+        .is-dark .sec-desc {
+            color: var(--muted-dark);
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ---------- Buttons ---------- */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 0 22px;
+            border-radius: 9999px;
+            border: 1px solid transparent;
+            font-size: 14.5px;
+            font-weight: 700;
+            letter-spacing: 0.005em;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color var(--dur-ui, 180ms) ease,
+                border-color var(--dur-ui, 180ms) ease,
+                color var(--dur-ui, 180ms) ease,
+                transform var(--dur-press, 140ms) var(--ease-out);
+        }
+
+        .btn i {
+            font-size: 12px;
+            transition: transform var(--dur-ui, 180ms) var(--ease-out);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-lime {
+            background-color: var(--lime);
+            color: var(--forest);
+        }
+
+        .btn-forest {
+            background-color: var(--forest);
+            color: var(--lime);
+        }
+
+        .btn-ghost-light {
+            background-color: transparent;
+            color: #F7F9F8;
+            border-color: rgba(247, 249, 248, 0.4);
+        }
+
+        .btn-outline-forest {
+            background-color: transparent;
+            color: var(--forest);
+            border-color: rgba(1, 39, 34, 0.32);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-lime:hover {
+                background-color: var(--lime-hover);
+            }
+
+            .btn-forest:hover {
+                background-color: var(--surface-dark);
+            }
+
+            .btn-ghost-light:hover {
+                background-color: rgba(247, 249, 248, 0.1);
+                border-color: #F7F9F8;
+            }
+
+            .btn-outline-forest:hover {
+                background-color: rgba(1, 39, 34, 0.07);
+                border-color: var(--forest);
+            }
+
+            .btn:hover i {
+                transform: translateX(3px);
+            }
+        }
+
+        .link-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--forest);
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--forest);
+            transition: gap var(--dur-ui, 180ms) var(--ease-out), opacity var(--dur-ui, 180ms) ease;
+        }
+
+        .link-arrow i {
+            font-size: 11px;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .link-arrow:hover {
+                gap: 12px;
+            }
+        }
+
+        /* ==========================================================================
+           1. HERO — full-bleed alumni mosaic, title block anchored to the base
+           ========================================================================== */
 
         .hero {
             position: relative;
             width: 100%;
             height: calc(100svh - var(--hero-offset));
-            min-height: 540px;
-            background-color: #012722;
-            padding-bottom: 16px;
-            box-sizing: border-box;
+            min-height: 620px;
+            background-color: var(--forest);
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            isolation: isolate;
         }
 
         .hero-mosaic {
@@ -192,19 +390,6 @@
             height: 100%;
             background-color: #FFFFFF;
             box-sizing: border-box;
-        }
-
-        /* Seamless bottom edge melt so Row 3 dissolves invisibly into the Dark Forest base */
-        .hero-mosaic::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -1px;
-            height: clamp(84px, 14%, 150px);
-            background: linear-gradient(180deg, rgba(1, 39, 34, 0) 0%, rgba(1, 39, 34, 0.78) 68%, #012722 100%);
-            pointer-events: none;
-            z-index: 2;
         }
 
         .hero-tile {
@@ -231,32 +416,30 @@
         }
 
         .hero-block-forest {
-            background-color: #012722;
+            background-color: var(--forest);
             color: #FFFFFF;
         }
 
         .hero-block-kanoko {
-            background-color: #F7F9F8;
-            color: #012722;
+            background-color: var(--canvas);
+            color: var(--forest);
         }
 
         .hero-block-dartmouth {
-            background-color: #05332D;
+            background-color: var(--surface-dark);
             color: #FFFFFF;
         }
 
-        .hero-block-kicker {
+        .hero-block-label {
             font-family: 'JetBrains Mono', monospace;
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.1em;
+            font-weight: 500;
+            letter-spacing: 0.09em;
             text-transform: uppercase;
-            color: #D5FF7B;
+            color: var(--lime);
         }
 
         .hero-block-heading {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: clamp(18px, 1.65vw, 25px);
             font-weight: 700;
             line-height: 1.1;
@@ -266,7 +449,6 @@
         }
 
         .hero-block-fact {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: clamp(13px, 1vw, 15px);
             font-weight: 500;
             line-height: 1.4;
@@ -274,70 +456,1240 @@
             margin: 0;
         }
 
-        /* Cinematic Dark-Forest Atmospheric Scrim */
+        /* Scrim: keeps the faces readable up top, builds a solid base for the title */
         .hero-scrim {
             position: absolute;
             inset: 0;
             z-index: 2;
             pointer-events: none;
             background:
-                radial-gradient(ellipse 68% 42% at 50% 50%, rgba(1, 39, 34, 0.44) 0%, rgba(1, 39, 34, 0) 100%),
+                radial-gradient(120% 72% at 8% 102%, rgba(1, 39, 34, 0.92) 0%, rgba(1, 39, 34, 0) 62%),
                 linear-gradient(180deg,
-                    rgba(1, 39, 34, 0.36) 0%,
-                    rgba(1, 39, 34, 0.46) 44%,
-                    rgba(1, 39, 34, 0.72) 72%,
-                    rgba(1, 39, 34, 0.94) 90%,
-                    #012722 100%);
+                    rgba(1, 39, 34, 0.32) 0%,
+                    rgba(1, 39, 34, 0.14) 20%,
+                    rgba(1, 39, 34, 0.42) 42%,
+                    rgba(1, 39, 34, 0.8) 57%,
+                    rgba(1, 39, 34, 0.94) 69%,
+                    var(--forest) 86%);
         }
 
-        /* Centered Typographic Hero Headline Overlay */
         .hero-overlay {
             position: absolute;
             left: 0;
             right: 0;
-            top: 54%;
-            transform: translateY(-50%);
+            bottom: 0;
             z-index: 3;
-            padding: 0 clamp(20px, 5vw, 64px);
-            text-align: center;
-            box-sizing: border-box;
+            padding-bottom: clamp(24px, 3.6vw, 44px);
         }
 
         .hero-headline {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(30px, 3.85vw, 56px);
+            font-size: clamp(30px, 4.2vw, 58px);
             font-weight: 800;
             color: #FFFFFF;
-            line-height: 1.16;
-            letter-spacing: -0.025em;
-            max-width: 980px;
-            margin: 0 auto;
-            text-align: center;
-            text-shadow: 0 4px 28px rgba(0, 23, 20, 0.68), 0 1px 6px rgba(0, 23, 20, 0.48);
+            line-height: 1.06;
+            letter-spacing: -0.035em;
+            margin: 0 0 clamp(20px, 2.6vw, 32px);
+            text-wrap: balance;
+            text-shadow: 0 6px 34px rgba(0, 23, 20, 0.55), 0 1px 4px rgba(0, 23, 20, 0.4);
         }
 
         .hero-highlight {
-            color: #D5FF7B;
+            color: var(--lime);
         }
 
-        /* Responsive Layout Overrides */
-        @media (max-width: 1120px) {
-            .hero-headline {
-                font-size: clamp(28px, 3.8vw, 44px);
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: clamp(22px, 3vw, 34px);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(247, 249, 248, 0.18);
+            color: var(--muted-dark);
+        }
+
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-meta span + span::before {
+            content: '';
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background-color: rgba(247, 249, 248, 0.45);
+        }
+
+        /* One authored entrance — headline, actions, ledger line */
+        @keyframes heroRise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        @media (max-width: 992px) {
-            :root {
-                --hero-offset: 65px;
+        .hero-headline,
+        .hero-actions,
+        .hero-meta {
+            animation: heroRise 560ms var(--ease-out) both;
+        }
+
+        .hero-actions {
+            animation-delay: 90ms;
+        }
+
+        .hero-meta {
+            animation-delay: 170ms;
+        }
+
+        /* ==========================================================================
+           2. INTRODUCTION — statement left, positioning note right
+           ========================================================================== */
+
+        .intro-section {
+            background-color: var(--canvas);
+        }
+
+        .intro-title {
+            grid-column: 1 / span 8;
+        }
+
+        .intro-title h2 {
+            font-size: clamp(32px, 4.4vw, 62px);
+            font-weight: 800;
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+            color: var(--forest);
+            margin: 0;
+            text-wrap: balance;
+        }
+
+        .intro-title h2 span {
+            color: var(--forest);
+            background-image: linear-gradient(180deg, transparent 62%, var(--lime) 62%, var(--lime) 94%, transparent 94%);
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+            padding-inline: 0.04em;
+        }
+
+        .intro-copy {
+            grid-column: 1 / span 6;
+            padding-top: clamp(8px, 1vw, 16px);
+        }
+
+        .intro-copy p {
+            font-size: 16.5px;
+            line-height: 1.72;
+            color: var(--ink-2);
+            margin: 0 0 18px;
+            max-width: 62ch;
+            text-wrap: pretty;
+        }
+
+        .intro-copy p:last-of-type {
+            margin-bottom: 26px;
+        }
+
+        .intro-aside {
+            grid-column: 9 / span 4;
+            padding-top: 18px;
+            border-top: 1px solid var(--forest);
+        }
+
+        .intro-stat {
+            font-size: clamp(18px, 1.55vw, 22px);
+            font-weight: 600;
+            line-height: 1.38;
+            letter-spacing: -0.02em;
+            color: var(--forest);
+            margin: 0 0 20px;
+            text-wrap: pretty;
+        }
+
+        .intro-note {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            margin: 0;
+        }
+
+        /* Focus rings must flip to Electric Lime on every dark surface */
+        .hero :focus-visible,
+        .impact-section :focus-visible {
+            outline-color: var(--lime);
+        }
+
+        /* ==========================================================================
+           3. IMPACT — continental ledger on Deep Forest
+           ========================================================================== */
+
+        .impact-section {
+            background-color: var(--forest);
+        }
+
+        .ledger {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            border-top: 1px solid var(--line-dark);
+        }
+
+        .ledger-item {
+            padding: clamp(26px, 3.2vw, 42px) clamp(14px, 2vw, 30px) 0 0;
+        }
+
+        .ledger-item + .ledger-item {
+            border-left: 1px solid var(--line-dark);
+            padding-left: clamp(16px, 2.2vw, 34px);
+        }
+
+        .ledger-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(38px, 5.4vw, 78px);
+            font-weight: 600;
+            line-height: 0.92;
+            letter-spacing: -0.05em;
+            color: var(--lime);
+            font-variant-numeric: tabular-nums;
+            display: block;
+        }
+
+        .ledger-label {
+            display: block;
+            margin-top: 14px;
+            font-size: 14.5px;
+            line-height: 1.45;
+            font-weight: 500;
+            color: #F7F9F8;
+            max-width: 15ch;
+        }
+
+        /* ==========================================================================
+           4. EXPERIENCE — sticky premise + 12-week rail
+           ========================================================================== */
+
+        .experience-section {
+            background-color: #FFFFFF;
+        }
+
+        .exp-aside {
+            grid-column: 1 / span 4;
+            align-self: start;
+            position: sticky;
+            top: calc(var(--hero-offset) + 40px);
+        }
+
+        .exp-aside h2 {
+            font-size: clamp(28px, 2.9vw, 40px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.035em;
+            color: var(--forest);
+            margin: 0 0 20px;
+            text-wrap: balance;
+        }
+
+        .exp-aside p {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: var(--ink-2);
+            margin: 0;
+            max-width: 42ch;
+            text-wrap: pretty;
+        }
+
+        .exp-rail {
+            grid-column: 6 / span 7;
+            list-style: none;
+            margin: 0;
+            padding: 0 0 0 30px;
+            position: relative;
+        }
+
+        .exp-rail::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: calc(clamp(24px, 2.6vw, 32px) + 3.5px);
+            bottom: calc(clamp(22px, 2.4vw, 30px) + 3.5px);
+            width: 1px;
+            background-color: var(--line);
+        }
+
+        .exp-row {
+            position: relative;
+            padding-top: clamp(22px, 2.4vw, 30px);
+            padding-bottom: clamp(22px, 2.4vw, 30px);
+        }
+
+        .exp-row + .exp-row {
+            border-top: 1px solid var(--line);
+        }
+
+        .exp-row::before {
+            content: '';
+            position: absolute;
+            left: -33.5px;
+            top: clamp(24px, 2.6vw, 32px);
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--forest);
+            box-shadow: 0 0 0 4px #FFFFFF;
+        }
+
+        .exp-weeks {
+            display: block;
+            color: var(--ink-2);
+            margin-bottom: 8px;
+        }
+
+        .exp-title {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: var(--forest);
+            margin: 0 0 8px;
+        }
+
+        .exp-text {
+            font-size: 15px;
+            line-height: 1.68;
+            color: var(--ink-2);
+            margin: 0;
+            max-width: 66ch;
+            text-wrap: pretty;
+        }
+
+        /* ==========================================================================
+           5. VOICES — editorial spread, portrait + pull quote
+           ========================================================================== */
+
+        .voices-section {
+            background-color: var(--canvas);
+        }
+
+        .voices-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding-bottom: clamp(24px, 3vw, 36px);
+            border-bottom: 1px solid var(--line);
+            margin-bottom: clamp(32px, 4vw, 52px);
+        }
+
+        .slideshow {
+            position: relative;
+        }
+
+        .mySlides {
+            display: none;
+        }
+
+        .mySlides.active-slide {
+            display: block;
+            animation: slideIn 340ms var(--ease-out) both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+                filter: blur(3px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .voice {
+            display: grid;
+            grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+            column-gap: clamp(24px, 4vw, 64px);
+            row-gap: 28px;
+            align-items: start;
+        }
+
+        .voice-portrait {
+            margin: 0;
+        }
+
+        .testimo-image {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background-size: cover;
+            background-position: top center;
+            background-repeat: no-repeat;
+            background-color: #E7EBE9;
+        }
+
+        .testimo-caption {
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            margin-top: 14px;
+        }
+
+        .testimo-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--forest);
+            letter-spacing: -0.01em;
+        }
+
+        .testimo-details {
+            margin-top: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+        }
+
+        .voice-quote {
+            margin: 0;
+        }
+
+        .quote-icon {
+            color: var(--forest);
+            font-size: 22px;
+            margin-bottom: 18px;
+            opacity: 0.85;
+        }
+
+        .quote-text {
+            font-size: clamp(20px, 2.15vw, 30px);
+            font-weight: 600;
+            line-height: 1.34;
+            letter-spacing: -0.025em;
+            color: var(--forest);
+            margin-bottom: clamp(20px, 2.4vw, 30px);
+            text-wrap: pretty;
+        }
+
+        .testimo-body p {
+            font-size: 15.5px;
+            line-height: 1.72;
+            color: var(--ink-2);
+            margin: 0;
+            max-width: 62ch;
+            padding-top: clamp(18px, 2vw, 24px);
+            border-top: 1px solid var(--line);
+            text-wrap: pretty;
+        }
+
+        .dot-container {
+            display: flex;
+            gap: 8px;
+            margin-top: clamp(28px, 3.4vw, 44px);
+        }
+
+        .dot {
+            display: block;
+            width: 34px;
+            height: 34px;
+            padding: 16px 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .dot::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 16px;
+            height: 2px;
+            background-color: rgba(1, 39, 34, 0.22);
+            transition: background-color var(--dur-ui, 180ms) ease, transform var(--dur-ui, 180ms) var(--ease-out);
+            transform-origin: left center;
+        }
+
+        .dot.active-dot::after {
+            background-color: var(--forest);
+            transform: scaleY(2);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .dot:hover::after {
+                background-color: rgba(1, 39, 34, 0.55);
+            }
+        }
+
+        /* ==========================================================================
+           6. IN ACTION — asymmetric video pair
+           ========================================================================== */
+
+        .action-section {
+            background-color: #FFFFFF;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+            column-gap: clamp(20px, 3vw, 44px);
+            align-items: start;
+        }
+
+        .action-grid .action-card:last-child {
+            margin-top: clamp(32px, 6vw, 88px);
+        }
+
+        .fellows-video-card {
+            cursor: pointer;
+            outline-offset: 4px;
+        }
+
+        .fellows-video-frame-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background-color: var(--forest);
+        }
+
+        .fellows-video-frame-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 420ms var(--ease-out), filter 420ms var(--ease-out);
+        }
+
+        .fellows-video-frame-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .fellows-video-card:hover .fellows-video-frame-wrap img {
+                transform: scale(1.03);
+                filter: saturate(1.06);
+            }
+
+            .fellows-video-card:hover .fellows-play-btn {
+                transform: scale(1.07);
+                background-color: var(--lime-hover);
+            }
+        }
+
+        .fellows-video-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(180deg, rgba(1, 39, 34, 0.08) 0%, rgba(1, 39, 34, 0.34) 100%);
+        }
+
+        .fellows-play-btn {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background-color: var(--lime);
+            display: grid;
+            place-items: center;
+            transition: transform 200ms var(--ease-out), background-color 200ms ease;
+        }
+
+        .fellows-play-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--forest);
+            margin-left: 3px;
+        }
+
+        .action-grid .action-card:last-child .fellows-play-btn {
+            width: 50px;
+            height: 50px;
+        }
+
+        .fellows-video-caption {
+            padding-top: 16px;
+            margin-top: 16px;
+            border-top: 1px solid var(--line);
+        }
+
+        .fellows-video-caption p {
+            font-size: 15px;
+            line-height: 1.62;
+            color: var(--ink-2);
+            margin: 0;
+            max-width: 54ch;
+            text-wrap: pretty;
+        }
+
+        /* 6b. Conversion band — the one high-energy surface */
+        .cta-band {
+            background-color: var(--lime);
+            color: var(--forest);
+        }
+
+        .cta-band-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: clamp(24px, 4vw, 56px);
+            padding-top: clamp(34px, 4.4vw, 54px);
+            padding-bottom: clamp(34px, 4.4vw, 54px);
+        }
+
+        .cta-band h3 {
+            font-size: clamp(23px, 2.6vw, 34px);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            margin: 0 0 8px;
+        }
+
+        .cta-band p {
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: rgba(1, 39, 34, 0.84);
+            margin: 0;
+        }
+
+        .cta-band-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cta-band .btn-outline-forest {
+            border-color: rgba(1, 39, 34, 0.42);
+        }
+
+        /* ==========================================================================
+           7. QUALIFY — sticky premise + hairline accordion
+           ========================================================================== */
+
+        .qualify-section {
+            background-color: var(--canvas);
+        }
+
+        .qualify-aside {
+            grid-column: 1 / span 4;
+            align-self: start;
+            position: sticky;
+            top: calc(var(--hero-offset) + 40px);
+        }
+
+        .qualify-aside h2 {
+            font-size: clamp(28px, 2.9vw, 40px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.035em;
+            color: var(--forest);
+            margin: 0 0 18px;
+            text-wrap: balance;
+        }
+
+        .qualify-aside p {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: var(--ink-2);
+            margin: 0;
+            max-width: 40ch;
+            text-wrap: pretty;
+        }
+
+        .faq-accordion {
+            grid-column: 6 / span 7;
+        }
+
+        .faq-item {
+            border-top: 1px solid var(--line);
+        }
+
+        .faq-item:last-child {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: clamp(18px, 2vw, 24px) 0;
+            background: none;
+            border: 0;
+            text-align: left;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: var(--forest);
+            cursor: pointer;
+            transition: color var(--dur-ui, 180ms) ease;
+        }
+
+        .faq-icon {
+            font-size: 13px;
+            color: var(--forest);
+            flex: 0 0 auto;
+            transition: transform 220ms var(--ease-out), color var(--dur-ui, 180ms) ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .faq-question:hover {
+                color: #000000;
+            }
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 280ms var(--ease-out);
+        }
+
+        .faq-answer-inner {
+            padding-bottom: clamp(20px, 2.2vw, 26px);
+        }
+
+        .faq-answer-inner p {
+            font-size: 15.5px;
+            line-height: 1.72;
+            color: var(--ink-2);
+            margin: 0;
+            max-width: 64ch;
+            text-wrap: pretty;
+        }
+
+        /* ==========================================================================
+           8. COHORTS — dark intake ledger
+           ========================================================================== */
+
+        .cohorts-section {
+            background-color: var(--forest);
+        }
+
+        .cohorts-intro {
+            grid-column: 1 / span 5;
+            align-self: start;
+        }
+
+        .cohorts-intro h2 {
+            font-size: clamp(30px, 3.5vw, 48px);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            color: #F7F9F8;
+            margin: 0 0 20px;
+            text-wrap: balance;
+        }
+
+        .cohorts-intro h2 span {
+            color: var(--lime);
+        }
+
+        .cohorts-intro p {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: var(--muted-dark);
+            margin: 0 0 30px;
+            max-width: 44ch;
+            text-wrap: pretty;
+        }
+
+        .cohort-ledger {
+            grid-column: 7 / span 6;
+            align-self: start;
+            border-top: 1px solid var(--line-dark);
+        }
+
+        .cohort-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 20px;
+            padding-top: clamp(18px, 2.1vw, 26px);
+            padding-bottom: clamp(18px, 2.1vw, 26px);
+            border-bottom: 1px solid var(--line-dark);
+        }
+
+        .cohort-name {
+            display: block;
+            font-size: 17.5px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: #F7F9F8;
+            margin-bottom: 6px;
+        }
+
+        .cohort-dates {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--muted-dark);
+            line-height: 1.55;
+        }
+
+        .cohort-status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--muted-dark);
+            white-space: nowrap;
+        }
+
+        .cohort-row.is-open .cohort-name {
+            color: var(--lime);
+        }
+
+        .cohort-apply {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 0 16px;
+            border-radius: 9999px;
+            background-color: var(--lime);
+            color: var(--forest);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color var(--dur-ui, 180ms) ease, transform var(--dur-press, 140ms) var(--ease-out);
+        }
+
+        .cohort-apply:active {
+            transform: scale(0.97);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .cohort-apply:hover {
+                background-color: var(--lime-hover);
+            }
+        }
+
+        /* ==========================================================================
+           9. NEWSLETTER — split intake form
+           ========================================================================== */
+
+        .newsletter-section {
+            background-color: #FFFFFF;
+        }
+
+        .nl-intro {
+            grid-column: 1 / span 4;
+            align-self: start;
+        }
+
+        .nl-intro h2 {
+            font-size: clamp(26px, 2.8vw, 38px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.035em;
+            color: var(--forest);
+            margin: 0 0 16px;
+            text-wrap: balance;
+        }
+
+        .nl-intro p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--ink-2);
+            margin: 0;
+            max-width: 38ch;
+            text-wrap: pretty;
+        }
+
+        .nl-form-col {
+            grid-column: 6 / span 7;
+        }
+
+        .newsletter-form {
+            display: block;
+        }
+
+        .newsletter-field-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 16px;
+        }
+
+        .newsletter-field {
+            margin-bottom: 18px;
+        }
+
+        .newsletter-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            margin-bottom: 8px;
+        }
+
+        .newsletter-field input[type="text"],
+        .newsletter-field input[type="email"] {
+            width: 100%;
+            height: 50px;
+            padding: 0 16px;
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--forest);
+            background-color: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            transition: border-color var(--dur-ui, 180ms) ease, background-color var(--dur-ui, 180ms) ease;
+        }
+
+        .newsletter-field input::placeholder {
+            color: #4E615E;
+            opacity: 1;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .newsletter-field input[type="text"]:hover,
+            .newsletter-field input[type="email"]:hover {
+                border-color: #B9C4C1;
+            }
+        }
+
+        .newsletter-field input[type="text"]:focus,
+        .newsletter-field input[type="email"]:focus {
+            outline: 2px solid var(--forest);
+            outline-offset: 1px;
+            border-color: var(--forest);
+        }
+
+        .nl-privacy-block {
+            padding-top: 4px;
+        }
+
+        .nl-privacy-note {
+            font-size: 13.5px;
+            line-height: 1.62;
+            color: var(--ink-2);
+            margin: 0 0 12px;
+            max-width: 62ch;
+        }
+
+        .nl-privacy-link {
+            color: var(--forest);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 600;
+        }
+
+        .nl-checkbox-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .nl-checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--forest);
+            cursor: pointer;
+            min-height: 44px;
+        }
+
+        .nl-checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--forest);
+            cursor: pointer;
+        }
+
+        .nl-error-text {
+            display: none;
+            font-size: 13px;
+            font-weight: 500;
+            color: #B42318;
+            margin-top: 6px;
+        }
+
+        .newsletter-field.has-error .nl-error-text {
+            display: block;
+        }
+
+        .newsletter-field.has-error input[type="text"],
+        .newsletter-field.has-error input[type="email"] {
+            border-color: #B42318;
+        }
+
+        .newsletter-action {
+            margin-top: 8px;
+        }
+
+        .nl-submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 28px;
+            border: 0;
+            border-radius: 9999px;
+            background-color: var(--forest);
+            color: var(--lime);
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color var(--dur-ui, 180ms) ease, transform var(--dur-press, 140ms) var(--ease-out);
+        }
+
+        .nl-submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        .nl-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: progress;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .nl-submit-btn:hover:not(:disabled) {
+                background-color: var(--surface-dark);
+            }
+        }
+
+        .nl-feedback-msg {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--forest);
+        }
+
+        /* ==========================================================================
+           10. PRIVACY MODAL
+           ========================================================================== */
+
+        .nl-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background-color: rgba(1, 39, 34, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+        }
+
+        .nl-modal-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .nl-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            max-height: 84vh;
+            overflow-y: auto;
+            padding: clamp(24px, 3.4vw, 40px);
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 23, 20, 0.28);
+            transform: scale(0.96) translateY(8px);
+            opacity: 0;
+            transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out);
+        }
+
+        .nl-modal-backdrop.is-open .nl-modal-card {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .nl-modal-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--forest);
+            margin: 0 0 16px;
+        }
+
+        .nl-modal-card p {
+            font-size: 14.5px;
+            line-height: 1.68;
+            color: var(--ink-2);
+            margin: 0 0 14px;
+        }
+
+        .nl-modal-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 9999px;
+            background-color: var(--canvas);
+            color: var(--forest);
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color var(--dur-ui, 180ms) ease, transform var(--dur-press, 140ms) var(--ease-out);
+        }
+
+        .nl-modal-close-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .nl-modal-close-btn:hover {
+                background-color: #EAEFED;
+            }
+        }
+
+        .nl-modal-done-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 24px;
+            border: 0;
+            border-radius: 9999px;
+            background-color: var(--forest);
+            color: var(--lime);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color var(--dur-ui, 180ms) ease, transform var(--dur-press, 140ms) var(--ease-out);
+        }
+
+        .nl-modal-done-btn:active {
+            transform: scale(0.97);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .nl-modal-done-btn:hover {
+                background-color: var(--surface-dark);
+            }
+        }
+
+        /* ==========================================================================
+           RESPONSIVE
+           ========================================================================== */
+
+        @media (max-width: 1080px) {
+            .sec-head {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 18px;
+            }
+
+            .sec-desc {
+                max-width: 58ch;
+            }
+
+            .intro-title,
+            .intro-copy,
+            .intro-aside {
+                grid-column: 1 / span 12;
+            }
+
+            .intro-aside {
+                margin-top: 8px;
+            }
+
+            .exp-aside,
+            .qualify-aside,
+            .nl-intro {
+                grid-column: 1 / span 12;
+                position: static;
+            }
+
+            .exp-rail,
+            .faq-accordion,
+            .nl-form-col {
+                grid-column: 1 / span 12;
+            }
+
+            .cohorts-intro,
+            .cohort-ledger {
+                grid-column: 1 / span 12;
+            }
+
+            .cohorts-intro p {
+                max-width: 56ch;
+            }
+
+            .voice {
+                grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            }
+
+            .ledger {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                border-bottom: 1px solid var(--line-dark);
+            }
+
+            .ledger-item {
+                padding-bottom: clamp(24px, 3vw, 34px);
+            }
+
+            .ledger-item:nth-child(odd) {
+                padding-left: 0;
+                border-left: 0;
+            }
+
+            .ledger-item:nth-child(n + 3) {
+                border-top: 1px solid var(--line-dark);
             }
         }
 
         @media (max-width: 900px) {
+            :root {
+                --hero-offset: 65px;
+            }
+
             .hero {
-                height: calc(100svh - 65px);
-                min-height: 520px;
-                padding-bottom: 0;
+                height: calc(100svh - var(--hero-offset));
+                min-height: 560px;
             }
 
             .hero-mosaic {
@@ -355,9 +1707,10 @@
                 padding: 10px 12px;
             }
 
-            .hero-block-kicker {
-                font-size: 9.5px;
-                letter-spacing: 0.08em;
+            .hero-block-label {
+                font-size: 11px;
+                letter-spacing: 0.05em;
+                line-height: 1.3;
             }
 
             .hero-block-heading {
@@ -369,1396 +1722,123 @@
                 line-height: 1.32;
             }
 
-            .hero-scrim {
-                background: linear-gradient(180deg,
-                        rgba(1, 39, 34, 0.36) 0%,
-                        rgba(1, 39, 34, 0.48) 48%,
-                        rgba(1, 39, 34, 0.78) 72%,
-                        rgba(1, 39, 34, 0.96) 88%,
-                        #012722 100%);
-            }
-
-            .hero-overlay {
-                top: auto;
-                bottom: clamp(28px, 7vh, 56px);
-                transform: none;
-                padding: 0 20px;
-                text-align: center;
-            }
-
             .hero-headline {
-                font-size: clamp(24px, 6.2vw, 38px);
-                letter-spacing: -0.02em;
-                line-height: 1.18;
-                text-wrap: balance;
+                font-size: clamp(26px, 5.6vw, 40px);
+                letter-spacing: -0.03em;
             }
 
             .hero-br {
                 display: none;
             }
-        }
 
-        @media (max-width: 576px) {
-            .hero {
-                height: calc(100svh - 65px);
+            .hero-meta {
+                gap: 6px 14px;
+            }
+
+            .hero-meta span + span::before {
+                display: none;
+            }
+
+            .voice {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .voice-portrait {
+                max-width: 300px;
+            }
+
+            .action-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .action-grid .action-card:last-child {
+                margin-top: 32px;
+            }
+
+            .cta-band-inner {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 22px;
+            }
+
+            .cta-band-actions .btn {
+                flex: 1 1 auto;
             }
         }
 
-        @media (max-width: 400px) {
-            .hero-overlay {
-                padding: 0 16px;
-                bottom: 24px;
+        @media (max-width: 640px) {
+            .section {
+                padding-top: clamp(56px, 9vw, 72px);
+                padding-bottom: clamp(56px, 9vw, 72px);
             }
 
-            .hero-headline {
-                font-size: 22px;
-            }
-        }
-
-
-        /* ==========================================================================
-           BELOW-HERO REDESIGN — Deep Forest & Electric Lime v1.0
-           Engineered with /impeccable (craft-floor) + /emil-design-eng motion craft
-           ========================================================================== */
-        .section-heading-balance {
-            text-wrap: balance;
-        }
-
-        /* 1. INFO SECTION — Canvas Light Asymmetric Split (#F7F9F8) */
-        .info-section {
-            background-color: #F7F9F8;
-            padding: clamp(64px, 7vw, 96px) clamp(24px, 5vw, 64px);
-            display: flex;
-            justify-content: center;
-        }
-
-        .info-container {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            max-width: 1200px;
-            width: 100%;
-            gap: clamp(32px, 5vw, 64px);
-            align-items: center;
-        }
-
-        .info-headline {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(30px, 3.4vw, 44px);
-            font-weight: 800;
-            color: #012722;
-            line-height: 1.12;
-            letter-spacing: -0.03em;
-            margin-bottom: 20px;
-            text-wrap: balance;
-        }
-
-        .info-headline-green {
-            color: #05332D;
-        }
-
-        .info-text {
-            font-size: 16px;
-            line-height: 1.7;
-            color: #4E615E;
-            margin-bottom: 16px;
-            max-width: 62ch;
-            text-wrap: pretty;
-        }
-
-        .info-text:last-of-type {
-            margin-bottom: 24px;
-        }
-
-        .info-inline-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 15px;
-            font-weight: 700;
-            color: #012722;
-            text-decoration: none;
-            padding: 8px 0;
-            min-height: 44px;
-            transition: color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-        }
-
-        .info-inline-link i {
-            transition: transform var(--dur-ui) var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .info-inline-link:hover {
-                color: #05332D;
-            }
-            .info-inline-link:hover i {
-                transform: translateX(3px);
-            }
-        }
-
-        .info-inline-link:active {
-            transform: scale(0.97);
-        }
-
-        .info-right {
-            background-color: #012722;
-            border: 1px solid #0F4A42;
-            border-radius: 16px;
-            padding: 44px 36px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .info-accent-rule {
-            width: 48px;
-            height: 3px;
-            border-radius: 9999px;
-            background-color: #D5FF7B;
-        }
-
-        .info-stat {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(22px, 2.4vw, 28px);
-            font-weight: 700;
-            line-height: 1.32;
-            letter-spacing: -0.02em;
-            color: #F7F9F8;
-            text-wrap: balance;
-        }
-
-        .info-stat-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 20px;
-            padding-top: 20px;
-            border-top: 1px solid #0F4A42;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: #D5FF7B;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* 2. IMPACT SECTION — Pure White Verified Ledger (#FFFFFF) */
-        .impact-section {
-            background-color: #FFFFFF;
-            border-top: 1px solid #DDE3E0;
-            border-bottom: 1px solid #DDE3E0;
-            padding: clamp(64px, 7vw, 96px) clamp(24px, 5vw, 64px);
-            text-align: center;
-        }
-
-        .impact-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .impact-headline {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(30px, 3.4vw, 42px);
-            font-weight: 800;
-            color: #012722;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-            margin-bottom: 14px;
-            text-wrap: balance;
-        }
-
-        .impact-desc {
-            font-size: 16px;
-            line-height: 1.65;
-            color: #4E615E;
-            max-width: 68ch;
-            margin: 0 auto 48px;
-            text-wrap: pretty;
-        }
-
-        .impact-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .impact-card {
-            background-color: #F7F9F8;
-            border: 1px solid #DDE3E0;
-            border-radius: 16px;
-            padding: 32px 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-align: left;
-            transition: border-color var(--dur-ui) ease, transform 200ms var(--ease-out), box-shadow 220ms var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .impact-card:hover {
-                border-color: rgba(1, 39, 34, 0.32);
-                transform: translateY(-2px);
-                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-            }
-        }
-
-        .impact-icon-wrapper {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background-color: #FFFFFF;
-            border: 1px solid #DDE3E0;
-            color: #012722;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            margin-bottom: 24px;
-        }
-
-        .impact-number {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: clamp(32px, 3.2vw, 42px);
-            font-weight: 700;
-            color: #012722;
-            letter-spacing: -0.03em;
-            line-height: 1.05;
-            font-variant-numeric: tabular-nums;
-            margin-bottom: 8px;
-        }
-
-        .impact-label {
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #4E615E;
-            line-height: 1.4;
-        }
-
-        /* 3. EXPERIENCE SECTION — Deep Forest Architectural Band (#012722) */
-        .experience-section {
-            background-color: #012722;
-            color: #F7F9F8;
-            padding: clamp(68px, 8vw, 104px) clamp(24px, 5vw, 64px);
-        }
-
-        .experience-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .experience-header {
-            max-width: 760px;
-            margin-bottom: 48px;
-        }
-
-        .experience-headline {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(30px, 3.6vw, 44px);
-            font-weight: 800;
-            color: #F7F9F8;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
-            margin-bottom: 16px;
-            text-wrap: balance;
-        }
-
-        .experience-desc {
-            font-size: 16px;
-            line-height: 1.65;
-            color: rgba(247, 249, 248, 0.80);
-            max-width: 66ch;
-            text-wrap: pretty;
-        }
-
-        .experience-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-
-        .experience-card {
-            background-color: #05332D;
-            border: 1px solid #0F4A42;
-            border-radius: 16px;
-            padding: 32px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            transition: border-color var(--dur-ui) ease, transform 200ms var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .experience-card:hover {
-                border-color: rgba(213, 255, 123, 0.45);
-                transform: translateY(-2px);
-            }
-        }
-
-        .experience-phase {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            color: #D5FF7B;
-            font-variant-numeric: tabular-nums;
-            margin-top: auto;
-            padding-top: 14px;
-            border-top: 1px solid #0F4A42;
-        }
-
-        .experience-card-title {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: 21px;
-            font-weight: 700;
-            color: #F7F9F8;
-            letter-spacing: -0.02em;
-            line-height: 1.25;
-        }
-
-        .experience-card-text {
-            font-size: 15px;
-            line-height: 1.65;
-            color: rgba(247, 249, 248, 0.80);
-            text-wrap: pretty;
-        }
-
-        /* 4. TESTIMONIAL SECTION — Canvas Light Editorial Stage (#F7F9F8) */
-        .testimonial-section {
-            background-color: #F7F9F8;
-            padding: clamp(64px, 7vw, 96px) clamp(24px, 5vw, 64px);
-        }
-
-        .slideshow-container {
-            max-width: 1120px;
-            margin: 0 auto;
-        }
-
-        .testimonial-stage-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-
-        .testimonial-stage-title {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(28px, 3.2vw, 38px);
-            font-weight: 800;
-            color: #012722;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-        }
-
-        .mySlides {
-            display: none;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
-        }
-
-        .mySlides.active-slide {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @starting-style {
-            .mySlides.active-slide {
-                opacity: 0;
-                transform: translateY(4px);
-            }
-        }
-
-        .testimo-container {
-            background-color: #FFFFFF;
-            border: 1px solid #DDE3E0;
-            border-radius: 16px;
-            padding: 36px;
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 40px;
-            align-items: center;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
-        }
-
-        .testimo-left {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .testimo-image {
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            border-radius: 12px;
-            background-size: cover;
-            background-position: top center;
-            background-color: #EEF2F0;
-            border: 1px solid #DDE3E0;
-        }
-
-        .testimo-name {
-            font-size: 18px;
-            font-weight: 700;
-            color: #012722;
-            letter-spacing: -0.015em;
-            margin-bottom: 4px;
-        }
-
-        .testimo-details {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            font-weight: 500;
-            color: #4E615E;
-            line-height: 1.4;
-        }
-
-        .testimo-right {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .quote-icon {
-            color: #012722;
-            font-size: 24px;
-            margin-bottom: 12px;
-            opacity: 0.25;
-        }
-
-        .quote-text {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(20px, 2.2vw, 24px);
-            font-weight: 700;
-            color: #012722;
-            line-height: 1.38;
-            letter-spacing: -0.02em;
-            text-wrap: pretty;
-        }
-
-        .testimo-body p {
-            font-size: 15.5px;
-            line-height: 1.7;
-            color: #4E615E;
-            margin-bottom: 12px;
-            text-wrap: pretty;
-        }
-
-        .testimo-body p:last-child {
-            margin-bottom: 0;
-        }
-
-        .dot-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            margin-top: 28px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 9999px;
-            background-color: #C7D2CE;
-            cursor: pointer;
-            transition: width 220ms var(--ease-in-out), background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-            display: inline-block;
-        }
-
-        .dot.active-dot {
-            width: 30px;
-            background-color: #012722;
-        }
-
-        .dot:active {
-            transform: scale(0.92);
-        }
-
-        /* 5. FELLOWS IN ACTION VIDEO STAGE — Surface White (#FFFFFF) */
-        .fellows-video-section {
-            background-color: #FFFFFF;
-            border-top: 1px solid #DDE3E0;
-            padding: clamp(64px, 7vw, 96px) clamp(24px, 5vw, 64px);
-            text-align: center;
-        }
-
-        .fellows-video-inner {
-            max-width: 1120px;
-            margin: 0 auto;
-        }
-
-        .fellows-video-headline {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(30px, 3.4vw, 42px);
-            font-weight: 800;
-            color: #012722;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-            margin-bottom: 12px;
-            text-wrap: balance;
-        }
-
-        .fellows-video-desc {
-            font-size: 16px;
-            line-height: 1.65;
-            color: #4E615E;
-            max-width: 60ch;
-            margin: 0 auto 44px;
-            text-wrap: pretty;
-        }
-
-        .fellows-video-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
-            text-align: left;
-        }
-
-        .fellows-video-card {
-            background-color: #F7F9F8;
-            border: 1px solid #DDE3E0;
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: border-color var(--dur-ui) ease, transform 200ms var(--ease-out), box-shadow 220ms var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .fellows-video-card:not(.is-playing):hover {
-                border-color: rgba(1, 39, 34, 0.35);
-                transform: translateY(-2px);
-                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-            }
-            .fellows-video-card:not(.is-playing):hover .fellows-video-frame-wrap img {
-                transform: scale(1.03);
-            }
-            .fellows-video-card:not(.is-playing):hover .fellows-play-btn {
-                transform: scale(1.06);
-                background-color: #05332D;
-            }
-        }
-
-        .fellows-video-card:not(.is-playing):active {
-            transform: scale(0.985);
-        }
-
-        .fellows-video-card.is-playing {
-            cursor: default;
-        }
-
-        .fellows-video-frame-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background-color: #001714;
-            overflow: hidden;
-        }
-
-        .fellows-video-frame-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 280ms var(--ease-out);
-        }
-
-        .fellows-video-frame-wrap iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-
-        .fellows-video-play-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(1, 39, 34, 0.34);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color var(--dur-ui) ease;
-        }
-
-        .fellows-play-btn {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background-color: #012722;
-            border: 1.5px solid rgba(213, 255, 123, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 180ms var(--ease-out), background-color var(--dur-ui) ease;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-        }
-
-        .fellows-play-btn svg {
-            width: 26px;
-            height: 26px;
-            fill: #D5FF7B;
-            margin-left: 3px;
-        }
-
-        .fellows-video-caption {
-            padding: 20px 24px;
-        }
-
-        .fellows-video-caption p {
-            font-size: 15px;
-            line-height: 1.55;
-            color: #012722;
-            font-weight: 500;
-            text-wrap: pretty;
-        }
-
-        /* Mid-Page Conversion Bridge (Closes 6-section /apply CTA gap) */
-        .mid-cta-strip {
-            margin-top: 44px;
-            background-color: #F7F9F8;
-            border: 1px solid #DDE3E0;
-            border-radius: 16px;
-            padding: 28px 32px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-            text-align: left;
-        }
-
-        .mid-cta-copy h3 {
-            font-size: 20px;
-            font-weight: 700;
-            color: #012722;
-            letter-spacing: -0.02em;
-            margin-bottom: 4px;
-        }
-
-        .mid-cta-copy p {
-            font-size: 14.5px;
-            color: #4E615E;
-            line-height: 1.5;
-        }
-
-        .mid-cta-actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .btn-mid-primary {
-            background-color: #012722;
-            color: #D5FF7B;
-            text-decoration: none;
-            padding: 12px 22px;
-            min-height: 46px;
-            border-radius: 10px;
-            font-size: 14.5px;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .btn-mid-primary:hover {
-                background-color: #05332D;
-            }
-        }
-
-        .btn-mid-primary:active {
-            transform: scale(0.97);
-        }
-
-        .btn-mid-outline {
-            background-color: #FFFFFF;
-            color: #012722;
-            border: 1.5px solid #DDE3E0;
-            text-decoration: none;
-            padding: 12px 20px;
-            min-height: 46px;
-            border-radius: 10px;
-            font-size: 14.5px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: border-color var(--dur-ui) ease, background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .btn-mid-outline:hover {
-                border-color: #012722;
-                background-color: #EEF2F0;
-            }
-        }
-
-        .btn-mid-outline:active {
-            transform: scale(0.97);
-        }
-
-        /* 6. WHO IS THIS FOR / FAQ — Canvas Light Sticky Split (#F7F9F8) */
-        .who-section {
-            background-color: #F7F9F8;
-            border-top: 1px solid #DDE3E0;
-            padding: clamp(64px, 7vw, 96px) clamp(24px, 5vw, 64px);
-        }
-
-        .who-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: clamp(32px, 5vw, 64px);
-            align-items: start;
-        }
-
-        .who-content {
-            position: sticky;
-            top: 96px;
-        }
-
-        .who-headline {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(30px, 3.4vw, 42px);
-            font-weight: 800;
-            color: #012722;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
-            margin-bottom: 18px;
-            text-wrap: balance;
-        }
-
-        .who-body {
-            font-size: 16px;
-            line-height: 1.7;
-            color: #4E615E;
-            max-width: 48ch;
-            text-wrap: pretty;
-        }
-
-        .faq-accordion {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .faq-item {
-            background-color: #FFFFFF;
-            border: 1px solid #DDE3E0;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: border-color var(--dur-ui) ease;
-        }
-
-        .faq-item.active {
-            border-color: #012722;
-        }
-
-        .faq-question {
-            width: 100%;
-            min-height: 58px;
-            padding: 18px 22px;
-            background: transparent;
-            border: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            text-align: left;
-            font-family: inherit;
-            font-size: 16px;
-            font-weight: 700;
-            color: #012722;
-            cursor: pointer;
-            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .faq-question:hover {
-                background-color: #F7F9F8;
-            }
-        }
-
-        .faq-question:active {
-            transform: scale(0.99);
-        }
-
-        .faq-icon {
-            font-size: 14px;
-            color: #012722;
-            flex-shrink: 0;
-            transition: transform 200ms var(--ease-out);
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg);
-        }
-
-        /* Zero vertical padding on .faq-answer so scrollHeight JS animation stays exact */
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 240ms var(--ease-out);
-        }
-
-        .faq-answer-inner {
-            padding: 0 22px 20px;
-            font-size: 15px;
-            line-height: 1.65;
-            color: #4E615E;
-        }
-
-        /* 7. COHORTS CONVERSION BAND — Deep Forest (#012722, zero glow) */
-        .cohorts-section {
-            background-color: #012722;
-            color: #F7F9F8;
-            padding: clamp(68px, 8vw, 104px) clamp(24px, 5vw, 64px);
-            position: relative;
-        }
-
-        .cohorts-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 0.95fr 1.05fr;
-            gap: clamp(32px, 5vw, 64px);
-            align-items: center;
-        }
-
-        .cohorts-headline {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(30px, 3.6vw, 44px);
-            font-weight: 800;
-            color: #F7F9F8;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
-            margin-bottom: 16px;
-            text-wrap: balance;
-        }
-
-        .cohorts-headline span {
-            color: #D5FF7B;
-        }
-
-        .cohorts-subheadline {
-            font-size: 16px;
-            line-height: 1.65;
-            color: rgba(247, 249, 248, 0.80);
-            max-width: 48ch;
-            margin-bottom: 28px;
-            text-wrap: pretty;
-        }
-
-        .btn-cohorts-apply {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background-color: #D5FF7B;
-            color: #012722;
-            text-decoration: none;
-            padding: 14px 28px;
-            min-height: 50px;
-            border-radius: 9999px;
-            font-size: 14.5px;
-            font-weight: 800;
-            letter-spacing: 0.03em;
-            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .btn-cohorts-apply:hover {
-                background-color: #E2FF9E;
-            }
-        }
-
-        .btn-cohorts-apply:active {
-            transform: scale(0.97);
-        }
-
-        .cohort-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .cohort-card {
-            background-color: #05332D;
-            border: 1px solid #0F4A42;
-            border-radius: 16px;
-            padding: 24px 26px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            transition: border-color var(--dur-ui) ease;
-        }
-
-        .cohort-card.open {
-            border-color: #D5FF7B;
-        }
-
-        .cohort-card.closed {
-            opacity: 0.78;
-        }
-
-        .cohort-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #F7F9F8;
-            letter-spacing: -0.015em;
-            margin-bottom: 6px;
-        }
-
-        .cohort-dates {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12.5px;
-            font-weight: 500;
-            color: rgba(247, 249, 248, 0.78);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn-cohort-open {
-            background-color: #D5FF7B;
-            color: #012722;
-            text-decoration: none;
-            padding: 11px 20px;
-            min-height: 44px;
-            border-radius: 9999px;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.03em;
-            display: inline-flex;
-            align-items: center;
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .btn-cohort-open:hover {
-                background-color: #E2FF9E;
-            }
-        }
-
-        .btn-cohort-open:active {
-            transform: scale(0.97);
-        }
-
-        .cohort-status-text {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: rgba(247, 249, 248, 0.78);
-            background-color: #0F4A42;
-            padding: 6px 14px;
-            border-radius: 9999px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        /* 8. NEWSLETTER SECTION — Canvas Light + Elevated White Form Card (#F7F9F8) */
-        .newsletter-section {
-            position: relative;
-            background-color: #F7F9F8;
-            border-top: 1px solid #DDE3E0;
-            padding: clamp(64px, 7vw, 96px) clamp(24px, 5vw, 64px);
-            overflow: hidden;
-        }
-
-        .newsletter-waves {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            max-width: 100%;
-            height: 100%;
-            overflow: hidden;
-            pointer-events: none;
-            opacity: 0.45;
-            z-index: 0;
-        }
-
-        .newsletter-container {
-            position: relative;
-            z-index: 1;
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: clamp(32px, 5vw, 64px);
-            align-items: start;
-        }
-
-        .newsletter-headline {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: clamp(30px, 3.4vw, 42px);
-            font-weight: 800;
-            color: #012722;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
-            margin-bottom: 14px;
-            text-wrap: balance;
-        }
-
-        .newsletter-sub {
-            font-size: 15.5px;
-            line-height: 1.65;
-            color: #4E615E;
-            max-width: 44ch;
-        }
-
-        .newsletter-form-col {
-            background-color: #FFFFFF;
-            border: 1px solid #DDE3E0;
-            border-radius: 16px;
-            padding: 36px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
-        }
-
-        .newsletter-form {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .newsletter-field-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .newsletter-field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .newsletter-label {
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #012722;
-        }
-
-        .nl-required {
-            font-size: 12px;
-            font-weight: 500;
-            color: #4E615E;
-        }
-
-        .newsletter-field input[type="text"],
-        .newsletter-field input[type="email"] {
-            width: 100%;
-            min-height: 44px;
-            padding: 11px 14px;
-            background: #FFFFFF;
-            border: 1.5px solid #DDE3E0;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 16px;
-            color: #012722;
-            outline: none;
-            transition: border-color var(--dur-ui) ease;
-        }
-
-        .newsletter-field input[type="text"]:focus,
-        .newsletter-field input[type="email"]:focus {
-            border-color: #012722;
-            outline: 2px solid #012722;
-            outline-offset: 1px;
-        }
-
-        .newsletter-field.has-error input {
-            border-color: #DC2626 !important;
-            background-color: #FEF2F2;
-        }
-
-        .nl-error-text {
-            display: none;
-            color: #B91C1C;
-            font-size: 12.5px;
-            font-weight: 500;
-            line-height: 1.4;
-        }
-
-        .newsletter-field.has-error .nl-error-text {
-            display: block;
-        }
-
-        .nl-privacy-note {
-            font-size: 13.5px;
-            color: #4E615E;
-            line-height: 1.55;
-        }
-
-        .nl-privacy-link {
-            color: #012722;
-            font-weight: 700;
-            text-decoration: underline;
-            cursor: pointer;
-        }
-
-        .nl-checkbox-wrapper {
-            margin-top: 6px;
-        }
-
-        .nl-checkbox-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            color: #012722;
-            user-select: none;
-            min-height: 36px;
-        }
-
-        .nl-checkbox-label input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            accent-color: #012722;
-            cursor: pointer;
-        }
-
-        .nl-submit-btn {
-            background-color: #012722;
-            color: #D5FF7B;
-            border: none;
-            border-radius: 10px;
-            padding: 13px 28px;
-            min-height: 48px;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .nl-submit-btn:hover {
-                background-color: #05332D;
-            }
-        }
-
-        .nl-submit-btn:active:not(:disabled) {
-            transform: scale(0.97);
-        }
-
-        .nl-submit-btn:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .nl-feedback-msg {
-            padding: 14px 18px;
-            border-radius: 10px;
-            font-size: 14px;
-            line-height: 1.5;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .nl-feedback-msg.nl-success {
-            background-color: #ECFDF5;
-            border: 1px solid #A7F3D0;
-            color: #065F46;
-        }
-
-        .nl-feedback-msg.nl-error {
-            background-color: #FEF2F2;
-            border: 1px solid #FECACA;
-            color: #991B1B;
-        }
-
-        /* Privacy Policy Modal (Interruptible visibility + centered scale 0.96 -> 1) */
-        .nl-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(1, 39, 34, 0.56);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            z-index: 99999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 220ms var(--ease-out), visibility 220ms var(--ease-out);
-        }
-
-        .nl-modal-backdrop.is-open {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        .nl-modal-card {
-            background: #FFFFFF;
-            border: 1px solid #DDE3E0;
-            border-radius: 16px;
-            max-width: 560px;
-            width: 100%;
-            padding: 32px 28px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
-            position: relative;
-            max-height: 90vh;
-            overflow-y: auto;
-            transform-origin: center center;
-            transform: scale(0.96);
-            opacity: 0;
-            transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
-        }
-
-        .nl-modal-backdrop.is-open .nl-modal-card {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        .nl-modal-card h3 {
-            font-size: 22px;
-            font-weight: 800;
-            color: #012722;
-            margin-bottom: 12px;
-        }
-
-        .nl-modal-card p {
-            font-size: 14.5px;
-            color: #4E615E;
-            line-height: 1.65;
-            margin-bottom: 14px;
-        }
-
-        .nl-modal-close-btn {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 44px;
-            height: 44px;
-            border-radius: 8px;
-            background: none;
-            border: none;
-            font-size: 22px;
-            color: #4E615E;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .nl-modal-close-btn:hover {
-                background-color: #F7F9F8;
-                color: #012722;
-            }
-        }
-
-        .nl-modal-close-btn:active {
-            transform: scale(0.95);
-        }
-
-        .nl-modal-done-btn {
-            background-color: #012722;
-            color: #D5FF7B;
-            border: none;
-            padding: 11px 24px;
-            min-height: 44px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-            float: right;
-            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .nl-modal-done-btn:hover {
-                background-color: #05332D;
-            }
-        }
-
-        .nl-modal-done-btn:active {
-            transform: scale(0.97);
-        }
-
-        /* Responsive Breakpoints for Below-Hero Sections */
-        @media (max-width: 1024px) {
-            .impact-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .testimo-container {
-                grid-template-columns: 240px 1fr;
-                gap: 28px;
-                padding: 28px;
-            }
-        }
-
-        @media (max-width: 900px) {
-            .info-container,
-            .who-container,
-            .cohorts-container,
-            .newsletter-container,
-            .experience-grid,
-            .fellows-video-grid {
-                grid-template-columns: 1fr;
-            }
-            .who-content {
-                position: static;
-            }
-            .testimo-container {
-                grid-template-columns: 1fr;
-            }
-            .testimo-image {
-                max-width: 280px;
-                aspect-ratio: 1 / 1;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .impact-grid,
             .newsletter-field-row {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
-            .info-right,
-            .newsletter-form-col,
-            .testimo-container {
-                padding: 24px 20px;
+
+            .ledger {
+                grid-template-columns: minmax(0, 1fr);
             }
-            .cohort-card {
-                flex-direction: column;
-                align-items: flex-start;
+
+            .ledger-item {
+                padding-right: 0;
+                padding-left: 0 !important;
+                border-left: 0 !important;
             }
-            .btn-cohort-open,
-            .btn-cohorts-apply,
-            .btn-mid-primary,
-            .btn-mid-outline,
-            .nl-submit-btn {
-                width: 100%;
-                justify-content: center;
+
+            .ledger-item + .ledger-item {
+                border-top: 1px solid var(--line-dark);
             }
+
+            .ledger-num {
+                font-size: clamp(40px, 12vw, 56px);
+            }
+
+            .exp-rail {
+                padding-left: 24px;
+            }
+
+            .exp-row::before {
+                left: -27.5px;
+            }
+
+            .cohort-row {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 14px;
+            }
+
+            .cohort-row .cohort-apply {
+                justify-self: start;
+            }
+
+            .hero-actions .btn {
+                flex: 1 1 auto;
+            }
+
             .newsletter-field input[type="text"],
             .newsletter-field input[type="email"] {
                 font-size: 16px;
             }
+
+            .nl-submit-btn {
+                width: 100%;
+            }
         }
 
+        @media (max-width: 420px) {
+            .hero {
+                min-height: 520px;
+            }
+
+            .hero-headline {
+                font-size: 25px;
+            }
+
+            .hero-meta {
+                font-size: 11px;
+                letter-spacing: 0.04em;
+                gap: 6px 12px;
+            }
+        }
     </style>
 </head>
 
@@ -1790,12 +1870,14 @@
         </div>
     </header>
 
-    <!-- Hero Section (6×3 Alumni Fellows Mosaic + Dark-Forest Scrim & Headline) -->
+    <!-- ============================================================
+         HERO — full-bleed alumni mosaic, title anchored to the base
+         ============================================================ -->
     <section class="hero" aria-label="LeadGreen Fellowship Alumni Hero">
         <div class="hero-mosaic">
-            <!-- Row 1 -->
+<!-- Row 1 -->
             <div class="hero-tile is-block hero-block-forest">
-                <span class="hero-block-kicker">Cohort 5 · 12 Weeks</span>
+                <span class="hero-block-label">Cohort 5 · 12 Weeks</span>
                 <p class="hero-block-heading">Africa's Climate Fellows</p>
             </div>
             <div class="hero-tile is-photo">
@@ -1865,218 +1947,227 @@
                     height="540">
             </div>
         </div>
+        </div>
 
-        <!-- Dark-Forest Atmospheric Scrim -->
         <div class="hero-scrim" aria-hidden="true"></div>
 
-        <!-- Hero Headline Overlay -->
         <div class="hero-overlay">
-            <h1 class="hero-headline">
-                Building <span class="hero-highlight">Africa's</span> Next Generation<br class="hero-br">
-                of Community <span class="hero-highlight">Climate Leaders</span><br class="hero-br">
-                Acting Locally
-            </h1>
-        </div>
-    </section>
+            <div class="wrap">
+                <h1 class="hero-headline">
+                    Building <span class="hero-highlight">Africa's</span> Next Generation<br class="hero-br">
+                    of Community <span class="hero-highlight">Climate Leaders</span><br class="hero-br">
+                    Acting Locally
+                </h1>
 
-    <!-- Info Section -->
-    <section class="info-section">
-        <div class="info-container">
-            <div class="info-left">
-                <h2 class="info-headline">Empowering <span class="info-headline-green">Young African Changemakers</span></h2>
-                <p class="info-text">The LeadGreen Fellowship catalyzes the potential of young environmental changemakers across Africa. We equip emerging climate leaders with practical skills, dedicated mentorship, and a continental network of peers.</p>
-                <p class="info-text">Designed for ambitious young Africans aged 30 and under, our 12-week online programme goes beyond theory — accelerating community-centered climate solutions with measurable local outcomes.</p>
-                <a href="/about" class="info-inline-link">Read our story &amp; mission <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-            <div class="info-right">
-                <span class="info-accent-rule" aria-hidden="true"></span>
-                <p class="info-stat">A Pan-African network of young leaders from 54 countries taking measurable climate action in their communities.</p>
-                <div class="info-stat-meta">
-                    <span>COHORT V OPEN</span>
-                    <span>&middot;</span>
-                    <span>12 WEEKS ONLINE</span>
-                    <span>&middot;</span>
-                    <span>100% FREE CORE TRAINING</span>
+                <div class="hero-actions">
+                    <a href="/apply" class="btn btn-lime">Apply for Cohort V <i class="fa-solid fa-arrow-right"
+                            aria-hidden="true"></i></a>
+                    <a href="/fellows" class="btn btn-ghost-light">Browse Alumni Directory</a>
+                </div>
+
+                <div class="hero-meta mono">
+                    <span>Cohort V open</span>
+                    <span>12 weeks online</span>
+                    <span>Purely English</span>
+                    <span>Ages 30 &amp; under</span>
+                    <span>100% free core training</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Our Impact Section -->
-    <section id="impact" class="impact-section">
-        <div class="impact-inner">
-            <h2 class="impact-headline">Our Continental Impact</h2>
-            <p class="impact-desc">Fellows combine practical environmental training, expert masterclasses, and peer collaboration to execute and document real climate missions in their own communities.</p>
+    <!-- ============================================================
+         1. INTRODUCTION
+         ============================================================ -->
+    <section class="intro-section section">
+        <div class="wrap g12">
+            <div class="intro-title">
+                <h2>Empowering <span>Young African Changemakers</span></h2>
+            </div>
 
-            <div class="impact-grid">
-                <div class="impact-card">
-                    <div class="impact-icon-wrapper" aria-hidden="true">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                    <div class="impact-number">2,000</div>
-                    <div class="impact-label">LeadGreen Fellows Trained</div>
+            <div class="intro-copy">
+                <p>The LeadGreen Fellowship catalyzes the potential of young environmental changemakers across Africa. We equip emerging climate leaders with practical skills, dedicated mentorship, and a continental network of peers.</p>
+                <p>Designed for ambitious young Africans aged 30 and under, our 12-week online programme goes beyond theory — accelerating community-centered climate solutions with measurable local outcomes.</p>
+                <a href="/about" class="link-arrow">Read our story &amp; mission <i class="fa-solid fa-arrow-right"
+                        aria-hidden="true"></i></a>
+            </div>
+
+            <aside class="intro-aside">
+                <p class="intro-stat">A Pan-African network of young leaders from 54 countries taking measurable climate action in their communities.</p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         2. IMPACT — continental ledger
+         ============================================================ -->
+    <section id="impact" class="impact-section section is-dark">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2 class="sec-title">Our Continental Impact</h2>
+                <p class="sec-desc">Fellows combine practical environmental training, expert masterclasses, and peer collaboration to execute and document real climate missions in their own communities.</p>
+            </div>
+
+            <div class="ledger">
+                <div class="ledger-item">
+                    <span class="ledger-num">2,000</span>
+                    <span class="ledger-label">LeadGreen Fellows Trained</span>
                 </div>
-
-                <div class="impact-card">
-                    <div class="impact-icon-wrapper" aria-hidden="true">
-                        <i class="fa-solid fa-earth-africa"></i>
-                    </div>
-                    <div class="impact-number">54</div>
-                    <div class="impact-label">African Countries Represented</div>
+                <div class="ledger-item">
+                    <span class="ledger-num">54</span>
+                    <span class="ledger-label">African Countries Represented</span>
                 </div>
-
-                <div class="impact-card">
-                    <div class="impact-icon-wrapper" aria-hidden="true">
-                        <i class="fa-solid fa-lightbulb"></i>
-                    </div>
-                    <div class="impact-number">200+</div>
-                    <div class="impact-label">Local Climate Projects</div>
+                <div class="ledger-item">
+                    <span class="ledger-num">200+</span>
+                    <span class="ledger-label">Local Climate Projects</span>
                 </div>
-
-                <div class="impact-card">
-                    <div class="impact-icon-wrapper" aria-hidden="true">
-                        <i class="fa-solid fa-clock"></i>
-                    </div>
-                    <div class="impact-number">1,200+</div>
-                    <div class="impact-label">Hours of Climate Learning</div>
+                <div class="ledger-item">
+                    <span class="ledger-num">1,200+</span>
+                    <span class="ledger-label">Hours of Climate Learning</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Experience Section (Deep Forest Architectural Band) -->
-    <section id="experience" class="experience-section">
-        <div class="experience-container">
-            <div class="experience-header">
-                <h2 class="experience-headline">A 12-week journey from environmental awareness to measurable action.</h2>
-                <p class="experience-desc">A 12-week online fellowship pairing flexible weekly learning with live masterclasses, peer collaboration, and a required team climate mission.</p>
+    <!-- ============================================================
+         3. EXPERIENCE — 12-week rail
+         ============================================================ -->
+    <section id="experience" class="experience-section section">
+        <div class="wrap g12">
+            <div class="exp-aside">
+                <h2>A 12-week journey from environmental awareness to measurable action.</h2>
+                <p>A 12-week online fellowship pairing flexible weekly learning with live masterclasses, peer collaboration, and a required team climate mission.</p>
             </div>
 
-            <div class="experience-grid">
-                <div class="experience-card">
-                    <h3 class="experience-card-title">Environmental Foundations</h3>
-                    <p class="experience-card-text">Understand the environmental challenges shaping Africa — from unmanaged waste and plastic pollution to deforestation, flooding, biodiversity loss, and climate resilience — so you can pinpoint high-impact local opportunities.</p>
-                    <span class="experience-phase">Weeks 01–03 &middot; Core Curriculum</span>
-                </div>
-
-                <div class="experience-card">
-                    <h3 class="experience-card-title">Green Skills &amp; Solutions</h3>
-                    <p class="experience-card-text">Master practical approaches to waste management, recycling, afforestation, clean energy, sustainable living, and green innovation while turning local environmental challenges into scalable solutions.</p>
-                    <span class="experience-phase">Weeks 04–06 &middot; Applied Labs</span>
-                </div>
-
-                <div class="experience-card">
-                    <h3 class="experience-card-title">Collaborative Team Missions</h3>
-                    <p class="experience-card-text">Move from learning to execution. Plan and deliver a required collaborative environmental mission, document your fieldwork with evidence, and measure tangible impact in your community.</p>
-                    <span class="experience-phase">Weeks 07–09 &middot; Field Execution</span>
-                </div>
-
-                <div class="experience-card">
-                    <h3 class="experience-card-title">Pan-African Network &amp; Impact</h3>
-                    <p class="experience-card-text">Present your documented outcomes alongside peers and climate practitioners across 54 African countries — graduating into a lifelong Pan-African community of environmental changemakers.</p>
-                    <span class="experience-phase">Weeks 10–12 &middot; Capstone &amp; Alumni</span>
-                </div>
-            </div>
+            <ol class="exp-rail">
+                <li class="exp-row">
+                    <span class="exp-weeks mono">Weeks 01–03 · Core Curriculum</span>
+                    <h3 class="exp-title">Environmental Foundations</h3>
+                    <p class="exp-text">Understand the environmental challenges shaping Africa — from unmanaged waste and plastic pollution to deforestation, flooding, biodiversity loss, and climate resilience — so you can pinpoint high-impact local opportunities.</p>
+                </li>
+                <li class="exp-row">
+                    <span class="exp-weeks mono">Weeks 04–06 · Applied Labs</span>
+                    <h3 class="exp-title">Green Skills &amp; Solutions</h3>
+                    <p class="exp-text">Master practical approaches to waste management, recycling, afforestation, clean energy, sustainable living, and green innovation while turning local environmental challenges into scalable solutions.</p>
+                </li>
+                <li class="exp-row">
+                    <span class="exp-weeks mono">Weeks 07–09 · Field Execution</span>
+                    <h3 class="exp-title">Collaborative Team Missions</h3>
+                    <p class="exp-text">Move from learning to execution. Plan and deliver a required collaborative environmental mission, document your fieldwork with evidence, and measure tangible impact in your community.</p>
+                </li>
+                <li class="exp-row">
+                    <span class="exp-weeks mono">Weeks 10–12 · Capstone &amp; Alumni</span>
+                    <h3 class="exp-title">Pan-African Network &amp; Impact</h3>
+                    <p class="exp-text">Present your documented outcomes alongside peers and climate practitioners across 54 African countries — graduating into a lifelong Pan-African community of environmental changemakers.</p>
+                </li>
+            </ol>
         </div>
     </section>
 
-    <!-- Testimonial Section (Slideshow) -->
-    <section class="testimonial-section">
-        <div class="slideshow-container">
-            <div class="testimonial-stage-header">
-                <h2 class="testimonial-stage-title">Voices from Our Fellows</h2>
-                <a href="/fellows" class="info-inline-link">Explore fellows across Africa <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    <!-- ============================================================
+         4. VOICES — editorial spread
+         ============================================================ -->
+    <section class="voices-section section">
+        <div class="wrap">
+            <div class="voices-head">
+                <h2 class="sec-title">Voices from Our Fellows</h2>
+                <a href="/fellows" class="link-arrow">Explore fellows across Africa <i class="fa-solid fa-arrow-right"
+                        aria-hidden="true"></i></a>
             </div>
 
-            <!-- Slide 1 -->
-            <div class="mySlides active-slide">
-                <div class="testimo-container">
-                    <div class="testimo-left">
-                        <div class="testimo-image" style="background-image: url('Okoya-opt.jpg'); background-position: top center;"></div>
-                        <div class="testimo-caption">
-                            <div class="testimo-name">Alimot Okoya</div>
-                            <div class="testimo-details">LeadGreen Graduate &bull; Nigeria &bull; Cohort 3</div>
-                        </div>
-                    </div>
-                    <div class="testimo-right">
-                        <div class="testimo-quote-block">
+            <div class="slideshow">
+                <!-- Slide 1 -->
+                <div class="mySlides active-slide">
+                    <div class="voice">
+                        <figure class="voice-portrait">
+                            <div class="testimo-image"
+                                style="background-image: url('Okoya-opt.jpg'); background-position: top center;"></div>
+                            <figcaption class="testimo-caption">
+                                <div class="testimo-name">Alimot Okoya</div>
+                                <div class="testimo-details">LeadGreen Graduate &bull; Nigeria &bull; Cohort 3</div>
+                            </figcaption>
+                        </figure>
+                        <blockquote class="voice-quote">
                             <div class="quote-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
                             <div class="quote-text">
                                 &ldquo;Before LeadGreen, I was mostly focused on finding my career direction. After LeadGreen, I became more confident in taking initiative, leading others, and seeing how my skills solve real-world problems.&rdquo;
                             </div>
-                        </div>
-                        <div class="testimo-body">
-                            <p>Serving as the Team Lead for the Solar Photovoltaic team pushed me beyond simply learning about a topic to coordinating discussions, researching practical solutions, and moving our team mission forward — teaching me that leadership means stepping up even when plans shift.</p>
-                        </div>
+                            <div class="testimo-body">
+                                <p>Serving as the Team Lead for the Solar Photovoltaic team pushed me beyond simply learning about a topic to coordinating discussions, researching practical solutions, and moving our team mission forward — teaching me that leadership means stepping up even when plans shift.</p>
+                            </div>
+                        </blockquote>
                     </div>
                 </div>
-            </div>
 
-            <!-- Slide 2 -->
-            <div class="mySlides">
-                <div class="testimo-container">
-                    <div class="testimo-left">
-                        <div class="testimo-image" style="background-image: url('samuel-opt.jpg'); background-position: top center;"></div>
-                        <div class="testimo-caption">
-                            <div class="testimo-name">Samuel Oluwaseun Akinyemi</div>
-                            <div class="testimo-details">LeadGreen Graduate &bull; Nigeria &bull; Cohort 3</div>
-                        </div>
-                    </div>
-                    <div class="testimo-right">
-                        <div class="testimo-quote-block">
+                <!-- Slide 2 -->
+                <div class="mySlides">
+                    <div class="voice">
+                        <figure class="voice-portrait">
+                            <div class="testimo-image"
+                                style="background-image: url('samuel-opt.jpg'); background-position: top center;"></div>
+                            <figcaption class="testimo-caption">
+                                <div class="testimo-name">Samuel Oluwaseun Akinyemi</div>
+                                <div class="testimo-details">LeadGreen Graduate &bull; Nigeria &bull; Cohort 3</div>
+                            </figcaption>
+                        </figure>
+                        <blockquote class="voice-quote">
                             <div class="quote-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
                             <div class="quote-text">
                                 &ldquo;LeadGreen gave me a stronger understanding of climate action, a committed community of peers, and the confidence to turn my creative skills into meaningful environmental impact.&rdquo;
                             </div>
-                        </div>
-                        <div class="testimo-body">
-                            <p>Working with my team on Waste-to-Energy solutions — from municipal waste diversion to market-based biogas hubs — transformed how I view waste: not as something to discard, but as a resource for cleaner energy and local economic value.</p>
-                        </div>
+                            <div class="testimo-body">
+                                <p>Working with my team on Waste-to-Energy solutions — from municipal waste diversion to market-based biogas hubs — transformed how I view waste: not as something to discard, but as a resource for cleaner energy and local economic value.</p>
+                            </div>
+                        </blockquote>
                     </div>
                 </div>
-            </div>
 
-            <!-- Slide 3 -->
-            <div class="mySlides">
-                <div class="testimo-container">
-                    <div class="testimo-left">
-                        <div class="testimo-image" style="background-image: url('Markson-opt.jpg'); background-position: top center;"></div>
-                        <div class="testimo-caption">
-                            <div class="testimo-name">Julius Markson</div>
-                            <div class="testimo-details">LeadGreen Graduate &bull; Nigeria</div>
-                        </div>
-                    </div>
-                    <div class="testimo-right">
-                        <div class="testimo-quote-block">
+                <!-- Slide 3 -->
+                <div class="mySlides">
+                    <div class="voice">
+                        <figure class="voice-portrait">
+                            <div class="testimo-image"
+                                style="background-image: url('Markson-opt.jpg'); background-position: top center;"></div>
+                            <figcaption class="testimo-caption">
+                                <div class="testimo-name">Julius Markson</div>
+                                <div class="testimo-details">LeadGreen Graduate &bull; Nigeria</div>
+                            </figcaption>
+                        </figure>
+                        <blockquote class="voice-quote">
                             <div class="quote-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
                             <div class="quote-text">
                                 &ldquo;LeadGreen Fellowship is a practical blueprint that empowers youth and communities to demonstrate real leadership, climate literacy, and local stewardship.&rdquo;
                             </div>
-                        </div>
-                        <div class="testimo-body">
-                            <p>Before joining LeadGreen I had no background in renewable energy. Through the structured sessions and peer projects, I gained practical literacy in clean energy and community engagement.</p>
-                        </div>
+                            <div class="testimo-body">
+                                <p>Before joining LeadGreen I had no background in renewable energy. Through the structured sessions and peer projects, I gained practical literacy in clean energy and community engagement.</p>
+                            </div>
+                        </blockquote>
                     </div>
                 </div>
-            </div>
 
-            <div class="dot-container" role="tablist" aria-label="Fellow stories">
-                <span class="dot active-dot" onclick="currentSlide(1)" role="tab" aria-label="Story 1"></span>
-                <span class="dot" onclick="currentSlide(2)" role="tab" aria-label="Story 2"></span>
-                <span class="dot" onclick="currentSlide(3)" role="tab" aria-label="Story 3"></span>
+                <div class="dot-container" role="group" aria-label="Fellow stories">
+                    <button type="button" class="dot active-dot" onclick="currentSlide(1)"
+                        aria-label="Story 1"></button>
+                    <button type="button" class="dot" onclick="currentSlide(2)" aria-label="Story 2"></button>
+                    <button type="button" class="dot" onclick="currentSlide(3)" aria-label="Story 3"></button>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Fellows in Action Video Section -->
-    <section class="fellows-video-section">
-        <div class="fellows-video-inner">
-            <h2 class="fellows-video-headline">See the Change Our Fellows Are Making</h2>
-            <p class="fellows-video-desc">From ecosystem restoration to grassroots climate solutions — watch how young Africans are turning fellowship missions into local impact.</p>
+    <!-- ============================================================
+         5. IN ACTION — asymmetric video pair
+         ============================================================ -->
+    <section class="action-section section">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2 class="sec-title">See the Change Our Fellows Are Making</h2>
+                <p class="sec-desc">From ecosystem restoration to grassroots climate solutions — watch how young Africans are turning fellowship missions into local impact.</p>
+            </div>
 
-            <div class="fellows-video-grid">
+            <div class="action-grid">
                 <!-- Video Card 1 -->
-                <div class="fellows-video-card" data-video-id="g--sDLp2X7c" role="button" tabindex="0"
+                <div class="fellows-video-card action-card" data-video-id="g--sDLp2X7c" role="button" tabindex="0"
                     aria-label="Play video: Ajala Serere — LeadGreen Fellow in Action">
                     <div class="fellows-video-frame-wrap">
                         <img src="https://img.youtube.com/vi/g--sDLp2X7c/hqdefault.jpg"
@@ -2095,7 +2186,7 @@
                 </div>
 
                 <!-- Video Card 2 -->
-                <div class="fellows-video-card" data-video-id="wny9KSRxct8" role="button" tabindex="0"
+                <div class="fellows-video-card action-card" data-video-id="wny9KSRxct8" role="button" tabindex="0"
                     aria-label="Play video: Ochuko J. Itumo — LeadGreen Fellow in Action">
                     <div class="fellows-video-frame-wrap">
                         <img src="https://img.youtube.com/vi/wny9KSRxct8/hqdefault.jpg"
@@ -2113,27 +2204,34 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Mid-Page Conversion Bridge -->
-            <div class="mid-cta-strip">
-                <div class="mid-cta-copy">
-                    <h3>Ready to join Cohort V?</h3>
-                    <p>12 weeks online &middot; Purely English &middot; Ages 30 &amp; under &middot; 100% free core training.</p>
-                </div>
-                <div class="mid-cta-actions">
-                    <a href="/apply" class="btn-mid-primary">Apply for Cohort V <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    <a href="/fellows" class="btn-mid-outline">Browse Alumni Directory</a>
-                </div>
+    <!-- ============================================================
+         5b. CONVERSION BAND — Electric Lime
+         ============================================================ -->
+    <section class="cta-band" aria-label="Apply for Cohort V">
+        <div class="wrap cta-band-inner">
+            <div>
+                <h3>Ready to join Cohort V?</h3>
+                <p>12 weeks online &middot; Purely English &middot; Ages 30 &amp; under &middot; 100% free core training.</p>
+            </div>
+            <div class="cta-band-actions">
+                <a href="/apply" class="btn btn-forest">Apply for Cohort V <i class="fa-solid fa-arrow-right"
+                        aria-hidden="true"></i></a>
+                <a href="/fellows" class="btn btn-outline-forest">Browse Alumni Directory</a>
             </div>
         </div>
     </section>
 
-    <!-- Who Is This For & FAQ Section -->
-    <section class="who-section" id="faq">
-        <div class="who-container">
-            <div class="who-content">
-                <h2 class="who-headline">Built for young African climate leaders.</h2>
-                <p class="who-body">If you&rsquo;re a young African aged 30 or under &mdash; student, graduate, or emerging changemaker &mdash; who communicates comfortably in English, Cohort V was built for you. The application takes about 10 minutes.</p>
+    <!-- ============================================================
+         6. QUALIFY — sticky premise + accordion
+         ============================================================ -->
+    <section class="qualify-section section" id="faq">
+        <div class="wrap g12">
+            <div class="qualify-aside">
+                <h2>Built for young African climate leaders.</h2>
+                <p>If you&rsquo;re a young African aged 30 or under &mdash; student, graduate, or emerging changemaker &mdash; who communicates comfortably in English, Cohort V was built for you. The application takes about 10 minutes.</p>
             </div>
 
             <div class="faq-accordion">
@@ -2188,87 +2286,87 @@
         </div>
     </section>
 
-    <!-- Cohorts Conversion Section -->
-    <section class="cohorts-section">
-        <div class="cohorts-container">
-            <div class="cohorts-text-col">
-                <h2 class="cohorts-headline">Your next chapter starts<br>with a <span>10-minute application.</span></h2>
-                <p class="cohorts-subheadline">Each cohort brings together a new generation of LeadGreen Fellows from across Africa. Submit your Cohort V application while intake is open.</p>
-                <a href="/apply" class="btn-cohorts-apply" title="Apply for Cohort V">APPLY FOR COHORT V <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    <!-- ============================================================
+         7. COHORTS — dark intake ledger
+         ============================================================ -->
+    <section class="cohorts-section section is-dark">
+        <div class="wrap g12">
+            <div class="cohorts-intro">
+                <h2>Your next chapter starts with a <span>10-minute application.</span></h2>
+                <p>Each cohort brings together a new generation of LeadGreen Fellows from across Africa. Submit your Cohort V application while intake is open.</p>
+                <a href="/apply" class="btn btn-lime" title="Apply for Cohort V">Apply for Cohort V <i
+                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
-            <div class="cohort-list">
-                <!-- Cohort V (Open) -->
-                <div class="cohort-card open">
-                    <div class="cohort-info">
-                        <div class="cohort-title">Cohort V &ndash; Applications Open</div>
-                        <div class="cohort-dates"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 12 Weeks &middot; Online &middot; Purely English &middot; Ages 30 &amp; Under</div>
+            <div class="cohort-ledger">
+                <div class="cohort-row is-open">
+                    <div class="cohort-main">
+                        <span class="cohort-name">Cohort V &ndash; Applications Open</span>
+                        <span class="cohort-dates">12 Weeks &middot; Online &middot; Purely English &middot; Ages 30
+                            &amp; Under</span>
                     </div>
-                    <a href="/apply" class="btn-cohort-open">APPLY NOW</a>
+                    <a href="/apply" class="cohort-apply">APPLY NOW</a>
                 </div>
 
-                <!-- Cohort 4 (Closed) -->
-                <div class="cohort-card closed">
-                    <div class="cohort-info">
-                        <div class="cohort-title">Cohort 4 &ndash; 2026</div>
-                        <div class="cohort-dates"><i class="fa-regular fa-calendar" aria-hidden="true"></i> August 23 &ndash; September 20</div>
+                <div class="cohort-row">
+                    <div class="cohort-main">
+                        <span class="cohort-name">Cohort 4 &ndash; 2026</span>
+                        <span class="cohort-dates">August 23 &ndash; September 20</span>
                     </div>
-                    <div class="cohort-status-text">Closed</div>
+                    <div class="cohort-status">Closed</div>
                 </div>
 
-                <!-- Cohort 3 (Closed) -->
-                <div class="cohort-card closed">
-                    <div class="cohort-info">
-                        <div class="cohort-title">Cohort 3 &ndash; 2026</div>
-                        <div class="cohort-dates"><i class="fa-regular fa-calendar" aria-hidden="true"></i> February 10 &ndash; April 20</div>
+                <div class="cohort-row">
+                    <div class="cohort-main">
+                        <span class="cohort-name">Cohort 3 &ndash; 2026</span>
+                        <span class="cohort-dates">February 10 &ndash; April 20</span>
                     </div>
-                    <div class="cohort-status-text">Closed</div>
+                    <div class="cohort-status">Closed</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Newsletter Section -->
-    <section class="newsletter-section" id="newsletter">
-        <svg class="newsletter-waves" viewBox="0 0 1440 450" preserveAspectRatio="none" fill="none"
-            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M0,80 C360,340 720,10 1080,240 C1240,340 1360,200 1440,210" stroke="rgba(1,39,34,0.045)"
-                stroke-width="28" stroke-linecap="round" />
-            <path d="M0,240 C380,420 760,100 1120,310 C1280,390 1380,260 1440,280" stroke="rgba(1,39,34,0.035)"
-                stroke-width="24" stroke-linecap="round" />
-        </svg>
-
-        <div class="newsletter-container">
-            <div class="newsletter-title-col">
-                <h2 class="newsletter-headline">Subscribe to Fellowship Updates</h2>
-                <p class="newsletter-sub">Receive cohort announcements, African youth climate stories, and upcoming Career Accelerator &amp; fellowship opportunities.</p>
+    <!-- ============================================================
+         8. NEWSLETTER
+         ============================================================ -->
+    <section class="newsletter-section section" id="newsletter">
+        <div class="wrap g12">
+            <div class="nl-intro">
+                <h2>Subscribe to Fellowship Updates</h2>
+                <p>Receive cohort announcements, African youth climate stories, and upcoming Career Accelerator &amp; fellowship opportunities.</p>
             </div>
 
-            <div class="newsletter-form-col">
+            <div class="nl-form-col">
                 <form id="newsletterForm" class="newsletter-form" novalidate>
                     <div class="newsletter-field-row">
                         <div class="newsletter-field" id="nlFieldFirstName">
                             <label for="nlFirstName" class="newsletter-label">First name</label>
-                            <input type="text" id="nlFirstName" name="firstName" autocomplete="given-name" placeholder="e.g. Amara" required>
+                            <input type="text" id="nlFirstName" name="firstName" autocomplete="given-name"
+                                placeholder="e.g. Amara" required>
                             <span class="nl-error-text" id="nlFirstNameError">Please enter your first name</span>
                         </div>
                         <div class="newsletter-field" id="nlFieldLastName">
                             <label for="nlLastName" class="newsletter-label">Last name</label>
-                            <input type="text" id="nlLastName" name="lastName" autocomplete="family-name" placeholder="e.g. Okafor" required>
+                            <input type="text" id="nlLastName" name="lastName" autocomplete="family-name"
+                                placeholder="e.g. Okafor" required>
                             <span class="nl-error-text" id="nlLastNameError">Please enter your last name</span>
                         </div>
                     </div>
 
                     <div class="newsletter-field" id="nlFieldEmail">
                         <label for="nlEmail" class="newsletter-label">Email address</label>
-                        <input type="email" id="nlEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+                        <input type="email" id="nlEmail" name="email" autocomplete="email"
+                            placeholder="you@example.com" required>
                         <span class="nl-error-text" id="nlEmailError">Please enter a valid email address</span>
                     </div>
 
                     <div class="newsletter-field nl-privacy-block" id="nlFieldPrivacy">
                         <label class="newsletter-label">Privacy policy</label>
                         <p class="nl-privacy-note">
-                            Used solely to send LeadGreen Fellowship updates and cohort openings; never shared with third parties. Read our <a href="#privacyPolicyModal" id="nlPrivacyLink" class="nl-privacy-link">privacy policy</a>.
+                            Used solely to send LeadGreen Fellowship updates and cohort openings; never shared with
+                            third parties. Read our <a href="#privacyPolicyModal" id="nlPrivacyLink"
+                                class="nl-privacy-link">privacy policy</a>.
                         </p>
                         <div class="nl-checkbox-wrapper">
                             <label class="nl-checkbox-label">
@@ -2276,7 +2374,8 @@
                                 <span>I accept the privacy policy</span>
                             </label>
                         </div>
-                        <span class="nl-error-text" id="nlPrivacyError">Please accept the privacy policy to subscribe</span>
+                        <span class="nl-error-text" id="nlPrivacyError">Please accept the privacy policy to
+                            subscribe</span>
                     </div>
 
                     <div class="newsletter-action">
@@ -2350,6 +2449,7 @@
             </div>
         </div>
     </footer>
+
 
     <script>
 
