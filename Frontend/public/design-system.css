@@ -680,7 +680,7 @@ body.portal-nav-locked .portal-nav {
         display: inline-flex;
     }
 
-    /* Transform nav-actions into a GPU-composited Off-Canvas Sliding Drawer */
+    /* Transform nav-actions into a Zero-Overflow GPU Clip-Path Sliding Drawer */
     .portal-nav .nav-actions {
         position: fixed;
         top: 0;
@@ -694,18 +694,19 @@ body.portal-nav-locked .portal-nav {
         flex-direction: column;
         align-items: stretch;
         gap: 8px;
-        box-shadow: -12px 0 36px rgba(1, 39, 34, 0.16);
-        transform: translateX(100%);
-        transition: transform var(--dur-drawer) var(--ease-drawer), visibility var(--dur-drawer) var(--ease-drawer);
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.14);
+        clip-path: inset(0 0 0 100%);
+        opacity: 0;
+        transition: clip-path var(--dur-drawer) var(--ease-drawer), opacity 220ms var(--ease-out), visibility var(--dur-drawer) var(--ease-drawer);
         z-index: 1001;
         overflow-y: auto;
         visibility: hidden;
         pointer-events: none;
-        will-change: transform;
     }
 
     .portal-nav .nav-actions.portal-nav-open {
-        transform: translateX(0);
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
         visibility: visible;
         pointer-events: auto;
     }
@@ -914,7 +915,7 @@ body.portal-nav-locked .portal-nav {
 
 html, body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -1120,6 +1121,7 @@ html, body {
     }
 
     .portal-nav .nav-actions {
+        clip-path: none !important;
         transition: opacity 150ms ease, visibility 150ms ease !important;
     }
 

@@ -52,7 +52,7 @@ html {
     scrollbar-color: #0F4A42 #F7F9F8;
     scrollbar-width: thin;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 ::selection {
@@ -85,7 +85,7 @@ body {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body.nav-locked {
@@ -329,19 +329,20 @@ header {
         background-color: #FFFFFF;
         padding: 76px 24px 40px;
         box-shadow: -12px 0 36px rgba(0, 0, 0, 0.14);
-        transform: translateX(100%);
-        transition: transform var(--dur-drawer) var(--ease-drawer), visibility var(--dur-drawer) var(--ease-drawer);
+        clip-path: inset(0 0 0 100%);
+        opacity: 0;
+        transition: clip-path var(--dur-drawer) var(--ease-drawer), opacity 220ms var(--ease-out), visibility var(--dur-drawer) var(--ease-drawer);
         z-index: 1000;
         align-items: flex-start;
         justify-content: flex-start;
         overflow-y: auto;
         visibility: hidden;
         pointer-events: none;
-        will-change: transform;
     }
 
     .header-right.active {
-        transform: translateX(0);
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
         visibility: visible;
         pointer-events: auto;
     }
@@ -606,6 +607,7 @@ svg {
     }
 
     .header-right {
+        clip-path: none !important;
         transition: opacity 150ms ease, visibility 150ms ease !important;
     }
 
