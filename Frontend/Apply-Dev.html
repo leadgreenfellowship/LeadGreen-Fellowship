@@ -963,7 +963,7 @@
                     </button>
                     <button type="button" class="step-nav-btn" data-step="2">
                         <span class="step-num">2</span>
-                        <span class="step-title-text">Education & Skills</span>
+                        <span class="step-title-text">Education & Background</span>
                         <i class="fa-solid fa-chevron-right arrow-indicator"></i>
                     </button>
                     <button type="button" class="step-nav-btn" data-step="3">
@@ -993,7 +993,7 @@
                     </button>
                     <button type="button" class="step-nav-btn" data-step="8">
                         <span class="step-num">8</span>
-                        <span class="step-title-text">Fee, Consent & Declaration</span>
+                        <span class="step-title-text">Fee & Declaration</span>
                         <i class="fa-solid fa-chevron-right arrow-indicator"></i>
                     </button>
                 </nav>
@@ -1187,12 +1187,12 @@
                 </div>
 
                 <!-- ==============================================
-                     STAGE 2: EDUCATION, WORK AND SKILLS
+                     STAGE 2: EDUCATION & BACKGROUND
                      ============================================== -->
                 <div class="step-section" data-step="2">
                     <div class="section-header">
                         <span class="section-step-tag">Stage 02 of 08</span>
-                        <h2 class="section-title">Education, Work and Skills</h2>
+                        <h2 class="section-title">Education & Background</h2>
                         <p class="section-desc">
                             Your background does not have to be climate-related. We welcome different disciplines and experiences.
                         </p>
@@ -1241,75 +1241,6 @@
                         </label>
                         <input type="text" class="form-input" id="fieldOfStudy" name="fieldOfStudy" placeholder="e.g. Environmental Science, Computer Science, Economics, Marketing..." required>
                     </div>
-
-                    <!-- 13. Skills you can offer (up to 5) -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            13. Select up to five skills you can offer to a team. <span class="req">*</span>
-                            <span class="counter-pill" id="skillOfferCounter">0 / 5 selected</span>
-                        </label>
-                        <div class="cards-grid" id="skillsOfferedContainer">
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Research and data analysis">
-                                <span>Research and data analysis</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Graphic design / creative media">
-                                <span>Graphic design / creative media</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Writing / storytelling / communication">
-                                <span>Writing / storytelling / communication</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Community mobilisation">
-                                <span>Community mobilisation</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Project management">
-                                <span>Project management</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Digital technology / software">
-                                <span>Digital technology / software</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Entrepreneurship / business development">
-                                <span>Entrepreneurship / business development</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Policy / advocacy">
-                                <span>Policy / advocacy</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Teaching / facilitation">
-                                <span>Teaching / facilitation</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Monitoring, evaluation and learning">
-                                <span>Monitoring, evaluation and learning</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Fundraising / grant writing">
-                                <span>Fundraising / grant writing</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Engineering / technical skills">
-                                <span>Engineering / technical skills</span>
-                            </label>
-                        </div>
-                        <div style="margin-top: 12px;">
-                            <input type="text" class="form-input" id="skillsOfferedOther" placeholder="Other skill (optional)...">
-                        </div>
-                    </div>
-
-                    <!-- 14. Skill to strengthen -->
-                    <div class="form-group">
-                        <label class="form-label" for="skillToStrengthen">
-                            14. What is one skill you most want to strengthen during the fellowship? <span class="req">*</span>
-                        </label>
-                        <input type="text" class="form-input" id="skillToStrengthen" name="skillToStrengthen" placeholder="e.g. Climate financing, geospatial mapping, public policy..." required>
-                    </div>
                 </div>
 
                 <!-- ==============================================
@@ -1324,10 +1255,10 @@
                         </p>
                     </div>
 
-                    <!-- 15. Previous participation -->
+                    <!-- 13. Previous participation (Old Q14, Q15, Q17, Q18 removed) -->
                     <div class="form-group">
                         <label class="form-label">
-                            15. Have you previously participated in an environmental, climate, sustainability or social-impact initiative? <span class="req">*</span>
+                            13. Have you previously participated in an environmental, climate, sustainability or social-impact initiative? <span class="req">*</span>
                         </label>
                         <div class="cards-grid-3">
                             <label class="choice-item">
@@ -1341,34 +1272,18 @@
                         </div>
                     </div>
 
-                    <!-- 16. Describe project -->
-                    <div class="form-group">
-                        <label class="form-label" for="projectContribution">
-                            16. Describe one project, activity or initiative you have contributed to. What problem did it address, what was your role and what changed as a result? <span class="req">*</span>
-                        </label>
-                        <textarea class="form-textarea" id="projectContribution" name="projectContribution" placeholder="Be specific about the context, what actions you personally took, and any observable results..." required></textarea>
-                    </div>
-
-                    <!-- 17. Organised activity -->
-                    <div class="form-group">
-                        <label class="form-label" for="organizedActivity">
-                            17. Have you ever organised an event, campaign, community activity or volunteer team? Briefly describe what you did. <span class="req">*</span>
-                        </label>
-                        <textarea class="form-textarea" id="organizedActivity" name="organizedActivity" placeholder="Tell us what you organized, who participated, and what the outcome was..." required></textarea>
-                    </div>
-
-                    <!-- 18. 30 days action plan -->
+                    <!-- 14. 30 days action plan -->
                     <div class="form-group">
                         <label class="form-label" for="actionPlan30Days">
-                            18. Imagine you have 30 days and very limited resources. What would you do first to address an environmental problem in your community? List your first three actions. <span class="req">*</span>
+                            14. Imagine you have 30 days and very limited resources. What would you do first to address an environmental problem in your community? List your first three actions. <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="actionPlan30Days" name="actionPlan30Days" placeholder="Action 1:&#10;Action 2:&#10;Action 3:" required></textarea>
                     </div>
 
-                    <!-- 19. Environmental areas of interest -->
+                    <!-- 15. Environmental areas of interest -->
                     <div class="form-group">
                         <label class="form-label">
-                            19. Which environmental area(s) are you most interested in? <span class="req">*</span>
+                            15. Which environmental area(s) are you most interested in? <span class="req">*</span>
                             <span class="subtext">Select all that apply</span>
                         </label>
                         <div class="cards-grid">
@@ -1417,9 +1332,6 @@
                                 <span>Sustainable cities & transport</span>
                             </label>
                         </div>
-                        <div style="margin-top: 12px;">
-                            <input type="text" class="form-input" id="environmentalInterestsOther" placeholder="Other environmental area (optional)...">
-                        </div>
                     </div>
                 </div>
 
@@ -1435,61 +1347,20 @@
                         </p>
                     </div>
 
-                    <!-- 20. Initiative without being asked -->
+                    <!-- 16. Initiative without being asked -->
                     <div class="form-group">
                         <label class="form-label" for="initiativeExample">
-                            20. Tell us about a time you took initiative to solve a problem without being asked. What happened? <span class="req">*</span>
+                            16. Tell us about a time you took initiative to solve a problem without being asked. What happened? <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="initiativeExample" name="initiativeExample" placeholder="Describe the situation, what made you take action, and the outcome..." required></textarea>
                     </div>
 
-                    <!-- 21. Team role -->
+                    <!-- 17. Lead team mission (Old Q27, Q29 removed; Maybe option removed) -->
                     <div class="form-group">
                         <label class="form-label">
-                            21. What role do you most naturally take in a team? <span class="req">*</span>
+                            17. Would you be interested in leading or coordinating a team mission? <span class="req">*</span>
                         </label>
                         <div class="cards-grid">
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Team leader / coordinator" required>
-                                <span>Team leader / coordinator</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Researcher / analyst" required>
-                                <span>Researcher / analyst</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Strategist / problem-solver" required>
-                                <span>Strategist / problem-solver</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Communicator / storyteller" required>
-                                <span>Communicator / storyteller</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Creative / designer" required>
-                                <span>Creative / designer</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Organiser / operations" required>
-                                <span>Organiser / operations</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Implementer / field lead" required>
-                                <span>Implementer / field lead</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="I adapt to what the team needs" required>
-                                <span>I adapt to what the team needs</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- 22. Lead team mission (Old Q29 removed) -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            22. Would you be interested in leading or coordinating a team mission? <span class="req">*</span>
-                        </label>
-                        <div class="cards-grid-3">
                             <label class="choice-item">
                                 <input type="radio" name="leadMissionInterest" value="Yes" required>
                                 <span>Yes</span>
@@ -1497,10 +1368,6 @@
                             <label class="choice-item">
                                 <input type="radio" name="leadMissionInterest" value="No" required>
                                 <span>No</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="leadMissionInterest" value="Maybe, with support" required>
-                                <span>Maybe, with support</span>
                             </label>
                         </div>
                     </div>
@@ -1518,26 +1385,26 @@
                         </p>
                     </div>
 
-                    <!-- 23. Why Cohort V -->
+                    <!-- 18. Why Cohort V -->
                     <div class="form-group">
                         <label class="form-label" for="whyCohortV">
-                            23. Why do you want to join LeadGreen Fellowship Cohort V? <span class="req">*</span>
+                            18. Why do you want to join LeadGreen Fellowship Cohort V? <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="whyCohortV" name="whyCohortV" placeholder="Explain your motivation, why now, and what you hope to gain and give back..." required></textarea>
                     </div>
 
-                    <!-- 24. 3 Skills to develop -->
+                    <!-- 19. 3 Skills to develop -->
                     <div class="form-group">
                         <label class="form-label" for="skillsToDevelop">
-                            24. What are the three most important skills or areas of knowledge you hope to develop? <span class="req">*</span>
+                            19. What are the three most important skills or areas of knowledge you hope to develop? <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="skillsToDevelop" name="skillsToDevelop" placeholder="1. &#10;2. &#10;3. " required></textarea>
                     </div>
 
-                    <!-- 25. 5 Years vision (Old Q33 removed) -->
+                    <!-- 20. 5 Years vision (Old Q33 removed) -->
                     <div class="form-group">
                         <label class="form-label" for="fiveYearVision">
-                            25. Where do you see yourself contributing to Africa's environmental and climate solutions ecosystem in the next five years? <span class="req">*</span>
+                            20. Where do you see yourself contributing to Africa's environmental and climate solutions ecosystem in the next five years? <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="fiveYearVision" name="fiveYearVision" placeholder="Share your long-term ambitions, leadership trajectory and vision for African environmental resilience..." required></textarea>
                     </div>
@@ -1555,10 +1422,10 @@
                         </p>
                     </div>
 
-                    <!-- 26. Weekly hours -->
+                    <!-- 21. Weekly hours -->
                     <div class="form-group">
                         <label class="form-label">
-                            26. How many hours per week can you realistically dedicate to the fellowship? <span class="req">*</span>
+                            21. How many hours per week can you realistically dedicate to the fellowship? <span class="req">*</span>
                         </label>
                         <div class="cards-grid">
                             <label class="choice-item">
@@ -1580,10 +1447,10 @@
                         </div>
                     </div>
 
-                    <!-- 27. 12-week commitment -->
+                    <!-- 22. 12-week commitment -->
                     <div class="form-group">
                         <label class="form-label">
-                            27. Are you able to commit to the full 12-week programme? <span class="req">*</span>
+                            22. Are you able to commit to the full 12-week programme? <span class="req">*</span>
                         </label>
                         <div class="cards-grid-3">
                             <label class="choice-item">
@@ -1601,10 +1468,10 @@
                         </div>
                     </div>
 
-                    <!-- 28. Pan-African collaboration -->
+                    <!-- 23. Pan-African collaboration -->
                     <div class="form-group">
                         <label class="form-label">
-                            28. Are you willing to collaborate with fellows from other African countries? <span class="req">*</span>
+                            23. Are you willing to collaborate with fellows from other African countries? <span class="req">*</span>
                         </label>
                         <div class="cards-grid-3">
                             <label class="choice-item">
@@ -1622,10 +1489,10 @@
                         </div>
                     </div>
 
-                    <!-- 29. Required team project participation (Updated Old Q38) -->
+                    <!-- 24. Required team project participation (Updated Old Q38) -->
                     <div class="form-group">
                         <label class="form-label">
-                            29. Are you available to participate in a team project? You will be required to participate in a team project. Are you comfortable with participating in a team project? <span class="req">*</span>
+                            24. Are you available to participate in a team project? You will be required to participate in a team project. Are you comfortable with participating in a team project? <span class="req">*</span>
                         </label>
                         <div class="cards-grid">
                             <label class="choice-item">
@@ -1757,10 +1624,10 @@
                         </div>
                     </div>
 
-                    <!-- 30. Shared output willingness (Old Q41, Q42, Q48 removed) -->
+                    <!-- 25. Shared output willingness (Old Q41, Q42, Q48 removed) -->
                     <div class="form-group">
                         <label class="form-label">
-                            30. Are you willing to contribute to a shared final output, such as a research paper, prototype, report, campaign or community project? <span class="req">*</span>
+                            25. Are you willing to contribute to a shared final output, such as a research paper, prototype, report, campaign or community project? <span class="req">*</span>
                         </label>
                         <div class="cards-grid-3">
                             <label class="choice-item">
@@ -1780,14 +1647,14 @@
                 </div>
 
                 <!-- ==============================================
-                     STAGE 8: CERTIFICATE FEE, CONSENT & DECLARATION
+                     STAGE 8: CERTIFICATE FEE & DECLARATION
                      ============================================== -->
                 <div class="step-section" data-step="8">
                     <div class="section-header">
                         <span class="section-step-tag">Stage 08 of 08</span>
-                        <h2 class="section-title">Certificate Fee, Consent & Declaration</h2>
+                        <h2 class="section-title">Certificate Fee & Declaration</h2>
                         <p class="section-desc">
-                            Please review the certificate payment policy, consents, and declarations carefully before final submission.
+                            Please review the certificate payment policy and applicant declaration carefully before final submission.
                         </p>
                     </div>
 
@@ -1795,7 +1662,7 @@
                     <div class="fee-notice-card">
                         <h4>
                             <i class="fa-solid fa-certificate" style="color: var(--brand);"></i>
-                            <span>31. Certificate Payment Acknowledgment <span style="color:var(--danger)">*</span></span>
+                            <span>26. Certificate Payment Acknowledgment <span style="color:var(--danger)">*</span></span>
                         </h4>
                         <p>
                             While the 12-week LeadGreen Fellowship training is free, participants who successfully complete the cohort and wish to receive an official LeadGreen Fellowship certificate will be <strong>required to pay a certificate fee at the end of the cohort</strong>. Please confirm that you understand and acknowledge this requirement.
@@ -1825,40 +1692,6 @@
                                 I agree to the use of my application information for selection and programme administration. <span style="color:var(--danger)">*</span>
                             </span>
                         </label>
-                    </div>
-
-                    <!-- Optional separate consent -->
-                    <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px;">
-                        <label class="form-label" style="font-weight: 600; color: var(--ink); margin-bottom: 12px;">
-                            Optional separate consent: I am happy for LeadGreen to contact me after the fellowship about alumni activities, learning opportunities, volunteering and relevant opportunities.
-                        </label>
-                        <div class="cards-grid-3">
-                            <label class="choice-item">
-                                <input type="radio" name="alumniContactConsent" value="Yes, I agree">
-                                <span>Yes, I agree</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="alumniContactConsent" value="No, I do not agree">
-                                <span>No, I do not agree</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Optional public profile consent -->
-                    <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px;">
-                        <label class="form-label" style="font-weight: 600; color: var(--ink); margin-bottom: 12px;">
-                            Optional public profile consent: If selected, I give permission for LeadGreen to publish my name, country, short biography and approved profile photograph in its public fellows/alumni directory. This is optional and does not affect selection.
-                        </label>
-                        <div class="cards-grid-3">
-                            <label class="choice-item">
-                                <input type="radio" name="publicDirectoryConsent" value="Yes, I agree">
-                                <span>Yes, I agree</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="publicDirectoryConsent" value="No, I do not agree">
-                                <span>No, I do not agree</span>
-                            </label>
-                        </div>
                     </div>
                 </div>
 
@@ -1913,13 +1746,13 @@
 
         const stepTitles = [
             "Personal Information",
-            "Education & Skills",
+            "Education & Background",
             "Environmental Action",
             "Leadership & Teamwork",
             "Motivation & Goals",
             "Availability & Commitment",
             "Impact Labs Profile",
-            "Fee, Consent & Declaration"
+            "Fee & Declaration"
         ];
         const totalSteps = 8;
         let currentStep = 1;
@@ -1994,22 +1827,6 @@
             return true;
         }
         englishRadios.forEach(r => r.addEventListener('change', checkEnglishEligibility));
-
-        // 5-skill limit on Question 13
-        const skillCheckboxes = document.querySelectorAll('input[name="skillsOffered"]');
-        const skillOfferCounter = document.getElementById('skillOfferCounter');
-        skillCheckboxes.forEach(cb => {
-            cb.addEventListener('change', () => {
-                const checked = Array.from(skillCheckboxes).filter(c => c.checked);
-                if (checked.length > 5) {
-                    cb.checked = false;
-                    alert("You can select up to five skills for Question 13.");
-                    return;
-                }
-                const count = Array.from(skillCheckboxes).filter(c => c.checked).length;
-                skillOfferCounter.textContent = `${count} / 5 selected`;
-            });
-        });
 
         // Headshot Photo Upload Controller
         const headshotFileInput = document.getElementById('headshotFile');
@@ -2266,18 +2083,10 @@
                 const studentRadio = document.querySelector('input[name="currentStatus"][value="Student"]');
                 if (studentRadio) studentRadio.checked = true;
                 document.getElementById('fieldOfStudy').value = "Environmental Management & Sustainability";
-                const sampleSkills = ["Research and data analysis", "Writing / storytelling / communication", "Community mobilisation"];
-                document.querySelectorAll('input[name="skillsOffered"]').forEach(cb => {
-                    cb.checked = sampleSkills.includes(cb.value);
-                });
-                skillOfferCounter.textContent = `${sampleSkills.length} / 5 selected`;
-                document.getElementById('skillToStrengthen').value = "Climate finance and grant writing";
 
                 // Step 3
                 const prevYes = document.querySelector('input[name="previousParticipation"][value="Yes"]');
                 if (prevYes) prevYes.checked = true;
-                document.getElementById('projectContribution').value = "Coordinated a campus recycling drive collecting over 1.2 tonnes of plastic waste and training 150 student volunteers.";
-                document.getElementById('organizedActivity').value = "Organized a community mangrove restoration tree planting day with 40 local youth volunteers.";
                 document.getElementById('actionPlan30Days').value = "1. Map local open dump sites\n2. Partner with 2 neighbourhood youth groups\n3. Launch a community cleanup & sorting station";
                 const sampleEnv = ["Waste management and circular economy", "Climate education and communication", "Biodiversity and conservation"];
                 document.querySelectorAll('input[name="environmentalInterests"]').forEach(cb => {
@@ -2286,8 +2095,6 @@
 
                 // Step 4
                 document.getElementById('initiativeExample').value = "Noticed severe erosion near the community school and mobilized local materials to construct water runoff channels before rainfall season.";
-                const roleRadio = document.querySelector('input[name="teamRole"][value="Team leader / coordinator"]');
-                if (roleRadio) roleRadio.checked = true;
                 const leadMission = document.querySelector('input[name="leadMissionInterest"][value="Yes"]');
                 if (leadMission) leadMission.checked = true;
 
@@ -2318,10 +2125,6 @@
                 const certFeeYes = document.querySelector('input[name="certificateFeeAcknowledged"][value="Yes"]');
                 if (certFeeYes) certFeeYes.checked = true;
                 document.getElementById('declarationConsent').checked = true;
-                const alumniYes = document.querySelector('input[name="alumniContactConsent"][value="Yes, I agree"]');
-                if (alumniYes) alumniYes.checked = true;
-                const pubYes = document.querySelector('input[name="publicDirectoryConsent"][value="Yes, I agree"]');
-                if (pubYes) pubYes.checked = true;
 
                 alert("Sample application answers populated! You can now navigate through all 8 stages freely.");
             });
@@ -2387,21 +2190,11 @@
                 }
             }
 
-            // Step 2 check: at least 1 skill in Q13
-            if (stepNum === 2) {
-                const selectedSkills = currentSection.querySelectorAll('input[name="skillsOffered"]:checked');
-                if (selectedSkills.length === 0) {
-                    alert("Please select at least one skill you can offer to a team in Question 13.");
-                    currentSection.querySelector('#skillsOfferedContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    return false;
-                }
-            }
-
-            // Step 3 check: at least 1 environmental area in Q19
+            // Step 3 check: at least 1 environmental area in Q15
             if (stepNum === 3) {
                 const selectedAreas = currentSection.querySelectorAll('input[name="environmentalInterests"]:checked');
                 if (selectedAreas.length === 0) {
-                    alert("Please select at least one environmental area you are interested in for Question 19.");
+                    alert("Please select at least one environmental area you are interested in for Question 15.");
                     return false;
                 }
             }
@@ -2487,7 +2280,6 @@
             btnSubmit.disabled = true;
 
             try {
-                const skillsOffered = Array.from(document.querySelectorAll('input[name="skillsOffered"]:checked')).map(el => el.value);
                 const environmentalInterests = Array.from(document.querySelectorAll('input[name="environmentalInterests"]:checked')).map(el => el.value);
                 const collabSkills = Array.from(document.querySelectorAll('input[name="collabSkills"]:checked')).map(el => el.value);
 
@@ -2518,25 +2310,18 @@
                     languages: document.getElementById('languages').value.trim(),
                     referralSource: document.getElementById('referralSource').value,
 
-                    // Step 2: Education & Skills
+                    // Step 2: Education & Background
                     currentStatus: document.querySelector('input[name="currentStatus"]:checked')?.value || '',
                     currentStatusOther: document.getElementById('currentStatusOther')?.value.trim() || '',
                     fieldOfStudy: document.getElementById('fieldOfStudy').value.trim(),
-                    skillsOffered: skillsOffered,
-                    skillsOfferedOther: document.getElementById('skillsOfferedOther')?.value.trim() || '',
-                    skillToStrengthen: document.getElementById('skillToStrengthen').value.trim(),
 
                     // Step 3: Action & Solutions
                     previousParticipation: document.querySelector('input[name="previousParticipation"]:checked')?.value || '',
-                    projectContribution: document.getElementById('projectContribution').value.trim(),
-                    organizedActivity: document.getElementById('organizedActivity').value.trim(),
                     actionPlan30Days: document.getElementById('actionPlan30Days').value.trim(),
                     environmentalInterests: environmentalInterests,
-                    environmentalInterestsOther: document.getElementById('environmentalInterestsOther')?.value.trim() || '',
 
                     // Step 4: Leadership
                     initiativeExample: document.getElementById('initiativeExample').value.trim(),
-                    teamRole: document.querySelector('input[name="teamRole"]:checked')?.value || '',
                     leadMissionInterest: document.querySelector('input[name="leadMissionInterest"]:checked')?.value || '',
 
                     // Step 5: Motivation
@@ -2555,11 +2340,9 @@
                     collaborativeSkills: collabSkills,
                     sharedOutputWillingness: document.querySelector('input[name="sharedOutputWillingness"]:checked')?.value || '',
 
-                    // Step 8: Certificate Fee & Consent
+                    // Step 8: Certificate Fee & Declaration
                     certificateFeeAcknowledged: document.querySelector('input[name="certificateFeeAcknowledged"]:checked')?.value || '',
                     declarationConsent: document.getElementById('declarationConsent').checked,
-                    alumniContactConsent: document.querySelector('input[name="alumniContactConsent"]:checked')?.value || 'Not specified',
-                    publicDirectoryConsent: document.querySelector('input[name="publicDirectoryConsent"]:checked')?.value || 'Not specified',
 
                     submittedAt: serverTimestamp(),
                     applicationStatus: "pending"
