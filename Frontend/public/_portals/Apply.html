@@ -75,7 +75,7 @@
             --accent-hover: #E2FF9E;
             --border: #DDE3E0;
             --border-light: #E8EEEC;
-            --danger: #DC2626;
+            --danger: #B91C1C;
             --danger-bg: #FEF3F2;
             --danger-border: #FECDCA;
         }
@@ -180,10 +180,9 @@
             display: none;
             margin-top: 10px;
             padding: 12px 16px;
-            border-radius: 6px;
+            border-radius: 10px;
             background: var(--danger-bg);
             border: 1px solid var(--danger-border);
-            border-left: 4px solid var(--danger);
             color: var(--danger);
             font-size: 13.5px;
             font-weight: 500;
@@ -199,13 +198,12 @@
         .fee-notice-card {
             background: var(--surface-subtle);
             border: 1px solid var(--border);
-            border-left: 4px solid var(--brand);
-            border-radius: 8px;
+            border-radius: 12px;
             padding: 22px 24px;
             margin-bottom: 24px;
         }
 
-        .fee-notice-card h4 {
+        .fee-notice-card h3 {
             font-size: 14px;
             font-weight: 700;
             color: var(--brand-dark);
@@ -508,8 +506,7 @@
         .editorial-note {
             background: var(--brand-tint);
             border: 1px solid var(--border);
-            border-left: 4px solid var(--brand);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 16px 20px;
             margin-bottom: 28px;
             font-size: 14px;
@@ -605,7 +602,8 @@
 
         .form-input::placeholder,
         .form-textarea::placeholder {
-            color: #94A3B8;
+            color: #4E615E;
+            opacity: 1;
         }
 
         .form-input:hover,
@@ -894,11 +892,7 @@
     <!-- Dark Forest Hero Title -->
     <header class="apply-header">
         <div class="header-inner">
-            <div class="header-badge">
-                <i class="fa-solid fa-seedling"></i>
-                <span>Cohort V • Official Registration</span>
-            </div>
-            <h1 class="header-title">LeadGreen Fellowship Application</h1>
+            <h1 class="header-title">LeadGreen Fellowship — Cohort V Application</h1>
             <div class="header-motto">Learn. Act. Measure. Lead.</div>
             <p class="header-desc">
                 A 12-week, action-oriented fellowship conducted in English for young Africans aged 30 and under who want to understand environmental challenges, collaborate on team projects across borders, and deliver practical solutions in their communities.
@@ -1096,7 +1090,7 @@
                         <div class="headshot-dropzone" id="headshotDropzone" style="border: 2px dashed var(--border); border-radius: 8px; padding: 20px 24px; background: var(--surface-subtle); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; transition: all 0.2s ease;">
                             <div class="headshot-avatar-preview" style="width: 76px; height: 76px; border-radius: 50%; background: var(--ground); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;">
                                 <i class="fa-solid fa-user" id="headshotDefaultIcon" style="font-size: 28px; color: var(--ink-muted);"></i>
-                                <img id="headshotPreviewImg" alt="Headshot Preview" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                                <img id="headshotPreviewImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Headshot Preview" style="width: 100%; height: 100%; object-fit: cover; display: none;">
                             </div>
                             <div style="flex: 1; min-width: 220px;">
                                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
@@ -1630,10 +1624,10 @@
 
                     <!-- Certificate Payment Acknowledgment -->
                     <div class="fee-notice-card">
-                        <h4>
+                        <h3>
                             <i class="fa-solid fa-certificate" style="color: var(--brand);"></i>
                             <span>25. Certificate Payment Acknowledgment <span style="color:var(--danger)">*</span></span>
-                        </h4>
+                        </h3>
                         <p>
                             While the 12-week LeadGreen Fellowship training is free, participants who successfully complete the cohort and wish to receive an official LeadGreen Fellowship certificate will be <strong>required to pay a certificate fee at the end of the cohort</strong>. Please confirm that you understand and acknowledge this requirement.
                         </p>
@@ -1863,7 +1857,7 @@
             btnRemoveHeadshot.addEventListener('click', () => {
                 headshotDataUrl = "";
                 if (headshotFileInput) headshotFileInput.value = "";
-                headshotPreviewImg.src = "";
+                headshotPreviewImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
                 headshotPreviewImg.style.display = "none";
                 headshotDefaultIcon.style.display = "block";
                 headshotFileName.textContent = "";

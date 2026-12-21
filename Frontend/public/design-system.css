@@ -143,12 +143,34 @@
 html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: #0F4A42 #F7F9F8;
+    scrollbar-width: thin;
+}
+
+::selection {
+    background-color: #D5FF7B;
+    color: #012722;
+}
+
+a {
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 2px solid #012722;
+    outline-offset: 2px;
+}
+
+.site-footer-redesign :focus-visible,
+.apply-header :focus-visible {
+    outline-color: #D5FF7B;
 }
 
 body.lg-theme, body {
     font-family: var(--font-sans);
     background-color: var(--ground);
     color: var(--ink);
+    caret-color: #012722;
     font-size: var(--size-body);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;

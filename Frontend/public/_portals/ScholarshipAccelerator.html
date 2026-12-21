@@ -49,7 +49,7 @@
             --surface-subtle: #EDF3EC;
             --ink: #012722;
             --ink-muted: #385043;
-            --ink-subtle: #687E71;
+            --ink-subtle: #4E615E;
             --brand: #05332D;
             --brand-dark: #012722;
             --brand-tint: #E8F5ED;
@@ -305,7 +305,7 @@
 
         .question-highlight {
             background: var(--surface-subtle);
-            border-left: 4px solid var(--brand);
+            border: 1px solid var(--border);
             border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
             padding: 16px 20px;
             font-size: 15.5px;
@@ -1022,10 +1022,6 @@
     <!-- 2. Signature Portal Hero Banner -->
     <header class="portal-hero">
         <div class="portal-hero-content">
-            <span class="portal-hero-tag">
-                <i class="fa-solid fa-earth-africa"></i>
-                <span id="heroTagText">LeadGreen Fellowship Presents</span>
-            </span>
             <h1 class="portal-hero-title" id="heroTitle">
                 Study Abroad <span>Scholarship Accelerator Programme</span>
             </h1>
@@ -1055,7 +1051,6 @@
                     </div>
 
                     <div class="panel-header-wrap" style="margin-top: 6px;">
-                        <span class="panel-badge" id="presentsBadge">LeadGreen Fellowship Presents</span>
                         <h2 class="panel-title" id="programmeHeading">STUDY ABROAD SCHOLARSHIP ACCELERATOR PROGRAMME.</h2>
                     </div>
 
@@ -1147,7 +1142,6 @@
             <!-- RIGHT COLUMN: Sticky Checkout Card -->
             <aside class="checkout-panel-column" id="register">
                 <div class="checkout-card" data-ui>
-                    <span class="checkout-tag-pill" id="checkoutTag">Official Registration</span>
                     <h2 class="checkout-heading" id="checkoutTitle">Study Abroad Scholarship Accelerator</h2>
                     <p class="checkout-subtext" id="checkoutDesc">
                         Enter your details and select your preferred language to proceed securely to Selar checkout.
@@ -1401,7 +1395,8 @@
             document.getElementById('navHome').textContent = t.navHome;
             document.getElementById('navAbout').textContent = t.navAbout;
             document.getElementById('navFellows').textContent = t.navFellows;
-            document.getElementById('heroTagText').textContent = t.heroTag;
+            const heroTagEl = document.getElementById('heroTagText');
+            if (heroTagEl) heroTagEl.textContent = t.heroTag;
             document.getElementById('heroTitle').innerHTML = t.heroTitleHtml;
             document.getElementById('heroDesc').textContent = t.heroDesc;
 
@@ -1409,7 +1404,8 @@
             document.getElementById('introLead').textContent = t.introLead;
             document.getElementById('questionLine').innerHTML = t.questionHtml;
             document.getElementById('answersLine').textContent = t.answersLine;
-            document.getElementById('presentsBadge').textContent = t.presentsBadge;
+            const presentsBadgeEl = document.getElementById('presentsBadge');
+            if (presentsBadgeEl) presentsBadgeEl.textContent = t.presentsBadge;
             document.getElementById('programmeHeading').textContent = t.programmeHeading;
             document.getElementById('programmeDesc').textContent = t.programmeDesc;
             document.getElementById('learnHeading').textContent = t.learnHeading;
@@ -1425,7 +1421,8 @@
             });
 
             // Checkout Card
-            document.getElementById('checkoutTag').textContent = t.tag;
+            const checkoutTagEl = document.getElementById('checkoutTag');
+            if (checkoutTagEl) checkoutTagEl.textContent = t.tag;
             document.getElementById('checkoutTitle').textContent = t.title;
             document.getElementById('checkoutDesc').textContent = t.desc;
             document.getElementById('lblName').textContent = t.lblName;
