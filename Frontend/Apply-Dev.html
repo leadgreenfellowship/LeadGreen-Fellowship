@@ -9,7 +9,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>Cohort V Application & Registration — LeadGreen Fellowship</title>
-    <meta name="description" content="Apply for Cohort V of the LeadGreen Fellowship. A 16-week, action-oriented leadership programme for young Africans delivering practical environmental solutions.">
+    <meta name="description" content="Apply for Cohort V of the LeadGreen Fellowship. A 12-week, action-oriented leadership programme in English for young Africans aged 30 and under delivering practical environmental solutions.">
     <link rel="canonical" href="https://leadgreenfellowship.com/Apply.html">
 
     <!-- Favicon for Google Search & Browsers -->
@@ -18,13 +18,14 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="shortcut icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#032F35">
 
     <!-- OpenGraph & Social Sharing Meta Tags -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://leadgreenfellowship.com/Apply.html">
     <meta property="og:site_name" content="LeadGreen Fellowship">
     <meta property="og:title" content="Cohort V Application & Registration — LeadGreen Fellowship">
-    <meta property="og:description" content="Apply for Cohort V of the LeadGreen Fellowship. A 16-week, action-oriented leadership programme for young Africans delivering practical environmental solutions.">
+    <meta property="og:description" content="Apply for Cohort V of the LeadGreen Fellowship. A 12-week, action-oriented leadership programme in English for young Africans aged 30 and under delivering practical environmental solutions.">
     <meta property="og:image" content="https://leadgreenfellowship.com/og-image.png">
 
     <!-- Schema.org BreadcrumbList for Sitelinks Hierarchy -->
@@ -52,31 +53,31 @@
     <!-- Google Fonts & Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Unified LeadGreen Design System Tokens -->
-    <link rel="stylesheet" href="global.css?v=20261023">
-    <link rel="stylesheet" href="design-system.css?v=20261023">
+
+    <!-- Unified LeadGreen V2 Design System Tokens -->
+    <link rel="stylesheet" href="design-system.css?v=20261215">
 
     <style>
         :root {
-            --ground: #F6F8F5;
+            --ground: #E6EADC;
             --surface: #FFFFFF;
-            --surface-subtle: #FAFCF9;
-            --stage-bg: #EAEFEA;
-            --ink: #0D2B1D;
-            --ink-muted: #3F574A;
-            --ink-subtle: #6D8275;
-            --brand: #0E8549;
-            --brand-dark: #0A6337;
-            --brand-tint: #EAF4EE;
-            --border: #D8E2D7;
-            --border-light: #E7EEE6;
-            --danger: #DC2626;
-            --amber-bg: #FDF9F0;
-            --amber-border: #F0D7A7;
-            --amber-ink: #8A5308;
+            --surface-subtle: #F5F7F2;
+            --stage-bg: #DCE2D1;
+            --ink: #032F35;
+            --ink-muted: #4E6866;
+            --ink-subtle: #4E6866;
+            --brand: #10664F;
+            --brand-dark: #032F35;
+            --brand-tint: #E6EADC;
+            --accent: #B6ED3E;
+            --accent-hover: #A7E02B;
+            --border: #CFD6C3;
+            --border-light: #DDE3D2;
+            --danger: #B42318;
+            --danger-bg: #FEF3F2;
+            --danger-border: #FECDCA;
         }
 
         * {
@@ -96,22 +97,14 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Hero Banner */
+        /* Hero Banner (V2 Dark Forest Green) */
         .apply-header {
-            background: linear-gradient(135deg, #0A6337 0%, #0D2B1D 100%);
+            background-color: var(--brand-dark);
             color: #FFFFFF;
             padding: 56px 24px 88px;
             text-align: center;
             position: relative;
-            overflow: hidden;
-        }
-
-        .apply-header::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 50% 30%, rgba(110, 231, 183, 0.16), transparent 70%);
-            pointer-events: none;
+            border-bottom: 1px solid var(--brand);
         }
 
         .header-inner {
@@ -125,44 +118,91 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #A7F3D0;
-            padding: 5px 14px;
+            background: rgba(182, 237, 62, 0.14);
+            color: var(--accent);
+            padding: 6px 16px;
             border-radius: 9999px;
-            font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: 1px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             margin-bottom: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(8px);
+            border: 1px solid rgba(182, 237, 62, 0.35);
         }
 
         .header-title {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(30px, 4.2vw, 44px);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: clamp(30px, 4.2vw, 48px);
             font-weight: 700;
             color: #FFFFFF;
-            line-height: 1.18;
+            line-height: 1.12;
             margin-bottom: 10px;
-            letter-spacing: -0.4px;
+            letter-spacing: -0.03em;
         }
 
         .header-motto {
-            font-size: 13.5px;
-            font-weight: 800;
-            color: #34D399;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
             text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
+            letter-spacing: 0.12em;
+            margin-bottom: 14px;
         }
 
         .header-desc {
-            font-size: 15.5px;
-            color: #D1E5DA;
-            max-width: 640px;
+            font-size: 16px;
+            color: var(--ground);
+            max-width: 660px;
             margin: 0 auto;
             line-height: 1.6;
+        }
+
+        .eligibility-alert {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            border-left: 4px solid var(--danger);
+            color: var(--danger);
+            font-size: 13.5px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .eligibility-alert.show {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .fee-notice-card {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--brand);
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 24px;
+        }
+
+        .fee-notice-card h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fee-notice-card p {
+            font-size: 14px;
+            color: var(--ink);
+            line-height: 1.65;
+            margin-bottom: 16px;
         }
 
         /* Two-Column App Layout */
@@ -189,8 +229,7 @@
         .sidebar-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(13, 43, 29, 0.04);
+            border-radius: 8px;
             overflow: hidden;
         }
 
@@ -222,8 +261,8 @@
         }
 
         .progress-track {
-            height: 6px;
-            background: #EAEFEA;
+            height: 8px;
+            background: var(--border);
             border-radius: 9999px;
             overflow: hidden;
             margin-top: 10px;
@@ -231,9 +270,9 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #10B981, #0E8549);
+            background: var(--brand);
             width: 12.5%;
-            transition: width 0.3s ease;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .progress-meta {
@@ -241,6 +280,7 @@
             justify-content: space-between;
             font-size: 12.5px;
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
             color: var(--ink);
             margin-top: 6px;
         }
@@ -305,9 +345,9 @@
         }
 
         .step-nav-btn.completed .step-num {
-            background: #D1FAE5;
-            border-color: #10B981;
-            color: #047857;
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--brand-dark);
         }
 
         .step-nav-btn .step-title-text {
@@ -378,6 +418,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             font-size: 13px;
             font-weight: 700;
             color: var(--brand-dark);
@@ -386,16 +427,23 @@
 
         .mobile-nav-pills {
             display: flex;
+            align-items: center;
             gap: 6px;
+            flex-shrink: 0;
         }
 
         .mobile-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
             background: #FFFFFF;
             border: 1px solid var(--border);
             border-radius: 6px;
-            padding: 10px 12px;
-            min-height: 44px;
-            min-width: 44px;
+            padding: 8px 12px;
+            min-height: 40px;
             box-sizing: border-box;
             font-size: 12px;
             font-weight: 600;
@@ -409,8 +457,7 @@
             min-width: 0;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: 0 4px 24px rgba(13, 43, 29, 0.04);
+            border-radius: 8px;
             padding: 44px 48px;
         }
 
@@ -455,17 +502,17 @@
         }
 
         .section-title {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(24px, 3vw, 30px);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: clamp(24px, 3vw, 32px);
             font-weight: 700;
             color: var(--ink);
-            letter-spacing: -0.3px;
+            letter-spacing: -0.025em;
             margin-bottom: 8px;
-            line-height: 1.25;
+            line-height: 1.2;
         }
 
         .section-desc {
-            font-size: 14.5px;
+            font-size: 15px;
             color: var(--ink-muted);
             line-height: 1.6;
         }
@@ -473,19 +520,19 @@
         /* Callout Notes */
         .editorial-note {
             background: var(--brand-tint);
-            border: 1px solid #BBF7D0;
+            border: 1px solid var(--border);
             border-left: 4px solid var(--brand);
-            border-radius: 12px;
+            border-radius: 8px;
             padding: 16px 20px;
             margin-bottom: 28px;
             font-size: 14px;
-            color: #14532D;
+            color: var(--brand-dark);
             line-height: 1.6;
         }
 
         .editorial-note strong {
             font-weight: 700;
-            color: #064E3B;
+            color: var(--brand-dark);
         }
 
         /* Checklist Box */
@@ -583,9 +630,9 @@
         .form-input:focus,
         .form-select:focus,
         .form-textarea:focus {
-            outline: none;
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
             border-color: var(--brand);
-            box-shadow: 0 0 0 3.5px rgba(14, 133, 73, 0.12);
             background-color: #FFFFFF;
         }
 
@@ -636,7 +683,7 @@
 
         .choice-item:has(input:checked) {
             border-color: var(--brand);
-            background: #F0FDF4;
+            background: var(--brand-tint);
             color: var(--brand-dark);
             font-weight: 600;
         }
@@ -665,7 +712,7 @@
 
         .check-card:has(input:checked) {
             border-color: var(--brand);
-            background: #F0FDF4;
+            background: var(--brand-tint);
             color: var(--brand-dark);
         }
 
@@ -707,9 +754,10 @@
             display: inline-block;
             font-size: 12px;
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
             color: var(--brand-dark);
             background: var(--brand-tint);
-            border: 1px solid #BBF7D0;
+            border: 1px solid var(--border);
             padding: 2px 10px;
             border-radius: 9999px;
             margin-left: 8px;
@@ -771,17 +819,15 @@
 
         .btn-action-next,
         .btn-action-submit {
-            background: linear-gradient(135deg, #0E8549 0%, #0A6337 100%);
-            color: #FFFFFF;
-            box-shadow: 0 4px 14px rgba(14, 133, 73, 0.22);
+            background-color: var(--accent);
+            color: var(--brand-dark);
             margin-left: auto;
         }
 
         .btn-action-next:hover,
         .btn-action-submit:hover {
-            background: linear-gradient(135deg, #0A6337 0%, #074B2A 100%);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(14, 133, 73, 0.3);
+            background-color: var(--accent-hover);
+            color: var(--brand-dark);
         }
 
         .btn-action-submit:disabled,
@@ -838,7 +884,7 @@
             }
         }
     </style>
-    <script src="portal-nav.js?v=20261023" defer></script>
+    <script src="portal-nav.js?v=20261215" defer></script>
 </head>
 
 <body>
@@ -846,18 +892,20 @@
     <nav class="portal-nav" aria-label="Official Navigation">
         <div class="nav-inner">
             <a href="index.html" class="nav-brand-group">
-                <img src="Logo name green.png" alt="LeadGreen Fellowship" class="nav-brand-img">
-                <span class="nav-registry-tag">Cohort V Admissions</span>
+                <svg width="28" height="28" viewBox="0 0 512 512" fill="#10664F" aria-hidden="true" style="flex-shrink:0;"><polygon points="194,42 260,85 197,185 131,87"/><polygon points="262,158 288,48 365,62 378,136"/><polygon points="64,142 141,134 167,249 52,221"/><polygon points="326,194 422,133 471,195 422,258"/><polygon points="40,312 91,251 190,312 92,378"/><polygon points="344,261 461,285 446,365 369,374"/><polygon points="253,419 313,320 378,421 320,469"/><polygon points="131,366 250,344 223,459 146,446"/></svg>
+                <span class="nav-brand-wordmark">LeadGreen Fellowship</span>
             </a>
             <div class="nav-actions">
-                <a href="index.html" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Home</a>
+                <a href="index.html" class="nav-link">Home</a>
                 <a href="About.html" class="nav-link">About</a>
-                <a href="Fellowspage.html" class="nav-link">Meet Fellows</a>
+                <a href="Fellowspage.html" class="nav-link">Fellows</a>
+                <a href="CertificatePortal.html" class="nav-link">Certificates</a>
+                <a href="Contact.html" class="nav-link">Contact</a>
             </div>
         </div>
     </nav>
 
-    <!-- Emerald Editorial Hero Title -->
+    <!-- Dark Forest Hero Title -->
     <header class="apply-header">
         <div class="header-inner">
             <div class="header-badge">
@@ -867,7 +915,7 @@
             <h1 class="header-title">LeadGreen Fellowship Application</h1>
             <div class="header-motto">Learn. Act. Measure. Lead.</div>
             <p class="header-desc">
-                A 16-week, action-oriented fellowship for young Africans who want to understand environmental challenges, collaborate across borders, and deliver practical solutions in their communities.
+                A 12-week, action-oriented fellowship conducted in English for young Africans aged 30 and under who want to understand environmental challenges, collaborate on team projects across borders, and deliver practical solutions in their communities.
             </p>
         </div>
     </header>
@@ -915,7 +963,7 @@
                     </button>
                     <button type="button" class="step-nav-btn" data-step="2">
                         <span class="step-num">2</span>
-                        <span class="step-title-text">Education & Skills</span>
+                        <span class="step-title-text">Education & Background</span>
                         <i class="fa-solid fa-chevron-right arrow-indicator"></i>
                     </button>
                     <button type="button" class="step-nav-btn" data-step="3">
@@ -945,7 +993,7 @@
                     </button>
                     <button type="button" class="step-nav-btn" data-step="8">
                         <span class="step-num">8</span>
-                        <span class="step-title-text">Consent & Declaration</span>
+                        <span class="step-title-text">Fee & Declaration</span>
                         <i class="fa-solid fa-chevron-right arrow-indicator"></i>
                     </button>
                 </nav>
@@ -976,7 +1024,7 @@
                     </div>
 
                     <div class="editorial-note">
-                        <strong>Before you begin:</strong> Please complete all required sections. Be specific and honest: we are interested in your actions, ideas, learning goals and willingness to contribute—not only your passion for the environment. Estimated completion time: 20–30 minutes.
+                        <strong>Before you begin:</strong> LeadGreen Fellowship Cohort V is a <strong>12-week</strong> programme conducted strictly in <strong>English</strong> for young Africans aged <strong>30 and under</strong>. Please complete all required sections honestly. Note that while the 12-week training is free, graduates are required to pay a <strong>certificate fee at the end of the cohort</strong> to receive their official certificate.
                     </div>
 
                     <!-- Applicant Checklist -->
@@ -987,19 +1035,23 @@
                         </div>
                         <label class="check-card">
                             <input type="checkbox" id="chkProgram" required>
-                            <span>I have read the programme description and understand the 16-week commitment.</span>
+                            <span>I have read the programme description and understand the <strong>12-week</strong> commitment.</span>
                         </label>
                         <label class="check-card">
-                            <input type="checkbox" id="chkAccurate" required>
-                            <span>I can provide accurate contact and background information.</span>
+                            <input type="checkbox" id="chkAgeEnglish" required>
+                            <span>I confirm that I am <strong>30 years old or younger</strong> and can speak, understand (hear), and communicate comfortably in <strong>English</strong>.</span>
                         </label>
                         <label class="check-card">
                             <input type="checkbox" id="chkMission" required>
-                            <span>I am ready to participate in a practical environmental mission.</span>
+                            <span>I am available and ready to participate in a required environmental <strong>team project</strong>.</span>
                         </label>
                         <label class="check-card">
-                            <input type="checkbox" id="chkGuarantee" required>
-                            <span>I understand that submitting this form does not guarantee selection.</span>
+                            <input type="checkbox" id="chkCertificateFee" required>
+                            <span>I understand that I will be required to <strong>pay for my certificate at the end of the cohort</strong> upon completing the fellowship.</span>
+                        </label>
+                        <label class="check-card">
+                            <input type="checkbox" id="chkAccurate" required>
+                            <span>I can provide accurate contact and background information and understand that submitting this form does not guarantee selection.</span>
                         </label>
                     </div>
 
@@ -1043,32 +1095,37 @@
                             </label>
                             <input type="text" class="form-input" id="city" name="city" placeholder="e.g. Lagos, Nairobi, Accra..." required>
                         </div>
-                        <div class="form-group" style="max-width: 160px; min-width: 120px;">
+                        <div class="form-group" style="max-width: 200px; min-width: 150px;">
                             <label class="form-label" for="age">
                                 6. Age <span class="req">*</span>
+                                <span class="subtext">Maximum age: 30 years</span>
                             </label>
-                            <input type="number" class="form-input" id="age" name="age" min="16" max="99" placeholder="e.g. 23" required>
+                            <input type="number" class="form-input" id="age" name="age" min="16" max="30" placeholder="e.g. 23" required>
                         </div>
                     </div>
+                    <div class="eligibility-alert" id="ageEligibilityAlert" role="alert" style="margin-top: -14px; margin-bottom: 24px;">
+                        <i class="fa-solid fa-circle-exclamation" style="margin-top: 2px;"></i>
+                        <span><strong>Age Eligibility Notice:</strong> LeadGreen Fellowship Cohort V is strictly open to applicants aged <strong>30 and under</strong>. Applicants above 30 years old are not eligible to apply.</span>
+                    </div>
 
-                    <!-- Headshot Photo Upload -->
+                    <!-- 7. Headshot Photo Upload -->
                     <div class="form-group" style="margin-bottom: 28px;">
                         <label class="form-label">
-                            Headshot Photo <span class="req">*</span>
+                            7. Headshot Photo <span class="req">*</span>
                             <span class="subtext">Upload a clear front-facing portrait photograph for your fellowship dossier and directory</span>
                         </label>
-                        <div class="headshot-dropzone" id="headshotDropzone" style="border: 2px dashed var(--border); border-radius: 14px; padding: 20px 24px; background: var(--surface-subtle); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; transition: all 0.2s ease;">
-                            <div class="headshot-avatar-preview" style="width: 76px; height: 76px; border-radius: 50%; background: #EAEFEA; border: 2px solid #CBD5E1; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
-                                <i class="fa-solid fa-user" id="headshotDefaultIcon" style="font-size: 28px; color: #94A3B8;"></i>
+                        <div class="headshot-dropzone" id="headshotDropzone" style="border: 2px dashed var(--border); border-radius: 8px; padding: 20px 24px; background: var(--surface-subtle); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; transition: all 0.2s ease;">
+                            <div class="headshot-avatar-preview" style="width: 76px; height: 76px; border-radius: 50%; background: var(--ground); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;">
+                                <i class="fa-solid fa-user" id="headshotDefaultIcon" style="font-size: 28px; color: var(--ink-muted);"></i>
                                 <img id="headshotPreviewImg" alt="Headshot Preview" style="width: 100%; height: 100%; object-fit: cover; display: none;">
                             </div>
                             <div style="flex: 1; min-width: 220px;">
                                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
-                                    <button type="button" class="btn-action" style="padding: 8px 18px; font-size: 13px; background: #FFFFFF; border: 1.5px solid var(--border); color: var(--ink); border-radius: 8px; cursor: pointer;" onclick="document.getElementById('headshotFile').click();">
+                                    <button type="button" class="btn-action" style="padding: 8px 18px; font-size: 13px; background: #FFFFFF; border: 1.5px solid var(--border); color: var(--ink); border-radius: 9999px; cursor: pointer;" onclick="document.getElementById('headshotFile').click();">
                                         <i class="fa-solid fa-cloud-arrow-up" style="color: var(--brand);"></i>
                                         <span>Choose Photo</span>
                                     </button>
-                                    <button type="button" id="btnRemoveHeadshot" style="display: none; padding: 8px 12px; font-size: 12.5px; background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; border-radius: 8px; cursor: pointer;">
+                                    <button type="button" id="btnRemoveHeadshot" style="display: none; padding: 8px 12px; font-size: 12.5px; background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); border-radius: 9999px; cursor: pointer;">
                                         <i class="fa-solid fa-trash-can"></i> Remove
                                     </button>
                                 </div>
@@ -1079,10 +1136,33 @@
                         </div>
                     </div>
 
+                    <!-- 8. English Proficiency (Medium of Instruction) -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            8. The medium of instruction for LeadGreen Fellowship Cohort V is English. Can you speak, understand (hear), and communicate comfortably in English? <span class="req">*</span>
+                            <span class="subtext">All live sessions, learning materials, and team project communications are conducted in English.</span>
+                        </label>
+                        <div class="cards-grid">
+                            <label class="choice-item">
+                                <input type="radio" name="englishProficiency" value="Yes" required>
+                                <span>Yes — I can speak, understand, and communicate comfortably in English</span>
+                            </label>
+                            <label class="choice-item">
+                                <input type="radio" name="englishProficiency" value="No" required>
+                                <span>No — I am not comfortable communicating in English</span>
+                            </label>
+                        </div>
+                        <div class="eligibility-alert" id="englishEligibilityAlert" role="alert">
+                            <i class="fa-solid fa-circle-exclamation" style="margin-top: 2px;"></i>
+                            <span><strong>Language Requirement Notice:</strong> Because the medium of instruction for Cohort V is English, applicants must be able to speak, understand, and communicate in English to participate.</span>
+                        </div>
+                    </div>
+
                     <!-- 9. Languages -->
                     <div class="form-group">
                         <label class="form-label" for="languages">
                             9. Which languages can you comfortably use to collaborate? <span class="req">*</span>
+                            <span class="subtext">English is required; list English and any additional languages you speak</span>
                         </label>
                         <input type="text" class="form-input" id="languages" name="languages" placeholder="e.g. English, French, Swahili, Yoruba..." required>
                     </div>
@@ -1107,12 +1187,12 @@
                 </div>
 
                 <!-- ==============================================
-                     STAGE 2: EDUCATION, WORK AND SKILLS
+                     STAGE 2: EDUCATION & BACKGROUND
                      ============================================== -->
                 <div class="step-section" data-step="2">
                     <div class="section-header">
                         <span class="section-step-tag">Stage 02 of 08</span>
-                        <h2 class="section-title">Education, Work and Skills</h2>
+                        <h2 class="section-title">Education & Background</h2>
                         <p class="section-desc">
                             Your background does not have to be climate-related. We welcome different disciplines and experiences.
                         </p>
@@ -1161,75 +1241,6 @@
                         </label>
                         <input type="text" class="form-input" id="fieldOfStudy" name="fieldOfStudy" placeholder="e.g. Environmental Science, Computer Science, Economics, Marketing..." required>
                     </div>
-
-                    <!-- 14. Skills you can offer (up to 5) -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            14. Select up to five skills you can offer to a team. <span class="req">*</span>
-                            <span class="counter-pill" id="skillOfferCounter">0 / 5 selected</span>
-                        </label>
-                        <div class="cards-grid" id="skillsOfferedContainer">
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Research and data analysis">
-                                <span>Research and data analysis</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Graphic design / creative media">
-                                <span>Graphic design / creative media</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Writing / storytelling / communication">
-                                <span>Writing / storytelling / communication</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Community mobilisation">
-                                <span>Community mobilisation</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Project management">
-                                <span>Project management</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Digital technology / software">
-                                <span>Digital technology / software</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Entrepreneurship / business development">
-                                <span>Entrepreneurship / business development</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Policy / advocacy">
-                                <span>Policy / advocacy</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Teaching / facilitation">
-                                <span>Teaching / facilitation</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Monitoring, evaluation and learning">
-                                <span>Monitoring, evaluation and learning</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Fundraising / grant writing">
-                                <span>Fundraising / grant writing</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="checkbox" name="skillsOffered" value="Engineering / technical skills">
-                                <span>Engineering / technical skills</span>
-                            </label>
-                        </div>
-                        <div style="margin-top: 12px;">
-                            <input type="text" class="form-input" id="skillsOfferedOther" placeholder="Other skill (optional)...">
-                        </div>
-                    </div>
-
-                    <!-- 15. Skill to strengthen -->
-                    <div class="form-group">
-                        <label class="form-label" for="skillToStrengthen">
-                            15. What is one skill you most want to strengthen during the fellowship? <span class="req">*</span>
-                        </label>
-                        <input type="text" class="form-input" id="skillToStrengthen" name="skillToStrengthen" placeholder="e.g. Climate financing, geospatial mapping, public policy..." required>
-                    </div>
                 </div>
 
                 <!-- ==============================================
@@ -1244,10 +1255,10 @@
                         </p>
                     </div>
 
-                    <!-- 16. Previous participation -->
+                    <!-- 13. Previous participation (Old Q14, Q15, Q17, Q18 removed) -->
                     <div class="form-group">
                         <label class="form-label">
-                            16. Have you previously participated in an environmental, climate, sustainability or social-impact initiative? <span class="req">*</span>
+                            13. Have you previously participated in an environmental, climate, sustainability or social-impact initiative? <span class="req">*</span>
                         </label>
                         <div class="cards-grid-3">
                             <label class="choice-item">
@@ -1261,34 +1272,18 @@
                         </div>
                     </div>
 
-                    <!-- 17. Describe project -->
-                    <div class="form-group">
-                        <label class="form-label" for="projectContribution">
-                            17. Describe one project, activity or initiative you have contributed to. What problem did it address, what was your role and what changed as a result? <span class="req">*</span>
-                        </label>
-                        <textarea class="form-textarea" id="projectContribution" name="projectContribution" placeholder="Be specific about the context, what actions you personally took, and any observable results..." required></textarea>
-                    </div>
-
-                    <!-- 18. Organised activity -->
-                    <div class="form-group">
-                        <label class="form-label" for="organizedActivity">
-                            18. Have you ever organised an event, campaign, community activity or volunteer team? Briefly describe what you did. <span class="req">*</span>
-                        </label>
-                        <textarea class="form-textarea" id="organizedActivity" name="organizedActivity" placeholder="Tell us what you organized, who participated, and what the outcome was..." required></textarea>
-                    </div>
-
-                    <!-- 23. 30 days action plan -->
+                    <!-- 14. 30 days action plan -->
                     <div class="form-group">
                         <label class="form-label" for="actionPlan30Days">
-                            23. Imagine you have 30 days and very limited resources. What would you do first to address an environmental problem in your community? List your first three actions. <span class="req">*</span>
+                            14. Imagine you have 30 days and very limited resources. What would you do first to address an environmental problem in your community? List your first three actions. <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="actionPlan30Days" name="actionPlan30Days" placeholder="Action 1:&#10;Action 2:&#10;Action 3:" required></textarea>
                     </div>
 
-                    <!-- 25. Environmental areas of interest -->
+                    <!-- 15. Environmental areas of interest -->
                     <div class="form-group">
                         <label class="form-label">
-                            25. Which environmental area(s) are you most interested in? <span class="req">*</span>
+                            15. Which environmental area(s) are you most interested in? <span class="req">*</span>
                             <span class="subtext">Select all that apply</span>
                         </label>
                         <div class="cards-grid">
@@ -1337,9 +1332,6 @@
                                 <span>Sustainable cities & transport</span>
                             </label>
                         </div>
-                        <div style="margin-top: 12px;">
-                            <input type="text" class="form-input" id="environmentalInterestsOther" placeholder="Other environmental area (optional)...">
-                        </div>
                     </div>
                 </div>
 
@@ -1355,69 +1347,20 @@
                         </p>
                     </div>
 
-                    <!-- 26. Initiative without being asked -->
+                    <!-- 16. Initiative without being asked -->
                     <div class="form-group">
                         <label class="form-label" for="initiativeExample">
-                            26. Tell us about a time you took initiative to solve a problem without being asked. What happened? <span class="req">*</span>
+                            16. Tell us about a time you took initiative to solve a problem without being asked. What happened? <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="initiativeExample" name="initiativeExample" placeholder="Describe the situation, what made you take action, and the outcome..." required></textarea>
                     </div>
 
-                    <!-- 27. Team role -->
+                    <!-- 17. Lead team mission (Old Q27, Q29 removed; Maybe option removed) -->
                     <div class="form-group">
                         <label class="form-label">
-                            27. What role do you most naturally take in a team? <span class="req">*</span>
+                            17. Would you be interested in leading or coordinating a team mission? <span class="req">*</span>
                         </label>
                         <div class="cards-grid">
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Team leader / coordinator" required>
-                                <span>Team leader / coordinator</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Researcher / analyst" required>
-                                <span>Researcher / analyst</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Strategist / problem-solver" required>
-                                <span>Strategist / problem-solver</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Communicator / storyteller" required>
-                                <span>Communicator / storyteller</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Creative / designer" required>
-                                <span>Creative / designer</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Organiser / operations" required>
-                                <span>Organiser / operations</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="Implementer / field lead" required>
-                                <span>Implementer / field lead</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="teamRole" value="I adapt to what the team needs" required>
-                                <span>I adapt to what the team needs</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- 29. Skills/resources contribution -->
-                    <div class="form-group">
-                        <label class="form-label" for="peerContribution">
-                            29. What specific skills, knowledge or resources can you contribute to other fellows and their projects? <span class="req">*</span>
-                        </label>
-                        <textarea class="form-textarea" id="peerContribution" name="peerContribution" placeholder="Think about practical tools, networks, local context, technical abilities or guidance you can offer..." required></textarea>
-                    </div>
-
-                    <!-- 30. Lead team mission -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            30. Would you be interested in leading or coordinating a team mission? <span class="req">*</span>
-                        </label>
-                        <div class="cards-grid-3">
                             <label class="choice-item">
                                 <input type="radio" name="leadMissionInterest" value="Yes" required>
                                 <span>Yes</span>
@@ -1425,10 +1368,6 @@
                             <label class="choice-item">
                                 <input type="radio" name="leadMissionInterest" value="No" required>
                                 <span>No</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="leadMissionInterest" value="Maybe, with support" required>
-                                <span>Maybe, with support</span>
                             </label>
                         </div>
                     </div>
@@ -1446,34 +1385,26 @@
                         </p>
                     </div>
 
-                    <!-- 31. Why Cohort V -->
+                    <!-- 18. Why Cohort V -->
                     <div class="form-group">
                         <label class="form-label" for="whyCohortV">
-                            31. Why do you want to join LeadGreen Fellowship Cohort V? <span class="req">*</span>
+                            18. Why do you want to join LeadGreen Fellowship Cohort V? <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="whyCohortV" name="whyCohortV" placeholder="Explain your motivation, why now, and what you hope to gain and give back..." required></textarea>
                     </div>
 
-                    <!-- 32. 3 Skills to develop -->
+                    <!-- 19. 3 Skills to develop -->
                     <div class="form-group">
                         <label class="form-label" for="skillsToDevelop">
-                            32. What are the three most important skills or areas of knowledge you hope to develop? <span class="req">*</span>
+                            19. What are the three most important skills or areas of knowledge you hope to develop? <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="skillsToDevelop" name="skillsToDevelop" placeholder="1. &#10;2. &#10;3. " required></textarea>
                     </div>
 
-                    <!-- 33. Experience successful -->
-                    <div class="form-group">
-                        <label class="form-label" for="successCriteria">
-                            33. What would make your 16-week LeadGreen experience successful? <span class="req">*</span>
-                        </label>
-                        <textarea class="form-textarea" id="successCriteria" name="successCriteria" placeholder="What tangible results, milestones or connections would signify real success for you?" required></textarea>
-                    </div>
-
-                    <!-- 34. 5 Years vision -->
+                    <!-- 20. 5 Years vision (Old Q33 removed) -->
                     <div class="form-group">
                         <label class="form-label" for="fiveYearVision">
-                            34. Where do you see yourself contributing to Africa's environmental and climate solutions ecosystem in the next five years? <span class="req">*</span>
+                            20. Where do you see yourself contributing to Africa's environmental and climate solutions ecosystem in the next five years? <span class="req">*</span>
                         </label>
                         <textarea class="form-textarea" id="fiveYearVision" name="fiveYearVision" placeholder="Share your long-term ambitions, leadership trajectory and vision for African environmental resilience..." required></textarea>
                     </div>
@@ -1487,14 +1418,14 @@
                         <span class="section-step-tag">Stage 06 of 08</span>
                         <h2 class="section-title">Availability and Mission Commitment</h2>
                         <p class="section-desc">
-                            Cohort V is designed around participation, collaboration and practical action.
+                            Cohort V is a 12-week programme designed around participation, collaboration and required team projects.
                         </p>
                     </div>
 
-                    <!-- 35. Weekly hours -->
+                    <!-- 21. Weekly hours -->
                     <div class="form-group">
                         <label class="form-label">
-                            35. How many hours per week can you realistically dedicate to the fellowship? <span class="req">*</span>
+                            21. How many hours per week can you realistically dedicate to the fellowship? <span class="req">*</span>
                         </label>
                         <div class="cards-grid">
                             <label class="choice-item">
@@ -1516,10 +1447,10 @@
                         </div>
                     </div>
 
-                    <!-- 36. 16-week commitment -->
+                    <!-- 22. 12-week commitment -->
                     <div class="form-group">
                         <label class="form-label">
-                            36. Are you able to commit to the full 16-week programme? <span class="req">*</span>
+                            22. Are you able to commit to the full 12-week programme? <span class="req">*</span>
                         </label>
                         <div class="cards-grid-3">
                             <label class="choice-item">
@@ -1537,10 +1468,10 @@
                         </div>
                     </div>
 
-                    <!-- 37. Pan-African collaboration -->
+                    <!-- 23. Pan-African collaboration -->
                     <div class="form-group">
                         <label class="form-label">
-                            37. Are you willing to collaborate with fellows from other African countries? <span class="req">*</span>
+                            23. Are you willing to collaborate with fellows from other African countries? <span class="req">*</span>
                         </label>
                         <div class="cards-grid-3">
                             <label class="choice-item">
@@ -1558,23 +1489,19 @@
                         </div>
                     </div>
 
-                    <!-- 38. Practical mission participation -->
+                    <!-- 24. Required team project participation (Updated Old Q38) -->
                     <div class="form-group">
                         <label class="form-label">
-                            38. Are you willing to participate in at least one practical environmental mission during the fellowship? <span class="req">*</span>
+                            24. Are you available to participate in a team project? You will be required to participate in a team project. Are you comfortable with participating in a team project? <span class="req">*</span>
                         </label>
-                        <div class="cards-grid-3">
+                        <div class="cards-grid">
                             <label class="choice-item">
                                 <input type="radio" name="participateMission" value="Yes" required>
-                                <span>Yes</span>
+                                <span>Yes, I am available and comfortable participating in a team project</span>
                             </label>
                             <label class="choice-item">
                                 <input type="radio" name="participateMission" value="No" required>
                                 <span>No</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="participateMission" value="I would like to learn more" required>
-                                <span>Would like to learn more</span>
                             </label>
                         </div>
                     </div>
@@ -1697,48 +1624,10 @@
                         </div>
                     </div>
 
-                    <!-- 41. Strongest skills -->
-                    <div class="form-group">
-                        <label class="form-label" for="strongestSkills">
-                            41. List up to three skills you consider your strongest. For each, state your proficiency (Beginner, Intermediate, Advanced or Expert). <span class="req">*</span>
-                        </label>
-                        <textarea class="form-textarea" id="strongestSkills" name="strongestSkills" placeholder="1. Skill name — Advanced&#10;2. Skill name — Intermediate&#10;3. Skill name — Expert" required></textarea>
-                    </div>
-
-                    <!-- 42. Tools & software -->
-                    <div class="form-group">
-                        <label class="form-label" for="toolsAndMethods">
-                            42. Which tools, software, programming languages, equipment or research methods can you use? <span class="req">*</span>
-                            <span class="subtext">e.g. Python, Figma, Excel, R, SPSS, QGIS, GitHub, laboratory equipment</span>
-                        </label>
-                        <textarea class="form-textarea" id="toolsAndMethods" name="toolsAndMethods" placeholder="e.g. Python, GIS/QGIS, Excel, Canva, Figma, Laboratory testing..." required></textarea>
-                    </div>
-
-                    <!-- 48. Multidisciplinary & cross-border willingness -->
+                    <!-- 25. Shared output willingness (Old Q41, Q42, Q48 removed) -->
                     <div class="form-group">
                         <label class="form-label">
-                            48. Are you willing to work with fellows from other disciplines and countries, including on tasks outside your strongest skill area? <span class="req">*</span>
-                        </label>
-                        <div class="cards-grid-3">
-                            <label class="choice-item">
-                                <input type="radio" name="crossDisciplineWillingness" value="Yes" required>
-                                <span>Yes</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="crossDisciplineWillingness" value="No" required>
-                                <span>No</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="crossDisciplineWillingness" value="Yes, with guidance" required>
-                                <span>Yes, with guidance</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- 49. Shared output willingness -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            49. Are you willing to contribute to a shared final output, such as a research paper, prototype, report, campaign or community project? <span class="req">*</span>
+                            25. Are you willing to contribute to a shared final output, such as a research paper, prototype, report, campaign or community project? <span class="req">*</span>
                         </label>
                         <div class="cards-grid-3">
                             <label class="choice-item">
@@ -1758,15 +1647,36 @@
                 </div>
 
                 <!-- ==============================================
-                     STAGE 8: FINAL STATEMENT AND CONSENT
+                     STAGE 8: CERTIFICATE FEE & DECLARATION
                      ============================================== -->
                 <div class="step-section" data-step="8">
                     <div class="section-header">
                         <span class="section-step-tag">Stage 08 of 08</span>
-                        <h2 class="section-title">Final Statement & Consent</h2>
+                        <h2 class="section-title">Certificate Fee & Declaration</h2>
                         <p class="section-desc">
-                            Please review your consents and declarations carefully before final submission.
+                            Please review the certificate payment policy and applicant declaration carefully before final submission.
                         </p>
+                    </div>
+
+                    <!-- Certificate Payment Acknowledgment -->
+                    <div class="fee-notice-card">
+                        <h4>
+                            <i class="fa-solid fa-certificate" style="color: var(--brand);"></i>
+                            <span>26. Certificate Payment Acknowledgment <span style="color:var(--danger)">*</span></span>
+                        </h4>
+                        <p>
+                            While the 12-week LeadGreen Fellowship training is free, participants who successfully complete the cohort and wish to receive an official LeadGreen Fellowship certificate will be <strong>required to pay a certificate fee at the end of the cohort</strong>. Please confirm that you understand and acknowledge this requirement.
+                        </p>
+                        <div class="cards-grid">
+                            <label class="choice-item">
+                                <input type="radio" name="certificateFeeAcknowledged" value="Yes" required>
+                                <span>Yes — I understand I will pay for my certificate at the end of the cohort</span>
+                            </label>
+                            <label class="choice-item">
+                                <input type="radio" name="certificateFeeAcknowledged" value="No" required>
+                                <span>No</span>
+                            </label>
+                        </div>
                     </div>
 
                     <div style="background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 24px;">
@@ -1782,40 +1692,6 @@
                                 I agree to the use of my application information for selection and programme administration. <span style="color:var(--danger)">*</span>
                             </span>
                         </label>
-                    </div>
-
-                    <!-- Optional separate consent -->
-                    <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px;">
-                        <label class="form-label" style="font-weight: 600; color: var(--ink); margin-bottom: 12px;">
-                            Optional separate consent: I am happy for LeadGreen to contact me after the fellowship about alumni activities, learning opportunities, volunteering and relevant opportunities.
-                        </label>
-                        <div class="cards-grid-3">
-                            <label class="choice-item">
-                                <input type="radio" name="alumniContactConsent" value="Yes, I agree">
-                                <span>Yes, I agree</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="alumniContactConsent" value="No, I do not agree">
-                                <span>No, I do not agree</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Optional public profile consent -->
-                    <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px;">
-                        <label class="form-label" style="font-weight: 600; color: var(--ink); margin-bottom: 12px;">
-                            Optional public profile consent: If selected, I give permission for LeadGreen to publish my name, country, short biography and approved profile photograph in its public fellows/alumni directory. This is optional and does not affect selection.
-                        </label>
-                        <div class="cards-grid-3">
-                            <label class="choice-item">
-                                <input type="radio" name="publicDirectoryConsent" value="Yes, I agree">
-                                <span>Yes, I agree</span>
-                            </label>
-                            <label class="choice-item">
-                                <input type="radio" name="publicDirectoryConsent" value="No, I do not agree">
-                                <span>No, I do not agree</span>
-                            </label>
-                        </div>
                     </div>
                 </div>
 
@@ -1846,10 +1722,10 @@
         </section>
     </main>
 
-    <!-- Site Footer -->
-    <footer style="margin-top: 60px; background: var(--surface); padding: 36px 32px 24px; text-align: center; font-size: 12.5px; color: var(--ink-subtle); line-height: 1.7; border-top: 1px solid var(--border);">
+    <!-- Site Footer (V2 Dark Forest) -->
+    <footer style="margin-top: 60px; background: var(--brand-dark); padding: 36px 32px 28px; text-align: center; font-size: 13px; color: var(--ground); line-height: 1.7; border-top: 1px solid var(--brand);">
         <p>&copy; 2024–2026 LeadGreen Fellowship Initiative. Conferred by the Academic & Advisory Council.</p>
-        <p>Championing youth-led environmental leadership and community resilience across Africa. Need support? <a href="mailto:leadgreenfellowship@gmail.com" style="color: var(--brand); text-decoration: none; font-weight: 600;">Contact Admissions</a></p>
+        <p>Championing youth-led environmental leadership and community resilience across Africa. Need support? <a href="mailto:leadgreenfellowship@gmail.com" style="color: var(--accent); text-decoration: underline; font-weight: 600;">Contact Admissions</a></p>
     </footer>
 
     <!-- Firebase SDK & Client Form Controller -->
@@ -1870,13 +1746,13 @@
 
         const stepTitles = [
             "Personal Information",
-            "Education & Skills",
+            "Education & Background",
             "Environmental Action",
             "Leadership & Teamwork",
             "Motivation & Goals",
             "Availability & Commitment",
             "Impact Labs Profile",
-            "Consent & Declaration"
+            "Fee & Declaration"
         ];
         const totalSteps = 8;
         let currentStep = 1;
@@ -1913,21 +1789,44 @@
             });
         });
 
-        // 5-skill limit on Question 14
-        const skillCheckboxes = document.querySelectorAll('input[name="skillsOffered"]');
-        const skillOfferCounter = document.getElementById('skillOfferCounter');
-        skillCheckboxes.forEach(cb => {
-            cb.addEventListener('change', () => {
-                const checked = Array.from(skillCheckboxes).filter(c => c.checked);
-                if (checked.length > 5) {
-                    cb.checked = false;
-                    alert("You can select up to five skills for Question 14.");
-                    return;
-                }
-                const count = Array.from(skillCheckboxes).filter(c => c.checked).length;
-                skillOfferCounter.textContent = `${count} / 5 selected`;
-            });
-        });
+        // Live Age (max 30) & English Medium-of-Instruction Eligibility Guards
+        const ageInput = document.getElementById('age');
+        const ageEligibilityAlert = document.getElementById('ageEligibilityAlert');
+        function checkAgeEligibility() {
+            if (!ageInput) return true;
+            const raw = ageInput.value.trim();
+            if (!raw) {
+                ageInput.setCustomValidity('');
+                if (ageEligibilityAlert) ageEligibilityAlert.classList.remove('show');
+                return true;
+            }
+            const ageVal = Number(raw);
+            if (!Number.isFinite(ageVal) || ageVal > 30) {
+                ageInput.setCustomValidity('Applicants above age 30 are not eligible for LeadGreen Fellowship Cohort V.');
+                if (ageEligibilityAlert) ageEligibilityAlert.classList.add('show');
+                return false;
+            }
+            ageInput.setCustomValidity('');
+            if (ageEligibilityAlert) ageEligibilityAlert.classList.remove('show');
+            return true;
+        }
+        if (ageInput) {
+            ageInput.addEventListener('input', checkAgeEligibility);
+            ageInput.addEventListener('change', checkAgeEligibility);
+        }
+
+        const englishRadios = document.querySelectorAll('input[name="englishProficiency"]');
+        const englishEligibilityAlert = document.getElementById('englishEligibilityAlert');
+        function checkEnglishEligibility() {
+            const picked = document.querySelector('input[name="englishProficiency"]:checked');
+            if (picked && picked.value === 'No') {
+                if (englishEligibilityAlert) englishEligibilityAlert.classList.add('show');
+                return false;
+            }
+            if (englishEligibilityAlert) englishEligibilityAlert.classList.remove('show');
+            return true;
+        }
+        englishRadios.forEach(r => r.addEventListener('change', checkEnglishEligibility));
 
         // Headshot Photo Upload Controller
         const headshotFileInput = document.getElementById('headshotFile');
@@ -1981,7 +1880,7 @@
                     headshotFileName.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
                     btnRemoveHeadshot.style.display = 'inline-flex';
                     headshotDropzone.style.borderColor = 'var(--brand)';
-                    headshotDropzone.style.background = '#F0FDF4';
+                    headshotDropzone.style.background = 'var(--brand-tint)';
                 };
                 img.src = e.target.result;
             };
@@ -2016,7 +1915,7 @@
                     e.preventDefault();
                     e.stopPropagation();
                     headshotDropzone.style.borderColor = 'var(--brand)';
-                    headshotDropzone.style.background = '#ECFDF5';
+                    headshotDropzone.style.background = 'var(--brand-tint)';
                 });
             });
             ['dragleave', 'drop'].forEach(eventName => {
@@ -2068,7 +1967,7 @@
 
             // Back button
             btnPrev.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
-            if (mobilePrev) mobilePrev.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+            if (mobilePrev) mobilePrev.style.display = currentStep === 1 ? 'none' : 'inline-flex';
 
             // Skip button & mobile next
             if (btnSkip) {
@@ -2078,7 +1977,7 @@
                 }
             }
             if (mobileNext) {
-                mobileNext.style.display = currentStep === totalSteps ? 'none' : 'inline-block';
+                mobileNext.style.display = currentStep === totalSteps ? 'none' : 'inline-flex';
             }
 
             // Next / Submit button state
@@ -2140,9 +2039,10 @@
             btnFillDemo.addEventListener('click', () => {
                 // Checklist
                 document.getElementById('chkProgram').checked = true;
-                document.getElementById('chkAccurate').checked = true;
+                document.getElementById('chkAgeEnglish').checked = true;
                 document.getElementById('chkMission').checked = true;
-                document.getElementById('chkGuarantee').checked = true;
+                document.getElementById('chkCertificateFee').checked = true;
+                document.getElementById('chkAccurate').checked = true;
 
                 // Step 1
                 document.getElementById('fullName').value = "Oluwaseun Adeleke";
@@ -2151,6 +2051,10 @@
                 document.getElementById('country').value = "Nigeria";
                 document.getElementById('city').value = "Lagos";
                 document.getElementById('age').value = 24;
+                checkAgeEligibility();
+                const engYes = document.querySelector('input[name="englishProficiency"][value="Yes"]');
+                if (engYes) engYes.checked = true;
+                checkEnglishEligibility();
                 document.getElementById('languages').value = "English, Yoruba";
                 document.getElementById('referralSource').value = "LinkedIn";
 
@@ -2159,9 +2063,9 @@
                 sampleCanvas.width = 160;
                 sampleCanvas.height = 160;
                 const sCtx = sampleCanvas.getContext('2d');
-                sCtx.fillStyle = '#0E8549';
+                sCtx.fillStyle = '#032F35';
                 sCtx.fillRect(0, 0, 160, 160);
-                sCtx.fillStyle = '#FFFFFF';
+                sCtx.fillStyle = '#B6ED3E';
                 sCtx.font = 'bold 64px Inter, sans-serif';
                 sCtx.textAlign = 'center';
                 sCtx.textBaseline = 'middle';
@@ -2173,24 +2077,16 @@
                 headshotFileName.textContent = 'sample-avatar-seun.jpg (38 KB)';
                 btnRemoveHeadshot.style.display = 'inline-flex';
                 headshotDropzone.style.borderColor = 'var(--brand)';
-                headshotDropzone.style.background = '#F0FDF4';
+                headshotDropzone.style.background = 'var(--brand-tint)';
 
                 // Step 2
                 const studentRadio = document.querySelector('input[name="currentStatus"][value="Student"]');
                 if (studentRadio) studentRadio.checked = true;
                 document.getElementById('fieldOfStudy').value = "Environmental Management & Sustainability";
-                const sampleSkills = ["Research and data analysis", "Writing / storytelling / communication", "Community mobilisation"];
-                document.querySelectorAll('input[name="skillsOffered"]').forEach(cb => {
-                    cb.checked = sampleSkills.includes(cb.value);
-                });
-                skillOfferCounter.textContent = `${sampleSkills.length} / 5 selected`;
-                document.getElementById('skillToStrengthen').value = "Climate finance and grant writing";
 
                 // Step 3
                 const prevYes = document.querySelector('input[name="previousParticipation"][value="Yes"]');
                 if (prevYes) prevYes.checked = true;
-                document.getElementById('projectContribution').value = "Coordinated a campus recycling drive collecting over 1.2 tonnes of plastic waste and training 150 student volunteers.";
-                document.getElementById('organizedActivity').value = "Organized a community mangrove restoration tree planting day with 40 local youth volunteers.";
                 document.getElementById('actionPlan30Days').value = "1. Map local open dump sites\n2. Partner with 2 neighbourhood youth groups\n3. Launch a community cleanup & sorting station";
                 const sampleEnv = ["Waste management and circular economy", "Climate education and communication", "Biodiversity and conservation"];
                 document.querySelectorAll('input[name="environmentalInterests"]').forEach(cb => {
@@ -2199,16 +2095,12 @@
 
                 // Step 4
                 document.getElementById('initiativeExample').value = "Noticed severe erosion near the community school and mobilized local materials to construct water runoff channels before rainfall season.";
-                const roleRadio = document.querySelector('input[name="teamRole"][value="Team leader / coordinator"]');
-                if (roleRadio) roleRadio.checked = true;
-                document.getElementById('peerContribution').value = "Field coordination methods, stakeholder engagement techniques, and data logging.";
                 const leadMission = document.querySelector('input[name="leadMissionInterest"][value="Yes"]');
                 if (leadMission) leadMission.checked = true;
 
                 // Step 5
                 document.getElementById('whyCohortV').value = "To connect with high-impact changemakers across Africa and structure community-led climate interventions with measurable metrics.";
                 document.getElementById('skillsToDevelop').value = "1. Impact measurement\n2. Policy advocacy\n3. Cross-border project collaboration";
-                document.getElementById('successCriteria').value = "Executing an impactful team mission with verified community benefits and publishing an impact report.";
                 document.getElementById('fiveYearVision').value = "Leading a Pan-African circular economy social enterprise creating green jobs for underserved youth.";
 
                 // Step 6
@@ -2226,19 +2118,13 @@
                 document.querySelectorAll('input[name="collabSkills"]').forEach(cb => {
                     cb.checked = sampleCollab.includes(cb.value);
                 });
-                document.getElementById('strongestSkills').value = "1. Community mobilisation — Advanced\n2. Project management — Intermediate\n3. Environmental research — Intermediate";
-                document.getElementById('toolsAndMethods').value = "Excel, Google Forms, QGIS basics, Canva, Trello";
-                const crossDisc = document.querySelector('input[name="crossDisciplineWillingness"][value="Yes"]');
-                if (crossDisc) crossDisc.checked = true;
                 const sharedOut = document.querySelector('input[name="sharedOutputWillingness"][value="Yes"]');
                 if (sharedOut) sharedOut.checked = true;
 
                 // Step 8
+                const certFeeYes = document.querySelector('input[name="certificateFeeAcknowledged"][value="Yes"]');
+                if (certFeeYes) certFeeYes.checked = true;
                 document.getElementById('declarationConsent').checked = true;
-                const alumniYes = document.querySelector('input[name="alumniContactConsent"][value="Yes, I agree"]');
-                if (alumniYes) alumniYes.checked = true;
-                const pubYes = document.querySelector('input[name="publicDirectoryConsent"][value="Yes, I agree"]');
-                if (pubYes) pubYes.checked = true;
 
                 alert("Sample application answers populated! You can now navigate through all 8 stages freely.");
             });
@@ -2248,6 +2134,15 @@
         function validateStep(stepNum) {
             const currentSection = document.querySelector(`.step-section[data-step="${stepNum}"]`);
             if (!currentSection) return true;
+
+            // Step 1 strict eligibility checks first: Age <= 30 & English proficiency
+            if (stepNum === 1) {
+                if (!checkAgeEligibility()) {
+                    ageInput.reportValidity();
+                    ageEligibilityAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return false;
+                }
+            }
 
             // Check standard inputs
             const inputs = currentSection.querySelectorAll('input[required], select[required], textarea[required]');
@@ -2273,31 +2168,33 @@
                 }
             }
 
-            // Step 1 check: headshot required
+            // Step 1 additional checks: age max 30, English medium of instruction, headshot required
             if (stepNum === 1) {
+                const ageNum = Number(ageInput.value.trim());
+                if (!ageInput.value.trim() || !Number.isFinite(ageNum) || ageNum > 30) {
+                    checkAgeEligibility();
+                    ageInput.reportValidity();
+                    ageEligibilityAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return false;
+                }
+                if (!checkEnglishEligibility()) {
+                    alert("The medium of instruction for LeadGreen Fellowship Cohort V is English. Applicants must be able to speak, understand, and communicate comfortably in English.");
+                    englishEligibilityAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return false;
+                }
                 if (!headshotDataUrl) {
                     alert("Please upload your headshot portrait photograph before continuing.");
                     headshotDropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    headshotDropzone.style.borderColor = '#DC2626';
+                    headshotDropzone.style.borderColor = '#B42318';
                     return false;
                 }
             }
 
-            // Step 2 check: at least 1 skill in Q14
-            if (stepNum === 2) {
-                const selectedSkills = currentSection.querySelectorAll('input[name="skillsOffered"]:checked');
-                if (selectedSkills.length === 0) {
-                    alert("Please select at least one skill you can offer to a team in Question 14.");
-                    currentSection.querySelector('#skillsOfferedContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    return false;
-                }
-            }
-
-            // Step 3 check: at least 1 environmental area in Q25
+            // Step 3 check: at least 1 environmental area in Q15
             if (stepNum === 3) {
                 const selectedAreas = currentSection.querySelectorAll('input[name="environmentalInterests"]:checked');
                 if (selectedAreas.length === 0) {
-                    alert("Please select at least one environmental area you are interested in for Question 25.");
+                    alert("Please select at least one environmental area you are interested in for Question 15.");
                     return false;
                 }
             }
@@ -2341,25 +2238,62 @@
         });
 
         btnSubmit.addEventListener('click', async () => {
-            if (!validateStep(8)) return;
+            // Validate ALL 8 stages before allowing submission (blocks age > 30 or non-English even after sidebar jumps)
+            for (let s = 1; s <= totalSteps; s++) {
+                if (currentStep !== s) {
+                    const savedStep = currentStep;
+                    currentStep = s;
+                    updateUI();
+                    if (!validateStep(s)) {
+                        return;
+                    }
+                    currentStep = savedStep;
+                } else {
+                    if (!validateStep(s)) {
+                        return;
+                    }
+                }
+            }
+            currentStep = totalSteps;
+            updateUI();
+
+            const ageRawFinal = document.getElementById('age').value.trim();
+            const ageFinal = Number(ageRawFinal);
+            if (!ageRawFinal || !Number.isFinite(ageFinal) || ageFinal > 30) {
+                currentStep = 1;
+                updateUI();
+                checkAgeEligibility();
+                ageInput.reportValidity();
+                return;
+            }
+            const engFinal = document.querySelector('input[name="englishProficiency"]:checked')?.value || '';
+            if (engFinal !== 'Yes') {
+                currentStep = 1;
+                updateUI();
+                checkEnglishEligibility();
+                alert("The medium of instruction for LeadGreen Fellowship Cohort V is English. Applicants must be able to speak, understand, and communicate comfortably in English.");
+                return;
+            }
 
             const originalText = btnSubmit.innerHTML;
             btnSubmit.innerHTML = `<span>Submitting Cohort V Dossier...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
             btnSubmit.disabled = true;
 
             try {
-                const skillsOffered = Array.from(document.querySelectorAll('input[name="skillsOffered"]:checked')).map(el => el.value);
                 const environmentalInterests = Array.from(document.querySelectorAll('input[name="environmentalInterests"]:checked')).map(el => el.value);
                 const collabSkills = Array.from(document.querySelectorAll('input[name="collabSkills"]:checked')).map(el => el.value);
 
                 const payload = {
                     cohort: "Cohort V",
+                    programDurationWeeks: 12,
+                    mediumOfInstruction: "English",
 
                     // Checklist
                     checklistProgramDescription: document.getElementById('chkProgram').checked,
-                    checklistAccurateInfo: document.getElementById('chkAccurate').checked,
+                    checklistAgeAndEnglish: document.getElementById('chkAgeEnglish').checked,
                     checklistPracticalMission: document.getElementById('chkMission').checked,
-                    checklistNoGuarantee: document.getElementById('chkGuarantee').checked,
+                    checklistCertificateFee: document.getElementById('chkCertificateFee').checked,
+                    checklistAccurateInfo: document.getElementById('chkAccurate').checked,
 
                     // Step 1: Personal
                     firstName: (document.getElementById('fullName').value.trim().split(' ')[0]) || 'Applicant',
@@ -2371,36 +2305,28 @@
                     whatsapp: document.getElementById('whatsapp').value.trim(),
                     country: document.getElementById('country').value.trim(),
                     city: document.getElementById('city').value.trim(),
-                    age: parseInt(document.getElementById('age').value, 10) || null,
+                    age: ageFinal,
+                    englishProficiency: engFinal,
                     languages: document.getElementById('languages').value.trim(),
                     referralSource: document.getElementById('referralSource').value,
 
-                    // Step 2: Education & Skills
+                    // Step 2: Education & Background
                     currentStatus: document.querySelector('input[name="currentStatus"]:checked')?.value || '',
                     currentStatusOther: document.getElementById('currentStatusOther')?.value.trim() || '',
                     fieldOfStudy: document.getElementById('fieldOfStudy').value.trim(),
-                    skillsOffered: skillsOffered,
-                    skillsOfferedOther: document.getElementById('skillsOfferedOther')?.value.trim() || '',
-                    skillToStrengthen: document.getElementById('skillToStrengthen').value.trim(),
 
                     // Step 3: Action & Solutions
                     previousParticipation: document.querySelector('input[name="previousParticipation"]:checked')?.value || '',
-                    projectContribution: document.getElementById('projectContribution').value.trim(),
-                    organizedActivity: document.getElementById('organizedActivity').value.trim(),
                     actionPlan30Days: document.getElementById('actionPlan30Days').value.trim(),
                     environmentalInterests: environmentalInterests,
-                    environmentalInterestsOther: document.getElementById('environmentalInterestsOther')?.value.trim() || '',
 
                     // Step 4: Leadership
                     initiativeExample: document.getElementById('initiativeExample').value.trim(),
-                    teamRole: document.querySelector('input[name="teamRole"]:checked')?.value || '',
-                    peerContribution: document.getElementById('peerContribution').value.trim(),
                     leadMissionInterest: document.querySelector('input[name="leadMissionInterest"]:checked')?.value || '',
 
                     // Step 5: Motivation
                     whyCohortV: document.getElementById('whyCohortV').value.trim(),
                     skillsToDevelop: document.getElementById('skillsToDevelop').value.trim(),
-                    successCriteria: document.getElementById('successCriteria').value.trim(),
                     fiveYearVision: document.getElementById('fiveYearVision').value.trim(),
 
                     // Step 6: Commitment
@@ -2408,18 +2334,15 @@
                     commitFullDuration: document.querySelector('input[name="commitFullDuration"]:checked')?.value || '',
                     crossBorderCollab: document.querySelector('input[name="crossBorderCollab"]:checked')?.value || '',
                     participateMission: document.querySelector('input[name="participateMission"]:checked')?.value || '',
+                    teamProjectComfortable: document.querySelector('input[name="participateMission"]:checked')?.value || '',
 
                     // Step 7: Collaborative Projects & Skills Profile
                     collaborativeSkills: collabSkills,
-                    strongestSkills: document.getElementById('strongestSkills').value.trim(),
-                    toolsAndMethods: document.getElementById('toolsAndMethods').value.trim(),
-                    crossDisciplineWillingness: document.querySelector('input[name="crossDisciplineWillingness"]:checked')?.value || '',
                     sharedOutputWillingness: document.querySelector('input[name="sharedOutputWillingness"]:checked')?.value || '',
 
-                    // Step 8: Consent
+                    // Step 8: Certificate Fee & Declaration
+                    certificateFeeAcknowledged: document.querySelector('input[name="certificateFeeAcknowledged"]:checked')?.value || '',
                     declarationConsent: document.getElementById('declarationConsent').checked,
-                    alumniContactConsent: document.querySelector('input[name="alumniContactConsent"]:checked')?.value || 'Not specified',
-                    publicDirectoryConsent: document.querySelector('input[name="publicDirectoryConsent"]:checked')?.value || 'Not specified',
 
                     submittedAt: serverTimestamp(),
                     applicationStatus: "pending"
