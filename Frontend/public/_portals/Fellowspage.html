@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Cache-Control: Prevent browser from caching stale versions -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>LeadGreen Fellowship — Alumni & Fellows Directory</title>
+    <meta name="description" content="Discover verified African climate leaders, alumni, and fellows leading grassroots sustainability initiatives across Africa.">
+    <link rel="canonical" href="https://leadgreenfellowship.com/Fellowspage.html">
+
+    <!-- Favicon for Google Search & Browsers -->
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <!-- OpenGraph & Social Sharing Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://leadgreenfellowship.com/Fellowspage.html">
+    <meta property="og:site_name" content="LeadGreen Fellowship">
+    <meta property="og:title" content="Meet Fellows & Alumni — LeadGreen Fellowship">
+    <meta property="og:description" content="Discover verified African climate leaders, alumni, and fellows leading grassroots sustainability initiatives across Africa.">
+    <meta property="og:image" content="https://leadgreenfellowship.com/og-image.png">
+
+    <!-- Schema.org BreadcrumbList for Sitelinks Hierarchy -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://leadgreenfellowship.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Meet Fellows",
+          "item": "https://leadgreenfellowship.com/Fellowspage.html"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Unified LeadGreen Design System -->
+    <link rel="stylesheet" href="design-system.css?v=20261123">
+    <script src="portal-nav.js?v=20261120" defer></script>
+
+
+    <style>
+        body {
+            background-color: var(--ground);
+            color: var(--ink);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hero Header */
+        .directory-hero {
+            background-color: var(--brand-dark);
+            color: #FFFFFF;
+            padding: 64px 32px 72px;
+            text-align: center;
+        }
+
+        .hero-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #EAF4EE;
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .directory-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            color: #FFFFFF;
+        }
+
+        .directory-hero p {
+            font-size: 16.5px;
+            color: #D1E5DA;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Main Workspace Container */
+        .directory-wrapper {
+            max-width: 1360px;
+            margin: -32px auto 0;
+            padding: 0 32px 80px;
+            width: 100%;
+            flex: 1;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Search & Filter Toolbar */
+        .directory-toolbar {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .search-group {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .search-group i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink-subtle);
+            font-size: 14px;
+        }
+
+        .search-field {
+            width: 100%;
+            padding: 12px 18px 12px 42px;
+            font-size: 14.5px;
+            font-family: inherit;
+            color: var(--ink);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .search-field:focus {
+            border-color: var(--brand);
+            background: #FFFFFF;
+        }
+
+        .filters-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cohort-select {
+            padding: 12px 18px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--ink);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            outline: none;
+            cursor: pointer;
+            min-width: 160px;
+        }
+
+        .cohort-select:focus {
+            border-color: var(--brand);
+            background: #FFFFFF;
+        }
+
+        .btn-filter-action {
+            padding: 12px 24px;
+            background: var(--brand);
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.15s ease;
+            font-family: inherit;
+        }
+
+        .btn-filter-action:hover {
+            background: var(--brand-dark);
+        }
+
+        .directory-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: -18px 0 22px;
+            font-size: 13.5px;
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .btn-retry-dir {
+            margin-top: 14px;
+            padding: 10px 22px;
+            background: var(--brand);
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-retry-dir:hover {
+            background: var(--brand-dark);
+        }
+
+        /* Alumni Cards Grid */
+        .alumni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .alumni-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .alumni-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--brand);
+        }
+
+        .alumni-avatar-box {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            background-color: var(--brand-tint);
+            color: var(--brand-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 700;
+            overflow: hidden;
+            border: 3px solid #FFFFFF;
+        }
+
+        .alumni-avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .alumni-name {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .alumni-cohort-badge {
+            display: inline-block;
+            background-color: var(--surface-subtle);
+            color: var(--brand-dark);
+            padding: 5px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: 1px solid var(--border);
+        }
+
+        /* States */
+        #loading-state, #no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--ink-muted);
+            grid-column: 1 / -1;
+            font-size: 15px;
+        }
+
+        #no-results {
+            display: none;
+        }
+
+        /* Pagination */
+        .pagination-container {
+            margin-top: 48px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-page-step {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 10px 22px;
+            border-radius: var(--radius-pill);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            font-family: inherit;
+        }
+
+        .btn-page-step:hover:not(:disabled) {
+            border-color: var(--brand);
+            color: var(--brand);
+            background: var(--brand-tint);
+        }
+
+        .btn-page-step:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-indicator-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink-muted);
+        }
+
+        /* Site Footer */
+        .portal-site-footer {
+            margin-top: auto;
+            background: var(--surface);
+            padding: 36px 32px 24px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--ink-subtle);
+            line-height: 1.7;
+        }
+
+        .portal-site-footer a {
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .directory-hero {
+                padding: 48px 20px 60px;
+            }
+
+            .directory-wrapper {
+                padding: 0 20px 60px;
+            }
+
+            .directory-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filters-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-filter-action {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .directory-hero {
+                padding: 36px 16px 44px;
+            }
+
+            .directory-wrapper {
+                padding: 0 14px 44px;
+                margin-top: -20px;
+            }
+
+            .directory-toolbar {
+                padding: 16px 14px;
+                gap: 12px;
+                border-radius: var(--radius-md);
+            }
+
+            .search-group {
+                min-width: 100%;
+            }
+
+            .search-field {
+                font-size: 16px; /* Prevent iOS auto-zoom */
+            }
+
+            .cohort-select {
+                font-size: 16px;
+            }
+
+            .alumni-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .alumni-card,
+            .fellow-card {
+                padding: 18px 16px;
+            }
+
+            .alumni-avatar-box {
+                width: 110px;
+                height: 110px;
+                font-size: 32px;
+                margin-bottom: 14px;
+            }
+
+            .alumni-name {
+                font-size: 18px;
+            }
+
+            .pagination-container {
+                gap: 10px;
+            }
+
+            .btn-page-step {
+                padding: 10px 18px;
+                min-height: 44px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Unified Navigation Bar -->
+    <nav class="portal-nav" aria-label="Official Navigation">
+        <div class="nav-inner">
+            <a href="/" class="nav-brand-group">
+                <img src="Logo name green.png" alt="LeadGreen Fellowship" class="nav-brand-img">
+                <span class="nav-registry-tag">Fellow & Alumni Registry</span>
+            </a>
+            <div class="nav-actions">
+                <a href="/" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Home</a>
+                <a href="/about" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="directory-hero">
+        <div class="hero-badge-pill">
+            <i class="fa-solid fa-earth-africa"></i>
+            <span>Verified Continental Climate Changemakers</span>
+        </div>
+        <h1>Meet Our Esteemed Fellows & Alumni</h1>
+        <p>Explore the certified changemakers who completed real-world environmental missions, organized grassroots cleanups, deployed renewable solutions, and champion climate resilience across Africa.</p>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="directory-wrapper">
+
+        <!-- Search & Filter Controls -->
+        <div class="directory-toolbar">
+            <div class="search-group">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" class="search-field" placeholder="Search fellows by full name...">
+            </div>
+
+            <div class="filters-group">
+                <select id="cohortFilter" class="cohort-select">
+                    <option value="">All Fellowship Cohorts</option>
+                </select>
+                <button type="button" class="btn-filter-action" id="btnFilter">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Filter Fellows</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Directory Result Count -->
+        <div class="directory-status-bar" id="directoryStatusBar" style="display: none;">
+            <span id="directoryCountText"></span>
+        </div>
+
+        <!-- Alumni Grid -->
+        <div class="alumni-grid" id="alumniGrid">
+            <div id="loading-state">
+                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 28px; color: var(--brand); margin-bottom: 12px; display: inline-block;"></i>
+                <p>Loading verified fellows directory...</p>
+            </div>
+        </div>
+
+        <div id="no-results">
+            <i class="fa-regular fa-folder-open" style="font-size: 32px; color: var(--ink-subtle); margin-bottom: 12px; display: inline-block;"></i>
+            <p>No fellows found matching your search criteria. Try a different query or select "All Fellowship Cohorts".</p>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination-container" id="paginationContainer">
+            <button type="button" class="btn-page-step" id="btnPrev">
+                <i class="fa-solid fa-chevron-left"></i> Previous
+            </button>
+            <span class="page-indicator-text" id="pageIndicator">Page 1</span>
+            <button type="button" class="btn-page-step" id="btnNext">
+                Next <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="portal-site-footer">
+        <p>&copy; 2024–2026 LeadGreen Fellowship Initiative. Conferred by the Academic & Advisory Council.</p>
+        <p>Championing youth-led environmental leadership and community resilience across Africa. Need support? <a href="mailto:support@leadgreenfellowship.com">Contact Fellow Support</a></p>
+    </footer>
+
+    <!-- Firebase SDKs & Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
+        import { initializeFirestore, getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA5lPT8Fyp265fvebWq4BelNE0dYxuWvCE",
+            authDomain: "leadgreen-fellowship.firebaseapp.com",
+            projectId: "leadgreen-fellowship",
+            storageBucket: "leadgreen-fellowship.firebasestorage.app",
+            messagingSenderId: "639331926711",
+            appId: "1:639331926711:web:03d9d47c8b33cef84a0332"
+        };
+        const app = initializeApp(firebaseConfig);
+        let db;
+        try {
+            db = initializeFirestore(app, { experimentalForceLongPolling: true });
+        } catch (_) {
+            db = getFirestore(app);
+        }
+
+        const FIRESTORE_REST_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+
+        const grid = document.getElementById('alumniGrid');
+        const loadingState = document.getElementById('loading-state');
+        const noResults = document.getElementById('no-results');
+        const cohortFilter = document.getElementById('cohortFilter');
+        const searchInput = document.getElementById('searchInput');
+        const btnFilter = document.getElementById('btnFilter');
+        const paginationContainer = document.getElementById('paginationContainer');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const statusBar = document.getElementById('directoryStatusBar');
+        const countText = document.getElementById('directoryCountText');
+
+        const LIMIT_SIZE = 24;
+        let allFellows = [];
+        let filteredFellows = [];
+        let currentPage = 1;
+        let isLoaded = false;
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        function normalizeSearchText(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function normalizeCohort(rawCohort, importedAt) {
+            const cleaned = String(rawCohort || '').trim();
+            if (cleaned) {
+                const romanMap = { I: '1', II: '2', III: '3', IV: '4', V: '5', VI: '6' };
+                const m = cleaned.match(/^cohort\s+([ivx]+|\d+)$/i);
+                if (m) {
+                    const num = romanMap[m[1].toUpperCase()] || m[1];
+                    return `Cohort ${num}`;
+                }
+                return cleaned;
+            }
+            // Legacy Cohort 3 bulk import rows had blank cohort cell after row 1
+            if (String(importedAt || '').startsWith('2026-08-17')) {
+                return 'Cohort 3';
+            }
+            return 'Fellow';
+        }
+
+        function withTimeout(promise, ms, label) {
+            return new Promise((resolve, reject) => {
+                const t = setTimeout(() => reject(new Error(`${label || 'Request'} timed out`)), ms);
+                Promise.resolve(promise).then(
+                    v => { clearTimeout(t); resolve(v); },
+                    e => { clearTimeout(t); reject(e); }
+                );
+            });
+        }
+
+        function fromFirestoreRestFields(fields) {
+            const out = {};
+            if (!fields || typeof fields !== 'object') return out;
+            Object.keys(fields).forEach(k => {
+                const v = fields[k];
+                if (!v || typeof v !== 'object') return;
+                if ('stringValue' in v) out[k] = v.stringValue;
+                else if ('integerValue' in v) out[k] = parseInt(v.integerValue, 10);
+                else if ('doubleValue' in v) out[k] = Number(v.doubleValue);
+                else if ('booleanValue' in v) out[k] = Boolean(v.booleanValue);
+                else if ('timestampValue' in v) out[k] = v.timestampValue;
+            });
+            return out;
+        }
+
+        async function fetchAlumniViaRest() {
+            const records = [];
+            let pageToken = '';
+            let guard = 0;
+            do {
+                guard++;
+                const url = `${FIRESTORE_REST_BASE}/alumni?pageSize=300${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
+                const resp = await withTimeout(fetch(url), 12000, 'Directory REST request');
+                if (!resp.ok) {
+                    throw new Error(`Server returned HTTP ${resp.status}`);
+                }
+                const payload = await resp.json();
+                if (Array.isArray(payload.documents)) {
+                    payload.documents.forEach(docItem => {
+                        const data = fromFirestoreRestFields(docItem.fields);
+                        if (data.isPublic === false) return;
+                        records.push(data);
+                    });
+                }
+                pageToken = payload.nextPageToken || '';
+            } while (pageToken && guard < 25);
+            return records;
+        }
+
+        async function fetchAlumniViaSdk() {
+            const snap = await withTimeout(getDocs(collection(db, "alumni")), 10000, 'Firestore directory query');
+            const records = [];
+            snap.forEach(docSnap => {
+                const data = docSnap.data() || {};
+                if (data.isPublic === false) return;
+                records.push(data);
+            });
+            return records;
+        }
+
+        function showLoadingSpinner() {
+            loadingState.innerHTML = `
+                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 28px; color: var(--brand); margin-bottom: 12px; display: inline-block;"></i>
+                <p>Loading verified fellows directory...</p>
+            `;
+            loadingState.style.display = 'block';
+            grid.innerHTML = '';
+            grid.appendChild(loadingState);
+            noResults.style.display = 'none';
+            paginationContainer.style.display = 'none';
+            if (statusBar) statusBar.style.display = 'none';
+        }
+
+        function populateCohortFilter(fellows) {
+            const prevSelection = cohortFilter.value;
+            const cohortCounts = new Map();
+            fellows.forEach(f => {
+                if (f.cohort && f.cohort !== 'Fellow') {
+                    cohortCounts.set(f.cohort, (cohortCounts.get(f.cohort) || 0) + 1);
+                }
+            });
+
+            const sortedCohorts = Array.from(cohortCounts.keys()).sort((a, b) => {
+                const na = parseInt((a.match(/\d+/) || ['0'])[0], 10);
+                const nb = parseInt((b.match(/\d+/) || ['0'])[0], 10);
+                return nb - na || a.localeCompare(b);
+            });
+
+            cohortFilter.innerHTML = '<option value="">All Fellowship Cohorts</option>';
+            sortedCohorts.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c;
+                opt.textContent = `${c} (${cohortCounts.get(c)})`;
+                cohortFilter.appendChild(opt);
+            });
+
+            if (prevSelection && cohortCounts.has(prevSelection)) {
+                cohortFilter.value = prevSelection;
+            }
+        }
+
+        async function loadAllFellows() {
+            showLoadingSpinner();
+            try {
+                let rawRecords = [];
+                try {
+                    rawRecords = await fetchAlumniViaSdk();
+                } catch (sdkErr) {
+                    console.warn("Firestore SDK directory load fell back to HTTPS REST:", sdkErr);
+                    rawRecords = await fetchAlumniViaRest();
+                }
+
+                // Fallback to REST if SDK returned empty unexpectedly
+                if (!rawRecords.length) {
+                    try {
+                        rawRecords = await fetchAlumniViaRest();
+                    } catch (restErr) {
+                        console.warn("REST fallback returned error:", restErr);
+                    }
+                }
+
+                allFellows = rawRecords
+                    .map(data => {
+                        const cleanName = String(data.name || '').replace(/\s+/g, ' ').trim();
+                        if (!cleanName) return null;
+                        return {
+                            name: cleanName,
+                            searchKey: normalizeSearchText(cleanName),
+                            cohort: normalizeCohort(data.cohort, data.importedAt),
+                            photoURL: String(data.photoURL || '').trim()
+                        };
+                    })
+                    .filter(Boolean)
+                    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+
+                isLoaded = true;
+                populateCohortFilter(allFellows);
+                applyFiltersAndRender(1);
+            } catch (err) {
+                console.error("Error fetching alumni directory:", err);
+                loadingState.innerHTML = `
+                    <i class="fa-solid fa-triangle-exclamation" style="font-size: 28px; color: #D97706; margin-bottom: 10px; display: inline-block;"></i>
+                    <p style="color:#92400E; font-weight:600;">Unable to load the fellows directory right now.</p>
+                    <p style="font-size: 13px; color: var(--ink-muted); margin-top: 6px;">Please check your internet connection and try again.</p>
+                    <button type="button" class="btn-retry-dir" id="btnRetryDirectory">
+                        <i class="fa-solid fa-rotate-right"></i> Retry Loading
+                    </button>
+                `;
+                loadingState.style.display = 'block';
+                grid.innerHTML = '';
+                grid.appendChild(loadingState);
+                const retryBtn = document.getElementById('btnRetryDirectory');
+                if (retryBtn) retryBtn.addEventListener('click', () => loadAllFellows());
+            }
+        }
+
+        function applyFiltersAndRender(targetPage = 1) {
+            if (!isLoaded) {
+                loadAllFellows();
+                return;
+            }
+            const selectedCohort = cohortFilter.value;
+            const searchTerm = normalizeSearchText(searchInput.value);
+
+            filteredFellows = allFellows.filter(f => {
+                if (selectedCohort && f.cohort !== selectedCohort) return false;
+                if (searchTerm && !f.searchKey.includes(searchTerm)) return false;
+                return true;
+            });
+
+            const total = filteredFellows.length;
+            const totalPages = Math.max(1, Math.ceil(total / LIMIT_SIZE));
+            currentPage = Math.min(Math.max(1, targetPage), totalPages);
+
+            grid.innerHTML = '';
+            loadingState.style.display = 'none';
+
+            if (total === 0) {
+                noResults.style.display = 'block';
+                paginationContainer.style.display = 'none';
+                if (statusBar) {
+                    statusBar.style.display = 'flex';
+                    countText.innerText = 'Showing 0 fellows';
+                }
+                return;
+            }
+
+            noResults.style.display = 'none';
+            const startIdx = (currentPage - 1) * LIMIT_SIZE;
+            const endIdx = Math.min(startIdx + LIMIT_SIZE, total);
+            const pageItems = filteredFellows.slice(startIdx, endIdx);
+
+            const fragment = document.createDocumentFragment();
+            pageItems.forEach(item => fragment.appendChild(buildCard(item)));
+            grid.appendChild(fragment);
+
+            if (statusBar && countText) {
+                statusBar.style.display = 'flex';
+                countText.innerText = `Showing ${startIdx + 1}–${endIdx} of ${total} verified fellows`;
+            }
+
+            if (totalPages > 1) {
+                paginationContainer.style.display = 'flex';
+                pageIndicator.innerText = `Page ${currentPage} of ${totalPages}`;
+                btnPrev.disabled = currentPage <= 1;
+                btnNext.disabled = currentPage >= totalPages;
+            } else {
+                paginationContainer.style.display = 'none';
+            }
+        }
+
+        function getInitials(name) {
+            const parts = String(name || 'LG').trim().split(/\s+/).filter(Boolean);
+            if (parts.length >= 2) {
+                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+            }
+            return (parts[0] || 'LG').substring(0, 2).toUpperCase();
+        }
+
+        function buildCard(data) {
+            const div = document.createElement('div');
+            div.className = 'alumni-card';
+
+            const safeName = escapeHTML(data.name || 'Esteemed Fellow');
+            const safeCohort = escapeHTML(data.cohort || 'Fellow');
+
+            let photoURL = data.photoURL || '';
+            let photoHtml = '';
+
+            if (photoURL.includes('drive.google.com')) {
+                const match = photoURL.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || photoURL.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                if (match && match[1]) {
+                    photoURL = `https://drive.google.com/thumbnail?id=${match[1]}&sz=w400`;
+                }
+            }
+
+            const initials = escapeHTML(getInitials(data.name));
+            if (photoURL && photoURL.trim() !== '') {
+                const safePhotoURL = photoURL.replace(/"/g, '&quot;');
+                photoHtml = `<img src="${safePhotoURL}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                             <span style="display: none; width:100%; height:100%; align-items:center; justify-content:center;">${initials}</span>`;
+            } else {
+                photoHtml = `<span style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">${initials}</span>`;
+            }
+
+            div.innerHTML = `
+                <div class="alumni-avatar-box">
+                    ${photoHtml}
+                </div>
+                <h3 class="alumni-name">${safeName}</h3>
+                <span class="alumni-cohort-badge">${safeCohort}</span>
+            `;
+            return div;
+        }
+
+        let searchDebounce = null;
+        searchInput.addEventListener('input', () => {
+            clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(() => applyFiltersAndRender(1), 150);
+        });
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                clearTimeout(searchDebounce);
+                applyFiltersAndRender(1);
+            }
+        });
+        cohortFilter.addEventListener('change', () => applyFiltersAndRender(1));
+        btnFilter.addEventListener('click', () => applyFiltersAndRender(1));
+
+        btnNext.addEventListener('click', () => {
+            applyFiltersAndRender(currentPage + 1);
+            window.scrollTo({ top: 240, behavior: 'smooth' });
+        });
+
+        btnPrev.addEventListener('click', () => {
+            if (currentPage > 1) {
+                applyFiltersAndRender(currentPage - 1);
+                window.scrollTo({ top: 240, behavior: 'smooth' });
+            }
+        });
+
+        loadAllFellows();
+    </script>
+</body>
+
+</html>
