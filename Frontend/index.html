@@ -270,42 +270,45 @@
             inset: 0;
             z-index: 2;
             pointer-events: none;
-            background: linear-gradient(
-                180deg,
-                rgba(3, 47, 53, 0.44) 0%,
-                rgba(3, 47, 53, 0.44) 44%,
-                rgba(3, 47, 53, 0.64) 64%,
-                rgba(2, 38, 43, 0.90) 75%,
-                #02262B 82%,
-                #01242A 100%
-            );
+            background:
+                radial-gradient(ellipse 68% 36% at 50% 51%, rgba(2, 38, 43, 0.36) 0%, rgba(2, 38, 43, 0) 100%),
+                linear-gradient(180deg,
+                    rgba(3, 47, 53, 0.42) 0%,
+                    rgba(3, 47, 53, 0.46) 40%,
+                    rgba(2, 38, 43, 0.72) 62%,
+                    rgba(2, 38, 43, 0.94) 75%,
+                    #022926 84%,
+                    #022926 100%);
         }
 
-        /* Direct Typographic Hero Headline Overlay */
+        /* Centered Typographic Hero Headline Overlay */
         .hero-overlay {
             position: absolute;
             left: 0;
             right: 0;
-            bottom: clamp(42px, 5.4vw, 84px);
+            top: 50.5%;
+            transform: translateY(-50%);
             z-index: 3;
-            padding: 0 clamp(24px, 7.8vw, 114px);
+            padding: 0 clamp(20px, 5vw, 64px);
+            text-align: center;
             box-sizing: border-box;
         }
 
         .hero-headline {
             font-family: 'Inter', sans-serif;
-            font-size: clamp(32px, 3.7vw, 54px);
+            font-size: clamp(30px, 3.65vw, 53px);
             font-weight: 800;
             color: #FFFFFF;
-            line-height: 1.16;
+            line-height: 1.18;
             letter-spacing: -0.025em;
-            max-width: 720px;
-            margin: 0;
-            text-shadow: 0 2px 24px rgba(1, 36, 42, 0.45);
+            max-width: 980px;
+            margin: 0 auto;
+            text-align: center;
+            text-shadow: 0 4px 28px rgba(1, 36, 42, 0.68), 0 1px 6px rgba(1, 36, 42, 0.48);
         }
 
         .hero-highlight {
-            color: #8CFF1A;
+            color: #C4F842;
         }
 
         /* Responsive Layout Overrides */
@@ -319,7 +322,7 @@
             }
 
             .hero-headline {
-                font-size: clamp(28px, 3.8vw, 44px);
+                font-size: clamp(27px, 3.6vw, 43px);
             }
         }
 
@@ -359,36 +362,42 @@
             }
 
             .hero-scrim {
-                background: linear-gradient(
-                    180deg,
-                    rgba(3, 47, 53, 0.42) 0%,
-                    rgba(3, 47, 53, 0.45) 48%,
-                    rgba(3, 47, 53, 0.72) 66%,
-                    rgba(2, 38, 43, 0.95) 77%,
-                    #01242A 90%
-                );
+                background: linear-gradient(180deg,
+                        rgba(3, 47, 53, 0.42) 0%,
+                        rgba(3, 47, 53, 0.46) 46%,
+                        rgba(2, 38, 43, 0.76) 65%,
+                        rgba(2, 38, 43, 0.96) 77%,
+                        #022926 90%);
             }
 
             .hero-overlay {
-                bottom: clamp(26px, 6vw, 48px);
-                padding: 0 22px;
+                top: auto;
+                bottom: clamp(26px, 6vw, 52px);
+                transform: none;
+                padding: 0 20px;
+                text-align: center;
             }
 
             .hero-headline {
-                font-size: clamp(27px, 7.2vw, 42px);
+                font-size: clamp(24px, 6.2vw, 38px);
                 letter-spacing: -0.02em;
-                line-height: 1.15;
+                line-height: 1.18;
+                text-wrap: balance;
+            }
+
+            .hero-br {
+                display: none;
             }
         }
 
         @media (max-width: 400px) {
             .hero-overlay {
-                padding: 0 18px;
+                padding: 0 16px;
                 bottom: 24px;
             }
 
             .hero-headline {
-                font-size: 25px;
+                font-size: 22px;
             }
         }
 
@@ -2459,7 +2468,8 @@
 
             .newsletter-field input[type="text"],
             .newsletter-field input[type="email"] {
-                font-size: 16px; /* Prevents auto-zoom on iOS */
+                font-size: 16px;
+                /* Prevents auto-zoom on iOS */
                 height: 48px;
             }
 
@@ -2524,44 +2534,53 @@
                 <p class="hero-block-heading">Africa's Climate Fellows</p>
             </div>
             <div class="hero-tile is-photo">
-                <img src="hero-fellows/fellow-01.jpg" alt="Olayemi Martha Olawuwo — LeadGreen Fellow" width="540" height="540" fetchpriority="high">
+                <img src="hero-fellows/fellow-01.jpg" alt="Olayemi Martha Olawuwo — LeadGreen Fellow" width="540"
+                    height="540" fetchpriority="high">
             </div>
             <div class="hero-tile is-photo">
-                <img src="hero-fellows/fellow-02.jpg" alt="Johnson Karugu Kabue — LeadGreen Fellow" width="540" height="540" fetchpriority="high">
+                <img src="hero-fellows/fellow-02.jpg" alt="Johnson Karugu Kabue — LeadGreen Fellow" width="540"
+                    height="540" fetchpriority="high">
             </div>
             <div class="hero-tile is-block hero-block-kanoko">
                 <p class="hero-block-fact">54 African countries represented.</p>
             </div>
             <div class="hero-tile is-photo">
-                <img src="hero-fellows/fellow-03.jpg" alt="Shittu Adedoyin Abisola — LeadGreen Fellow" width="540" height="540" fetchpriority="high">
+                <img src="hero-fellows/fellow-03.jpg" alt="Shittu Adedoyin Abisola — LeadGreen Fellow" width="540"
+                    height="540" fetchpriority="high">
             </div>
             <div class="hero-tile is-photo hide-mobile">
-                <img src="hero-fellows/fellow-04.jpg" alt="Abubakar Ibrahim Muhammad — LeadGreen Fellow" width="540" height="540" fetchpriority="high" style="object-position: center 14%;">
+                <img src="hero-fellows/fellow-04.jpg" alt="Abubakar Ibrahim Muhammad — LeadGreen Fellow" width="540"
+                    height="540" fetchpriority="high" style="object-position: center 14%;">
             </div>
 
             <!-- Row 2 -->
             <div class="hero-tile is-photo">
-                <img src="hero-fellows/fellow-05.jpg" alt="Nnaji, Chinaza Promise — LeadGreen Fellow" width="540" height="540">
+                <img src="hero-fellows/fellow-05.jpg" alt="Nnaji, Chinaza Promise — LeadGreen Fellow" width="540"
+                    height="540">
             </div>
             <div class="hero-tile is-photo">
-                <img src="hero-fellows/fellow-06.jpg" alt="Nicholas Ochieng Onyango — LeadGreen Fellow" width="540" height="540" style="object-position: center 10%;">
+                <img src="hero-fellows/fellow-06.jpg" alt="Nicholas Ochieng Onyango — LeadGreen Fellow" width="540"
+                    height="540" style="object-position: center 10%;">
             </div>
             <div class="hero-tile is-photo">
                 <img src="hero-fellows/fellow-07.jpg" alt="Mariya Umar — LeadGreen Fellow" width="540" height="540">
             </div>
             <div class="hero-tile is-photo hide-mobile">
-                <img src="hero-fellows/fellow-08.jpg" alt="Sadiq Ewaoda Amali — LeadGreen Fellow" width="540" height="540">
+                <img src="hero-fellows/fellow-08.jpg" alt="Sadiq Ewaoda Amali — LeadGreen Fellow" width="540"
+                    height="540">
             </div>
             <div class="hero-tile is-block hero-block-kanoko">
                 <p class="hero-block-fact">Verified lifetime fellowship certificate.</p>
             </div>
             <div class="hero-tile is-photo hide-mobile">
-                <img src="hero-fellows/fellow-09.jpg" alt="Edise-emi Wilfred Olugbo — LeadGreen Fellow" width="540" height="540">
+                <img src="hero-fellows/fellow-09.jpg" alt="Edise-emi Wilfred Olugbo — LeadGreen Fellow" width="540"
+                    height="540">
             </div>
 
             <!-- Row 3 -->
             <div class="hero-tile is-photo">
-                <img src="hero-fellows/fellow-10.jpg" alt="Daniel Nicholas Dibal — LeadGreen Fellow" width="540" height="540">
+                <img src="hero-fellows/fellow-10.jpg" alt="Daniel Nicholas Dibal — LeadGreen Fellow" width="540"
+                    height="540">
             </div>
             <div class="hero-tile is-block hero-block-dartmouth">
                 <p class="hero-block-fact">100% free core fellowship tuition.</p>
@@ -2570,13 +2589,15 @@
                 <img src="hero-fellows/fellow-11.jpg" alt="Ochuko Obaseki — LeadGreen Fellow" width="540" height="540">
             </div>
             <div class="hero-tile is-photo hide-mobile">
-                <img src="hero-fellows/fellow-12.jpg" alt="Adekunle Ajisafe Isaac — LeadGreen Fellow" width="540" height="540">
+                <img src="hero-fellows/fellow-12.jpg" alt="Adekunle Ajisafe Isaac — LeadGreen Fellow" width="540"
+                    height="540">
             </div>
             <div class="hero-tile is-photo hide-mobile">
                 <img src="hero-fellows/fellow-13.jpg" alt="Linda Mapindlo — LeadGreen Fellow" width="540" height="540">
             </div>
             <div class="hero-tile is-photo hide-mobile">
-                <img src="hero-fellows/fellow-14.jpg" alt="Ahmad Abdullahi Maikano — LeadGreen Fellow" width="540" height="540">
+                <img src="hero-fellows/fellow-14.jpg" alt="Ahmad Abdullahi Maikano — LeadGreen Fellow" width="540"
+                    height="540">
             </div>
         </div>
 
@@ -2586,7 +2607,9 @@
         <!-- Hero Headline Overlay -->
         <div class="hero-overlay">
             <h1 class="hero-headline">
-                Building <span class="hero-highlight">Africa's Next<br>Generation</span> of Climate<br>Leaders Acting Locally
+                Building <span class="hero-highlight">Africa's</span> Next Generation<br class="hero-br">
+                of Community <span class="hero-highlight">Climate Leaders</span><br class="hero-br">
+                Acting Locally
             </h1>
         </div>
     </section>
@@ -3112,10 +3135,15 @@
                 &copy; 2026 LeadGreen. All rights reserved.
             </div>
             <div class="footer-socials">
-                <a href="https://x.com/Leadgreen_" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="footer-social-btn"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.instagram.com/leadgreen_fellowship/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-btn"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/company/leadgreen-fellowship" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://www.youtube.com/@leadgreenfellowship" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="footer-social-btn"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://x.com/Leadgreen_" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"
+                    class="footer-social-btn"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/leadgreen_fellowship/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram" class="footer-social-btn"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/leadgreen-fellowship" target="_blank"
+                    rel="noopener noreferrer" aria-label="LinkedIn" class="footer-social-btn"><i
+                        class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.youtube.com/@leadgreenfellowship" target="_blank" rel="noopener noreferrer"
+                    aria-label="YouTube" class="footer-social-btn"><i class="fa-brands fa-youtube"></i></a>
             </div>
         </div>
     </footer>
