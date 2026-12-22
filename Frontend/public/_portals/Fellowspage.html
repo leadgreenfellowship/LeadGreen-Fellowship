@@ -110,7 +110,7 @@
             z-index: 10;
         }
 
-        /* Search & Filter Toolbar */
+        /* Search Toolbar */
         .directory-toolbar {
             background: var(--surface);
             border-radius: var(--radius-lg);
@@ -118,17 +118,14 @@
             box-shadow: 0 8px 28px rgba(2, 40, 37, 0.08);
             padding: 20px 24px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 18px;
-            flex-wrap: wrap;
             margin-bottom: 36px;
         }
 
         .search-group {
             position: relative;
             flex: 1;
-            min-width: 260px;
+            width: 100%;
         }
 
         .search-group i {
@@ -142,6 +139,7 @@
 
         .search-field {
             width: 100%;
+            min-height: 46px;
             padding: 12px 18px 12px 42px;
             font-size: 14.5px;
             font-family: inherit;
@@ -150,64 +148,12 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
             outline: none;
-            transition: border-color 0.15s ease;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
         }
 
         .search-field:focus {
             border-color: var(--brand);
             background: #FFFFFF;
-        }
-
-        .filters-group {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .cohort-select {
-            padding: 12px 18px;
-            font-size: 14px;
-            font-family: inherit;
-            color: var(--ink);
-            background: var(--surface-subtle);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            outline: none;
-            cursor: pointer;
-            min-width: 160px;
-        }
-
-        .cohort-select:focus {
-            border-color: var(--brand);
-            background: #FFFFFF;
-        }
-
-        .btn-filter-action {
-            padding: 12px 24px;
-            min-height: 44px;
-            background: var(--brand-forest);
-            color: var(--brand-lime);
-            border: none;
-            border-radius: var(--radius-md);
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-            font-family: inherit;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .btn-filter-action:hover {
-                background: var(--dark-surface);
-            }
-        }
-
-        .btn-filter-action:active {
-            transform: scale(0.97);
         }
 
         .directory-status-bar {
@@ -417,15 +363,6 @@
                 flex-direction: column;
                 align-items: stretch;
             }
-
-            .filters-group {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .btn-filter-action {
-                justify-content: center;
-            }
         }
 
         @media (max-width: 480px) {
@@ -440,7 +377,6 @@
 
             .directory-toolbar {
                 padding: 16px 14px;
-                gap: 12px;
                 border-radius: var(--radius-md);
             }
 
@@ -450,10 +386,6 @@
 
             .search-field {
                 font-size: 16px; /* Prevent iOS auto-zoom */
-            }
-
-            .cohort-select {
-                font-size: 16px;
             }
 
             .alumni-grid {
@@ -515,21 +447,11 @@
     <!-- Main Content Area -->
     <main class="directory-wrapper">
 
-        <!-- Search & Filter Controls -->
+        <!-- Search Controls -->
         <div class="directory-toolbar">
             <div class="search-group">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" class="search-field" placeholder="Search fellows by full name...">
-            </div>
-
-            <div class="filters-group">
-                <select id="cohortFilter" class="cohort-select">
-                    <option value="">All Fellowship Cohorts</option>
-                </select>
-                <button type="button" class="btn-filter-action" id="btnFilter">
-                    <i class="fa-solid fa-sliders"></i>
-                    <span>Filter Fellows</span>
-                </button>
+                <input type="text" id="searchInput" class="search-field" aria-label="Search fellows by full name" placeholder="Search fellows by full name...">
             </div>
         </div>
 
@@ -548,7 +470,7 @@
 
         <div id="no-results">
             <i class="fa-regular fa-folder-open" style="font-size: 32px; color: var(--ink-subtle); margin-bottom: 12px; display: inline-block;"></i>
-            <p>No fellows found matching your search criteria. Try a different query or select "All Fellowship Cohorts".</p>
+            <p>No fellows found matching your search criteria. Try a different name.</p>
         </div>
 
         <!-- Pagination Controls -->
@@ -596,9 +518,7 @@
         const grid = document.getElementById('alumniGrid');
         const loadingState = document.getElementById('loading-state');
         const noResults = document.getElementById('no-results');
-        const cohortFilter = document.getElementById('cohortFilter');
         const searchInput = document.getElementById('searchInput');
-        const btnFilter = document.getElementById('btnFilter');
         const paginationContainer = document.getElementById('paginationContainer');
         const btnPrev = document.getElementById('btnPrev');
         const btnNext = document.getElementById('btnNext');
@@ -723,34 +643,6 @@
             if (statusBar) statusBar.style.display = 'none';
         }
 
-        function populateCohortFilter(fellows) {
-            const prevSelection = cohortFilter.value;
-            const cohortCounts = new Map();
-            fellows.forEach(f => {
-                if (f.cohort && f.cohort !== 'Fellow') {
-                    cohortCounts.set(f.cohort, (cohortCounts.get(f.cohort) || 0) + 1);
-                }
-            });
-
-            const sortedCohorts = Array.from(cohortCounts.keys()).sort((a, b) => {
-                const na = parseInt((a.match(/\d+/) || ['0'])[0], 10);
-                const nb = parseInt((b.match(/\d+/) || ['0'])[0], 10);
-                return nb - na || a.localeCompare(b);
-            });
-
-            cohortFilter.innerHTML = '<option value="">All Fellowship Cohorts</option>';
-            sortedCohorts.forEach(c => {
-                const opt = document.createElement('option');
-                opt.value = c;
-                opt.textContent = `${c} (${cohortCounts.get(c)})`;
-                cohortFilter.appendChild(opt);
-            });
-
-            if (prevSelection && cohortCounts.has(prevSelection)) {
-                cohortFilter.value = prevSelection;
-            }
-        }
-
         async function loadAllFellows() {
             showLoadingSpinner();
             try {
@@ -786,7 +678,6 @@
                     .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 
                 isLoaded = true;
-                populateCohortFilter(allFellows);
                 applyFiltersAndRender(1);
             } catch (err) {
                 console.error("Error fetching alumni directory:", err);
@@ -811,11 +702,9 @@
                 loadAllFellows();
                 return;
             }
-            const selectedCohort = cohortFilter.value;
             const searchTerm = normalizeSearchText(searchInput.value);
 
             filteredFellows = allFellows.filter(f => {
-                if (selectedCohort && f.cohort !== selectedCohort) return false;
                 if (searchTerm && !f.searchKey.includes(searchTerm)) return false;
                 return true;
             });
@@ -916,8 +805,6 @@
                 applyFiltersAndRender(1);
             }
         });
-        cohortFilter.addEventListener('change', () => applyFiltersAndRender(1));
-        btnFilter.addEventListener('click', () => applyFiltersAndRender(1));
 
         btnNext.addEventListener('click', () => {
             applyFiltersAndRender(currentPage + 1);

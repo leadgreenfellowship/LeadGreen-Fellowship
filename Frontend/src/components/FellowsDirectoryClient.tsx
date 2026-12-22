@@ -14,15 +14,6 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { fetchPublicAlumni, type AlumniRecord } from "@/lib/firebase";
 
-const COHORT_OPTIONS = [
-  "All Cohorts",
-  "Cohort I",
-  "Cohort II",
-  "Cohort III",
-  "Cohort IV",
-  "Cohort V",
-] as const;
-
 export function FellowsDirectoryClient() {
   const [records, setRecords] = useState<AlumniRecord[]>([]);
   const [configured, setConfigured] = useState<boolean>(true);
@@ -31,7 +22,6 @@ export function FellowsDirectoryClient() {
 
   const [searchInput, setSearchInput] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [selectedCohort, setSelectedCohort] = useState<string>("All Cohorts");
 
   // 250ms debounced search for responsive filtering across 537+ records
   useEffect(() => {
@@ -57,12 +47,6 @@ export function FellowsDirectoryClient() {
 
   const filteredRecords = useMemo(() => {
     return records.filter((fellow) => {
-      if (
-        selectedCohort !== "All Cohorts" &&
-        fellow.cohort !== selectedCohort
-      ) {
-        return false;
-      }
       if (!debouncedQuery) return true;
       const haystack = [
         fellow.name,
@@ -75,7 +59,7 @@ export function FellowsDirectoryClient() {
         .toLowerCase();
       return haystack.includes(debouncedQuery);
     });
-  }, [records, selectedCohort, debouncedQuery]);
+  }, [records, debouncedQuery]);
 
   const distinctCountries = useMemo(() => {
     const set = new Set<string>();
@@ -87,43 +71,21 @@ export function FellowsDirectoryClient() {
 
   return (
     <div className="space-y-8">
-      {/* Search & Cohort Filter Bar */}
+      {/* Search Bar */}
       <Card padding="md">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative flex-1">
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search fellow name, country, city, or climate focus..."
-              aria-label="Search fellows directory"
-              className="h-11 w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pl-10 pr-4 text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {COHORT_OPTIONS.map((cohort) => {
-              const active = selectedCohort === cohort;
-              return (
-                <button
-                  key={cohort}
-                  type="button"
-                  onClick={() => setSelectedCohort(cohort)}
-                  className={`rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
-                    active
-                      ? "bg-[#022825] text-[#D9EC83] dark:bg-[#D9EC83] dark:text-[#022825]"
-                      : "border border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {cohort}
-                </button>
-              );
-            })}
-          </div>
+        <div className="relative">
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Search fellow name, country, city, or climate focus..."
+            aria-label="Search fellows directory"
+            className="h-11 w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pl-10 pr-4 text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
+          />
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 text-[13px] text-[var(--text-secondary)]">
@@ -230,20 +192,19 @@ export function FellowsDirectoryClient() {
       {!loading && configured && !error && filteredRecords.length === 0 ? (
         <Card padding="lg" className="text-center space-y-3">
           <h2 className="type-h3 text-[var(--text-primary)]">
-            No fellows match your filter
+            No fellows match your search
           </h2>
           <p className="text-[14px] text-[var(--text-secondary)]">
-            Try clearing your search query or switching back to All Cohorts.
+            Try clearing or adjusting your search query.
           </p>
           <div className="pt-2">
             <Button
               variant="secondary"
               onClick={() => {
                 setSearchInput("");
-                setSelectedCohort("All Cohorts");
               }}
             >
-              Reset Filters
+              Clear Search
             </Button>
           </div>
         </Card>
