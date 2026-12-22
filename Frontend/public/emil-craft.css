@@ -44,7 +44,7 @@ p, .panel-lead {
 .info-card,
 .step-card,
 .form-card {
-    box-shadow: 0 1px 2px rgba(1, 39, 34, 0.03), 0 4px 16px rgba(1, 39, 34, 0.03);
+    box-shadow: 0 1px 2px rgba(2, 40, 37, 0.03), 0 4px 16px rgba(2, 40, 37, 0.03);
     transition: border-color var(--dur-ui, 180ms) ease, box-shadow 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }
 
@@ -161,8 +161,8 @@ textarea {
 /* Fine-pointer hover lift utility */
 @media (hover: hover) and (pointer: fine) {
     .emil-card-interactive:hover {
-        border-color: rgba(1, 39, 34, 0.28);
-        box-shadow: 0 8px 24px rgba(1, 39, 34, 0.08);
+        border-color: rgba(2, 40, 37, 0.28);
+        box-shadow: 0 8px 24px rgba(2, 40, 37, 0.08);
         transform: translateY(-2px);
     }
 }

@@ -25,8 +25,8 @@ export function Badge({
   className = "",
 }: BadgeProps) {
   const styles: Record<BadgeTone, string> = {
-    lime: "bg-[#D5FF7B] text-[#012722] border border-[#B8E655]",
-    forest: "bg-[#012722] text-[#D5FF7B] border border-[#0F4A42]",
+    lime: "bg-[#D9EC83] text-[#022825] border border-[#CDE36B]",
+    forest: "bg-[#022825] text-[#D9EC83] border border-[#0F4A42]",
     neutral:
       "bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[var(--border-subtle)]",
     success:

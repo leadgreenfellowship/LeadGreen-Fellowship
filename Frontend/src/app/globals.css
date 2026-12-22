@@ -3,16 +3,16 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ============================================================================
- * LeadGreen Fellowship Design System — Deep Forest & Electric Lime v1.0
+ * LeadGreen Fellowship Design System — Deep Evergreen & Fresh Lime Brand Colors
  * Canonical spec: DESIGN.md & BRAND_GUIDELINES.md
  * ========================================================================== */
 
 :root {
   /* Brand Core */
-  --brand-forest: #012722;
-  --brand-lime: #D5FF7B;
-  --brand-lime-hover: #E2FF9E;
-  --brand-lime-muted: #B8E655;
+  --brand-forest: #022825;
+  --brand-lime: #D9EC83;
+  --brand-lime-hover: #CDE36B;
+  --brand-lime-muted: #CDE36B;
 
   /* Void & Dark Reference Tokens */
   --void-deep: #001714;
@@ -22,7 +22,7 @@
   /* Light Mode Defaults */
   --bg-canvas: #F7F9F8;
   --bg-surface: #FFFFFF;
-  --text-primary: #012722;
+  --text-primary: #022825;
   --text-secondary: #4E615E;
   --border-subtle: #DDE3E0;
 
@@ -33,7 +33,7 @@
   --status-info: #0284C7;
 
   /* Focus Ring */
-  --focus-ring: #012722;
+  --focus-ring: #022825;
 
   /* Radii */
   --radius-sm: 6px;
@@ -42,16 +42,16 @@
   --radius-pill: 9999px;
 
   /* Floating Overlay Shadow */
-  --shadow-overlay: 0 12px 32px rgba(1, 39, 34, 0.14);
+  --shadow-overlay: 0 12px 32px rgba(2, 40, 37, 0.14);
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #012722;
+  --bg-canvas: #022825;
   --bg-surface: #05332D;
   --text-primary: #F7F9F8;
   --text-secondary: #A3B8B4;
   --border-subtle: #0F4A42;
-  --focus-ring: #D5FF7B;
+  --focus-ring: #D9EC83;
 }
 
 @theme inline {
@@ -99,8 +99,8 @@ body {
 
 /* Themed browser surfaces (Craft Floor) */
 ::selection {
-  background-color: #D5FF7B;
-  color: #012722;
+  background-color: #D9EC83;
+  color: #022825;
 }
 
 a {

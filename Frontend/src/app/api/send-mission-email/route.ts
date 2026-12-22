@@ -114,39 +114,39 @@ function buildApprovedEmail({
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapeHtml(subject)}</title></head>
-<body style="margin:0;padding:0;background-color:#F7F9F8;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:#012722;">
+<body style="margin:0;padding:0;background-color:#F7F9F8;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:#022825;">
   <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F7F9F8;padding:36px 14px;">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #DDE3E0;">
         <tr>
-          <td style="background-color:#012722;padding:30px 36px;text-align:left;">
-            <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#D5FF7B;margin-bottom:8px;">LeadGreen Fellowship Committee</div>
+          <td style="background-color:#022825;padding:30px 36px;text-align:left;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#D9EC83;margin-bottom:8px;">LeadGreen Fellowship Committee</div>
             <h1 style="color:#F7F9F8;margin:0;font-size:24px;font-weight:700;line-height:1.3;">Project Approved!</h1>
           </td>
         </tr>
         <tr>
-          <td style="padding:34px 36px 28px;line-height:1.65;font-size:15px;color:#012722;">
+          <td style="padding:34px 36px 28px;line-height:1.65;font-size:15px;color:#022825;">
             <p style="font-size:16px;font-weight:700;margin:0 0 14px 0;">Congratulations, ${safeName}!</p>
             <p style="margin:0 0 18px 0;">We are pleased to inform you that your climate action project submission has been reviewed and <strong>officially approved</strong> by the LeadGreen Fellowship Committee.</p>
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F7F9F8;border:1px solid #DDE3E0;border-radius:10px;margin-bottom:22px;">
               <tr><td style="padding:14px 18px;font-size:13px;color:#4E615E;">
-                <div style="margin-bottom:${safeRef ? "6px" : "0"};"><strong style="color:#012722;">Project Title:</strong> ${safeTitle}</div>
-                ${safeRef ? `<div><strong style="color:#012722;">Reference ID:</strong> ${safeRef}</div>` : ""}
+                <div style="margin-bottom:${safeRef ? "6px" : "0"};"><strong style="color:#022825;">Project Title:</strong> ${safeTitle}</div>
+                ${safeRef ? `<div><strong style="color:#022825;">Reference ID:</strong> ${safeRef}</div>` : ""}
               </td></tr>
             </table>
-            ${personalNote ? `<div style="background-color:#F7F9F8;border:1px solid #DDE3E0;padding:18px 20px;border-radius:10px;margin:0 0 24px 0;"><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#012722;margin-bottom:10px;">Note from the Review Team</div><div style="font-size:14px;line-height:1.65;color:#012722;">${noteHtml}</div></div>` : ""}
+            ${personalNote ? `<div style="background-color:#F7F9F8;border:1px solid #DDE3E0;padding:18px 20px;border-radius:10px;margin:0 0 24px 0;"><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#022825;margin-bottom:10px;">Note from the Review Team</div><div style="font-size:14px;line-height:1.65;color:#022825;">${noteHtml}</div></div>` : ""}
             <p style="margin:0 0 24px 0;">You have satisfied your fellowship project requirements. Thank you for your leadership and measurable impact in your community!</p>
             <div style="text-align:center;margin:28px 0 22px;">
-              <a href="${safeUrl}" target="_blank" style="display:inline-block;background-color:#012722;color:#D5FF7B;text-decoration:none;padding:14px 30px;border-radius:9999px;font-weight:700;font-size:15px;">View Approved Project Status</a>
+              <a href="${safeUrl}" target="_blank" style="display:inline-block;background-color:#022825;color:#D9EC83;text-decoration:none;padding:14px 30px;border-radius:9999px;font-weight:700;font-size:15px;">View Approved Project Status</a>
             </div>
-            <p style="margin:0;color:#4E615E;">Warm regards,<br><strong style="color:#012722;">The LeadGreen Fellowship Review Team</strong></p>
+            <p style="margin:0;color:#4E615E;">Warm regards,<br><strong style="color:#022825;">The LeadGreen Fellowship Review Team</strong></p>
           </td>
         </tr>
         <tr>
           <td style="background-color:#001714;padding:22px 36px;text-align:center;color:#A3B8B4;font-size:12px;line-height:1.6;">
             <p style="margin:0 0 6px 0;color:#F7F9F8;font-weight:600;">LeadGreen Fellowship Initiative</p>
             <p style="margin:0 0 8px 0;">Championing youth-led climate leadership across Africa.</p>
-            <p style="margin:0;font-size:11px;">Questions? Reply to this email or contact <a href="mailto:${safeReplyTo}" style="color:#D5FF7B;text-decoration:none;">${safeReplyTo}</a></p>
+            <p style="margin:0;font-size:11px;">Questions? Reply to this email or contact <a href="mailto:${safeReplyTo}" style="color:#D9EC83;text-decoration:none;">${safeReplyTo}</a></p>
           </td>
         </tr>
       </table>
@@ -204,24 +204,24 @@ function buildRevisionEmail({
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapeHtml(subject)}</title></head>
-<body style="margin:0;padding:0;background-color:#F7F9F8;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:#012722;">
+<body style="margin:0;padding:0;background-color:#F7F9F8;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:#022825;">
   <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F7F9F8;padding:36px 14px;">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #DDE3E0;">
         <tr>
-          <td style="background-color:#012722;padding:30px 36px;text-align:left;">
-            <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#D5FF7B;margin-bottom:8px;">LeadGreen Fellowship Committee</div>
+          <td style="background-color:#022825;padding:30px 36px;text-align:left;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#D9EC83;margin-bottom:8px;">LeadGreen Fellowship Committee</div>
             <h1 style="color:#F7F9F8;margin:0;font-size:24px;font-weight:700;line-height:1.3;">Project Revision Requested</h1>
           </td>
         </tr>
         <tr>
-          <td style="padding:34px 36px 28px;line-height:1.65;font-size:15px;color:#012722;">
+          <td style="padding:34px 36px 28px;line-height:1.65;font-size:15px;color:#022825;">
             <p style="font-size:16px;font-weight:700;margin:0 0 14px 0;">Hello ${safeName},</p>
             <p style="margin:0 0 18px 0;">Thank you for submitting your climate action project to the LeadGreen Fellowship. Our review team has reviewed your submission and requires a few updates before we can approve it.</p>
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F7F9F8;border:1px solid #DDE3E0;border-radius:10px;margin-bottom:22px;">
               <tr><td style="padding:14px 18px;font-size:13px;color:#4E615E;">
-                <div style="margin-bottom:${safeRef ? "6px" : "0"};"><strong style="color:#012722;">Project Title:</strong> ${safeTitle}</div>
-                ${safeRef ? `<div><strong style="color:#012722;">Reference ID:</strong> ${safeRef}</div>` : ""}
+                <div style="margin-bottom:${safeRef ? "6px" : "0"};"><strong style="color:#022825;">Project Title:</strong> ${safeTitle}</div>
+                ${safeRef ? `<div><strong style="color:#022825;">Reference ID:</strong> ${safeRef}</div>` : ""}
               </td></tr>
             </table>
             <div style="background-color:#FEF3C7;border:1px solid #F59E0B;padding:18px 20px;border-radius:10px;margin:0 0 24px 0;">
@@ -230,17 +230,17 @@ function buildRevisionEmail({
             </div>
             <p style="margin:0 0 24px 0;">All of your previous answers and uploaded photos have been saved. Click the button below to open your submission, apply the requested changes, and click <strong>Submit Revised Project</strong>.</p>
             <div style="text-align:center;margin:28px 0 22px;">
-              <a href="${safeUrl}" target="_blank" style="display:inline-block;background-color:#012722;color:#D5FF7B;text-decoration:none;padding:14px 30px;border-radius:9999px;font-weight:700;font-size:15px;">Revise &amp; Resubmit Project</a>
+              <a href="${safeUrl}" target="_blank" style="display:inline-block;background-color:#022825;color:#D9EC83;text-decoration:none;padding:14px 30px;border-radius:9999px;font-weight:700;font-size:15px;">Revise &amp; Resubmit Project</a>
             </div>
-            <p style="font-size:12px;color:#4E615E;margin:0 0 20px 0;word-break:break-all;">If the button doesn&rsquo;t open automatically, copy and paste this link into your browser:<br><a href="${safeUrl}" style="color:#012722;">${safeUrl}</a></p>
-            <p style="margin:0;color:#4E615E;">Warm regards,<br><strong style="color:#012722;">The LeadGreen Fellowship Review Team</strong></p>
+            <p style="font-size:12px;color:#4E615E;margin:0 0 20px 0;word-break:break-all;">If the button doesn&rsquo;t open automatically, copy and paste this link into your browser:<br><a href="${safeUrl}" style="color:#022825;">${safeUrl}</a></p>
+            <p style="margin:0;color:#4E615E;">Warm regards,<br><strong style="color:#022825;">The LeadGreen Fellowship Review Team</strong></p>
           </td>
         </tr>
         <tr>
           <td style="background-color:#001714;padding:22px 36px;text-align:center;color:#A3B8B4;font-size:12px;line-height:1.6;">
             <p style="margin:0 0 6px 0;color:#F7F9F8;font-weight:600;">LeadGreen Fellowship Initiative</p>
             <p style="margin:0 0 8px 0;">Championing youth-led climate leadership across Africa.</p>
-            <p style="margin:0;font-size:11px;">Need help? Reply to this email or contact <a href="mailto:${safeReplyTo}" style="color:#D5FF7B;text-decoration:none;">${safeReplyTo}</a></p>
+            <p style="margin:0;font-size:11px;">Need help? Reply to this email or contact <a href="mailto:${safeReplyTo}" style="color:#D9EC83;text-decoration:none;">${safeReplyTo}</a></p>
           </td>
         </tr>
       </table>

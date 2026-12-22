@@ -1,9 +1,9 @@
 /* ============================================================================
  * LeadGreen Fellowship — Deep Forest & Electric Lime v1.0 Email Templates
  * Strictly WCAG AAA compliant:
- * - #012722 (Deep Forest) & #D5FF7B (Electric Lime) header / CTA pairing
+ * - #022825 (Deep Forest) & #D9EC83 (Electric Lime) header / CTA pairing
  * - #F7F9F8 outer canvas, #FFFFFF card surface, #DDE3E0 1px borders
- * - NEVER places #D5FF7B text on white or light backgrounds
+ * - NEVER places #D9EC83 text on white or light backgrounds
  * ========================================================================== */
 
 export type EmailTemplateName =
@@ -67,8 +67,8 @@ function wrapEmailLayout(options: {
       ? `
         <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:28px 0 8px 0;">
           <tr>
-            <td style="border-radius:10px;background-color:#012722;">
-              <a href="${escapeHtml(ctaUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:14px 24px;font-family:'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;font-weight:600;color:#D5FF7B;text-decoration:none;border-radius:10px;">
+            <td style="border-radius:10px;background-color:#022825;">
+              <a href="${escapeHtml(ctaUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:14px 24px;font-family:'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;font-weight:600;color:#D9EC83;text-decoration:none;border-radius:10px;">
                 ${escapeHtml(ctaLabel)}
               </a>
             </td>
@@ -83,21 +83,21 @@ function wrapEmailLayout(options: {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#F7F9F8;color:#012722;font-family:'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;">
+<body style="margin:0;padding:0;background-color:#F7F9F8;color:#022825;font-family:'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeHtml(preheader)}</div>
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F7F9F8;padding:32px 16px;">
     <tr>
       <td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background-color:#FFFFFF;border:1px solid #DDE3E0;border-radius:16px;overflow:hidden;">
           <tr>
-            <td style="height:4px;background-color:#D5FF7B;font-size:0;line-height:0;">&nbsp;</td>
+            <td style="height:4px;background-color:#D9EC83;font-size:0;line-height:0;">&nbsp;</td>
           </tr>
           <tr>
-            <td style="background-color:#012722;padding:24px 32px;">
+            <td style="background-color:#022825;padding:24px 32px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td style="font-size:18px;font-weight:700;color:#F7F9F8;letter-spacing:-0.02em;">
-                    LeadGreen <span style="color:#D5FF7B;">Fellowship</span>
+                    LeadGreen <span style="color:#D9EC83;">Fellowship</span>
                   </td>
                   <td align="right" style="font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#A3B8B4;">
                     Learn. Act. Measure. Lead.
@@ -108,10 +108,10 @@ function wrapEmailLayout(options: {
           </tr>
           <tr>
             <td style="padding:32px;">
-              <h1 style="margin:0 0 16px 0;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;color:#012722;">
+              <h1 style="margin:0 0 16px 0;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;color:#022825;">
                 ${escapeHtml(title)}
               </h1>
-              <div style="font-size:15px;line-height:1.65;color:#012722;">
+              <div style="font-size:15px;line-height:1.65;color:#022825;">
                 ${bodyHtml}
               </div>
               ${ctaBlock}
@@ -120,7 +120,7 @@ function wrapEmailLayout(options: {
           <tr>
             <td style="padding:20px 32px;background-color:#F7F9F8;border-top:1px solid #DDE3E0;font-size:12px;line-height:1.5;color:#4E615E;">
               LeadGreen Fellowship &middot; Pan-African Youth Climate Leadership<br />
-              Need assistance? Reply to <a href="mailto:support@leadgreenfellowship.com" style="color:#012722;font-weight:600;text-decoration:underline;">support@leadgreenfellowship.com</a>
+              Need assistance? Reply to <a href="mailto:support@leadgreenfellowship.com" style="color:#022825;font-weight:600;text-decoration:underline;">support@leadgreenfellowship.com</a>
             </td>
           </tr>
         </table>
@@ -151,7 +151,7 @@ export function buildApplicationReceivedEmail(
       </p>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:20px 0;background-color:#F7F9F8;border:1px solid #DDE3E0;border-radius:10px;">
         <tr>
-          <td style="padding:16px 20px;font-size:14px;line-height:1.6;color:#012722;">
+          <td style="padding:16px 20px;font-size:14px;line-height:1.6;color:#022825;">
             <strong>Program Reminders</strong><br />
             &bull; Duration: <strong>12 weeks</strong> (100% online)<br />
             &bull; Medium of Instruction: <strong>English only</strong><br />
@@ -195,7 +195,7 @@ export function buildMissionApprovedEmail(
   const noteBlock = params.reviewerNote
     ? `<div style="margin:20px 0;padding:16px 20px;background-color:#F7F9F8;border:1px solid #DDE3E0;border-radius:10px;">
          <div style="font-size:12px;font-weight:600;color:#4E615E;margin-bottom:6px;">REVIEWER NOTE</div>
-         <div style="font-size:14px;color:#012722;">${escapeHtml(params.reviewerNote)}</div>
+         <div style="font-size:14px;color:#022825;">${escapeHtml(params.reviewerNote)}</div>
        </div>`
     : "";
 
@@ -245,7 +245,7 @@ export function buildMissionRevisionRequiredEmail(
       </p>
       <div style="margin:20px 0;padding:16px 20px;background-color:#F7F9F8;border:1px solid #DDE3E0;border-radius:10px;">
         <div style="font-size:12px;font-weight:600;color:#D97706;margin-bottom:6px;">REQUESTED REVISION</div>
-        <div style="font-size:14px;line-height:1.6;color:#012722;">${escapeHtml(params.revisionNotes)}</div>
+        <div style="font-size:14px;line-height:1.6;color:#022825;">${escapeHtml(params.revisionNotes)}</div>
       </div>
       <p style="margin:0;color:#4E615E;">
         Use the button below to update and resubmit your mission report.
@@ -281,11 +281,11 @@ export function buildCertificateUnlockedEmail(
       <p style="margin:0 0 16px 0;">
         Your payment has been verified and your official <strong>LeadGreen Fellowship (${escapeHtml(cohort)})</strong> credential is now active in the Certificate Registry.
       </p>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:20px 0;background-color:#012722;border-radius:10px;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:20px 0;background-color:#022825;border-radius:10px;">
         <tr>
           <td style="padding:18px 20px;">
             <div style="font-size:12px;font-weight:500;color:#A3B8B4;margin-bottom:4px;">CREDENTIAL VERIFICATION ID</div>
-            <div style="font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:700;color:#D5FF7B;letter-spacing:0.02em;">
+            <div style="font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:700;color:#D9EC83;letter-spacing:0.02em;">
               ${escapeHtml(params.credentialId)}
             </div>
             <div style="font-size:13px;color:#F7F9F8;margin-top:8px;">

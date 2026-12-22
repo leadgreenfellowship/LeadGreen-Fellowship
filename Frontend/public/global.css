@@ -2,10 +2,10 @@
 
 :root {
     /* Deep Forest & Electric Lime v1.0 */
-    --brand-forest: #012722;
-    --brand-lime: #D5FF7B;
-    --brand-lime-hover: #E2FF9E;
-    --brand-lime-muted: #B8E655;
+    --brand-forest: #022825;
+    --brand-lime: #D9EC83;
+    --brand-lime-hover: #CDE36B;
+    --brand-lime-muted: #CDE36B;
     --void-deep: #001714;
     --dark-surface: #05332D;
     --dark-border: #0F4A42;
@@ -13,7 +13,7 @@
 
     --bg-canvas: #F7F9F8;
     --bg-surface: #FFFFFF;
-    --text-primary: #012722;
+    --text-primary: #022825;
     --text-secondary: #4E615E;
     --border-subtle: #DDE3E0;
 
@@ -32,10 +32,10 @@
     --dur-drawer: 300ms;
 
     /* Compatibility Aliases */
-    --accent-color: #012722;
+    --accent-color: #022825;
     --primary-green: #05332D;
-    --primary-yellow: #D5FF7B;
-    --text-dark: #012722;
+    --primary-yellow: #D9EC83;
+    --text-dark: #022825;
     --text-light: #F7F9F8;
     --bg-light: #FFFFFF;
 }
@@ -56,8 +56,8 @@ html {
 }
 
 ::selection {
-    background-color: #D5FF7B;
-    color: #012722;
+    background-color: #D9EC83;
+    color: #022825;
 }
 
 a {
@@ -65,7 +65,7 @@ a {
 }
 
 :focus-visible {
-    outline: 2px solid #012722;
+    outline: 2px solid #022825;
     outline-offset: 2px;
 }
 
@@ -74,14 +74,14 @@ a {
 .cohorts-section :focus-visible,
 .site-footer-redesign :focus-visible,
 .info-right :focus-visible {
-    outline-color: #D5FF7B;
+    outline-color: #D9EC83;
 }
 
 body {
     font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #F7F9F8;
-    color: #012722;
-    caret-color: #012722;
+    color: #022825;
+    caret-color: #022825;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     max-width: 100%;
@@ -95,7 +95,7 @@ body.nav-locked {
 
 /* Top Banner — Deep Forest & Electric Lime v1.0 */
 .top-banner {
-    background-color: #012722;
+    background-color: #022825;
     color: #F7F9F8;
     border-bottom: 1px solid #0F4A42;
     display: flex;
@@ -117,8 +117,8 @@ body.nav-locked {
 }
 
 .btn-apply-now {
-    background-color: #D5FF7B;
-    color: #012722;
+    background-color: #D9EC83;
+    color: #022825;
     text-decoration: none;
     padding: 6px 14px;
     border-radius: 9999px;
@@ -132,7 +132,7 @@ body.nav-locked {
 
 @media (hover: hover) and (pointer: fine) {
     .btn-apply-now:hover {
-        background-color: #E2FF9E;
+        background-color: #CDE36B;
     }
 }
 
@@ -159,7 +159,7 @@ body.nav-locked {
 
 @media (hover: hover) and (pointer: fine) {
     .close-banner:hover {
-        color: #D5FF7B;
+        color: #D9EC83;
         background-color: rgba(255, 255, 255, 0.06);
     }
 }
@@ -219,7 +219,7 @@ header {
 
 @media (hover: hover) and (pointer: fine) {
     .nav-link:hover {
-        color: #012722;
+        color: #022825;
     }
 }
 
@@ -228,8 +228,8 @@ header {
 }
 
 .btn-apply-main {
-    background-color: #012722;
-    color: #D5FF7B;
+    background-color: #022825;
+    color: #D9EC83;
     text-decoration: none;
     padding: 9px 18px;
     min-height: 38px;
@@ -261,7 +261,7 @@ header {
     border: 1.5px solid #DDE3E0;
     border-radius: 8px;
     font-size: 20px;
-    color: #012722;
+    color: #022825;
     cursor: pointer;
     z-index: 1001;
     min-width: 44px;
@@ -281,7 +281,7 @@ header {
 .nav-backdrop-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(1, 39, 34, 0.5);
+    background: rgba(2, 40, 37, 0.5);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     z-index: 998;
@@ -356,7 +356,7 @@ header {
 
     .nav-link {
         font-size: 16px;
-        color: #012722;
+        color: #022825;
         display: flex;
         align-items: center;
         width: 100%;
@@ -419,7 +419,7 @@ svg {
     color: #F7F9F8;
     padding: 72px clamp(24px, 5vw, 64px) 36px;
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    border-top: 2px solid #D5FF7B;
+    border-top: 2px solid #D9EC83;
     position: relative;
     z-index: 10;
 }
@@ -443,7 +443,7 @@ svg {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-size: 26px;
     font-weight: 800;
-    color: #D5FF7B;
+    color: #D9EC83;
     margin-bottom: 10px;
     letter-spacing: -0.025em;
 }
@@ -452,7 +452,7 @@ svg {
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
     font-weight: 600;
-    color: #D5FF7B;
+    color: #D9EC83;
     text-transform: uppercase;
     margin-bottom: 18px;
     letter-spacing: 0.1em;
@@ -497,7 +497,7 @@ svg {
 
 @media (hover: hover) and (pointer: fine) {
     .footer-nav-link:hover {
-        color: #D5FF7B;
+        color: #D9EC83;
         transform: translateX(3px);
     }
 }
@@ -546,9 +546,9 @@ svg {
 
 @media (hover: hover) and (pointer: fine) {
     .footer-social-btn:hover {
-        color: #012722;
-        background: #D5FF7B;
-        border-color: #D5FF7B;
+        color: #022825;
+        background: #D9EC83;
+        border-color: #D9EC83;
         transform: translateY(-2px);
     }
 }

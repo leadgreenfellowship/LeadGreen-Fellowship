@@ -57,8 +57,8 @@ export function LeadGreenLogo({
   const rosettePx = size === "sm" ? 20 : size === "lg" ? 30 : 22;
 
   const badgeTone = inverted
-    ? "bg-[#D5FF7B] text-[#012722]"
-    : "bg-[#012722] text-[#D5FF7B] dark:bg-[#D5FF7B] dark:text-[#012722]";
+    ? "bg-[#D9EC83] text-[#022825]"
+    : "bg-[#022825] text-[#D9EC83] dark:bg-[#D9EC83] dark:text-[#022825]";
 
   const titleTone = inverted
     ? "text-[#F7F9F8]"

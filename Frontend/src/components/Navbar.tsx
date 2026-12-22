@@ -50,7 +50,7 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={`rounded-[10px] px-3.5 py-2 text-[14px] font-medium transition-colors ${
                   active
-                    ? "bg-[#012722] text-[#D5FF7B] dark:bg-[#05332D] dark:text-[#D5FF7B]"
+                    ? "bg-[#022825] text-[#D9EC83] dark:bg-[#05332D] dark:text-[#D9EC83]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -70,9 +70,9 @@ export function Navbar() {
             className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[var(--border-subtle)] bg-transparent text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-canvas)] cursor-pointer"
           >
             {theme === "dark" ? (
-              <Sun className="h-4 w-4 text-[#D5FF7B]" aria-hidden="true" />
+              <Sun className="h-4 w-4 text-[#D9EC83]" aria-hidden="true" />
             ) : (
-              <Moon className="h-4 w-4 text-[#012722]" aria-hidden="true" />
+              <Moon className="h-4 w-4 text-[#022825]" aria-hidden="true" />
             )}
           </button>
 
@@ -92,9 +92,9 @@ export function Navbar() {
             className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[var(--border-subtle)] text-[var(--text-primary)] cursor-pointer"
           >
             {theme === "dark" ? (
-              <Sun className="h-4 w-4 text-[#D5FF7B]" aria-hidden="true" />
+              <Sun className="h-4 w-4 text-[#D9EC83]" aria-hidden="true" />
             ) : (
-              <Moon className="h-4 w-4 text-[#012722]" aria-hidden="true" />
+              <Moon className="h-4 w-4 text-[#022825]" aria-hidden="true" />
             )}
           </button>
 
@@ -135,7 +135,7 @@ export function Navbar() {
                   aria-current={active ? "page" : undefined}
                   className={`rounded-[10px] px-3.5 py-2.5 text-[15px] font-medium transition-colors ${
                     active
-                      ? "bg-[#012722] text-[#D5FF7B] dark:bg-[#05332D] dark:text-[#D5FF7B]"
+                      ? "bg-[#022825] text-[#D9EC83] dark:bg-[#05332D] dark:text-[#D9EC83]"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-canvas)]"
                   }`}
                 >

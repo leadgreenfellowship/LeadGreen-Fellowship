@@ -1,9 +1,9 @@
 /**
  * LeadGreen Fellowship — Unified Portal Design System
- * Deep Forest & Electric Lime v1.0 + Emil Kowalski Design Engineering Motion System
+ * Deep Evergreen (#022825) & Fresh Lime (#D9EC83) + Emil Kowalski Motion System
  *
  * Palette:
- *   - Brand Core: Deep Forest (#012722), Electric Lime (#D5FF7B), Hover (#E2FF9E), Muted (#B8E655)
+ *   - Brand Core: Deep Evergreen (#022825), Fresh Lime (#D9EC83), Hover/Muted (#CDE36B)
  *   - Dark Surfaces: Void Deep (#001714), Dark Surface (#05332D), Dark Border (#0F4A42)
  *   - Light Surfaces: Canvas (#F7F9F8), Surface (#FFFFFF), Subtle Border (#DDE3E0), Muted Ink (#4E615E)
  *
@@ -49,10 +49,10 @@
    ========================================================================== */
 :root {
     /* Deep Forest & Electric Lime v1.0 — Core Tokens */
-    --brand-forest: #012722;
-    --brand-lime: #D5FF7B;
-    --brand-lime-hover: #E2FF9E;
-    --brand-lime-muted: #B8E655;
+    --brand-forest: #022825;
+    --brand-lime: #D9EC83;
+    --brand-lime-hover: #CDE36B;
+    --brand-lime-muted: #CDE36B;
     --void-deep: #001714;
     --dark-surface: #05332D;
     --dark-border: #0F4A42;
@@ -61,7 +61,7 @@
     /* Light Mode Neutrals */
     --bg-canvas: #F7F9F8;
     --bg-surface: #FFFFFF;
-    --text-primary: #012722;
+    --text-primary: #022825;
     --text-secondary: #4E615E;
     --border-subtle: #DDE3E0;
 
@@ -75,10 +75,10 @@
     --ground: #F7F9F8;
     --surface: #FFFFFF;
     --stage-bg: #EEF2F0;
-    --ink: #012722;
+    --ink: #022825;
     --ink-muted: #4E615E;
     --ink-subtle: #4E615E;
-    --brand: #012722;
+    --brand: #022825;
     --brand-dark: #05332D;
     --brand-tint: #EEF3F1;
     --amber-bg: #FEF3C7;
@@ -127,9 +127,9 @@
     --size-small: 12px;
 
     /* Elevation (Flat 1px borders + ambient overlay shadow) */
-    --shadow-sm: 0 1px 2px rgba(1, 39, 34, 0.04);
-    --shadow-card: 0 4px 16px rgba(1, 39, 34, 0.04);
-    --shadow-hover: 0 12px 32px rgba(1, 39, 34, 0.12);
+    --shadow-sm: 0 1px 2px rgba(2, 40, 37, 0.04);
+    --shadow-card: 0 4px 16px rgba(2, 40, 37, 0.04);
+    --shadow-hover: 0 12px 32px rgba(2, 40, 37, 0.12);
 
     /* Emil Kowalski Design Engineering Motion Tokens */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -158,8 +158,8 @@ html {
 }
 
 ::selection {
-    background-color: #D5FF7B;
-    color: #012722;
+    background-color: #D9EC83;
+    color: #022825;
 }
 
 a {
@@ -167,20 +167,20 @@ a {
 }
 
 :focus-visible {
-    outline: 2px solid #012722;
+    outline: 2px solid #022825;
     outline-offset: 2px;
 }
 
 .site-footer-redesign :focus-visible,
 .apply-header :focus-visible {
-    outline-color: #D5FF7B;
+    outline-color: #D9EC83;
 }
 
 body.lg-theme, body {
     font-family: var(--font-sans);
     background-color: var(--ground);
     color: var(--ink);
-    caret-color: #012722;
+    caret-color: #022825;
     font-size: var(--size-body);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -656,7 +656,7 @@ h1, h2, h3 {
 .portal-nav-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(1, 39, 34, 0.48);
+    background: rgba(2, 40, 37, 0.48);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     z-index: 998;
@@ -951,11 +951,11 @@ html, body {
    Redesigned Unified Footer Styles (Fully Responsive)
    ========================================================================== */
 .site-footer-redesign {
-    background-color: #012722;
+    background-color: #022825;
     color: #F7F9F8;
     padding: 72px 5% 36px;
     font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', sans-serif);
-    border-top: 2px solid #D5FF7B;
+    border-top: 2px solid #D9EC83;
     position: relative;
     z-index: 10;
 }
@@ -979,7 +979,7 @@ html, body {
     font-family: var(--font-display);
     font-size: 26px;
     font-weight: 800;
-    color: #D5FF7B;
+    color: #D9EC83;
     line-height: 1.1;
     margin-bottom: 10px;
     letter-spacing: -0.025em;
@@ -989,7 +989,7 @@ html, body {
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
     font-size: 12px;
     font-weight: 600;
-    color: #D5FF7B;
+    color: #D9EC83;
     text-transform: uppercase;
     margin-bottom: 18px;
     letter-spacing: 0.1em;
@@ -1034,7 +1034,7 @@ html, body {
 
 @media (hover: hover) and (pointer: fine) {
     .footer-nav-link:hover {
-        color: #D5FF7B;
+        color: #D9EC83;
         transform: translateX(3px);
     }
 }
@@ -1083,9 +1083,9 @@ html, body {
 
 @media (hover: hover) and (pointer: fine) {
     .footer-social-btn:hover {
-        color: #012722;
-        background: #D5FF7B;
-        border-color: #D5FF7B;
+        color: #022825;
+        background: #D9EC83;
+        border-color: #D9EC83;
         transform: translateY(-2px);
     }
 }

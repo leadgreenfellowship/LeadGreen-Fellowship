@@ -54,12 +54,12 @@ function getButtonClasses({
   };
 
   // Strict WCAG AAA contrast rules from DESIGN.md:
-  // Light Primary: #012722 bg with #D5FF7B text -> hover #05332D
-  // Dark Primary:  #D5FF7B bg with #012722 text -> hover #E2FF9E
+  // Light Primary: #022825 bg with #D9EC83 text -> hover #05332D
+  // Dark Primary:  #D9EC83 bg with #022825 text -> hover #CDE36B
   const variants: Record<ButtonVariant, string> = {
     primary:
-      "bg-[#012722] text-[#D5FF7B] hover:bg-[#05332D] dark:bg-[#D5FF7B] dark:text-[#012722] dark:hover:bg-[#E2FF9E]",
-    lime: "bg-[#D5FF7B] text-[#012722] hover:bg-[#E2FF9E] border border-[#B8E655]",
+      "bg-[#022825] text-[#D9EC83] hover:bg-[#05332D] dark:bg-[#D9EC83] dark:text-[#022825] dark:hover:bg-[#CDE36B]",
+    lime: "bg-[#D9EC83] text-[#022825] hover:bg-[#CDE36B] border border-[#CDE36B]",
     secondary:
       "bg-transparent text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--bg-surface)]",
     ghost:

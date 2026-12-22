@@ -22,7 +22,7 @@ export function Card({
       "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)]",
     canvas:
       "bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[var(--border-subtle)]",
-    forest: "bg-[#012722] text-[#F7F9F8] border border-[#0F4A42]",
+    forest: "bg-[#022825] text-[#F7F9F8] border border-[#0F4A42]",
   };
 
   const paddings = {

@@ -3,7 +3,7 @@ import { LeadGreenLogo } from "./LeadGreenLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#0F4A42] bg-[#012722] text-[#F7F9F8]">
+    <footer className="border-t border-[#0F4A42] bg-[#022825] text-[#F7F9F8]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-4">
@@ -13,13 +13,13 @@ export function Footer() {
               Africans across all 54 African countries to design, execute, and
               measure grassroots environmental action.
             </p>
-            <p className="tabular-metrics text-[13px] font-semibold tracking-[0.06em] text-[#D5FF7B]">
+            <p className="tabular-metrics text-[13px] font-semibold tracking-[0.06em] text-[#D9EC83]">
               Learn. Act. Measure. Lead.
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h2 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#D5FF7B]">
+            <h2 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#D9EC83]">
               Platform
             </h2>
             <ul className="space-y-2.5 text-[14px] text-[#A3B8B4]">
@@ -62,7 +62,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <h2 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#D5FF7B]">
+            <h2 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#D9EC83]">
               Cohort V Standards
             </h2>
             <ul className="space-y-2 text-[14px] text-[#A3B8B4]">
@@ -75,7 +75,7 @@ export function Footer() {
               Secretariat:{" "}
               <a
                 href="mailto:support@leadgreenfellowship.com"
-                className="text-[#F7F9F8] underline hover:text-[#D5FF7B]"
+                className="text-[#F7F9F8] underline hover:text-[#D9EC83]"
               >
                 support@leadgreenfellowship.com
               </a>

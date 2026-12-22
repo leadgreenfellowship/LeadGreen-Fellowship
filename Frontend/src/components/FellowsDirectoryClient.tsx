@@ -115,7 +115,7 @@ export function FellowsDirectoryClient() {
                   onClick={() => setSelectedCohort(cohort)}
                   className={`rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#012722] text-[#D5FF7B] dark:bg-[#D5FF7B] dark:text-[#012722]"
+                      ? "bg-[#022825] text-[#D9EC83] dark:bg-[#D9EC83] dark:text-[#022825]"
                       : "border border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--text-primary)]"
                   }`}
                 >
@@ -147,7 +147,7 @@ export function FellowsDirectoryClient() {
       {!loading && !configured ? (
         <Card padding="lg" className="space-y-4">
           <div className="flex items-start gap-3">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#012722] text-[#D5FF7B]">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#022825] text-[#D9EC83]">
               <Users className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="space-y-2">
@@ -270,7 +270,7 @@ export function FellowsDirectoryClient() {
                         className="h-12 w-12 shrink-0 rounded-full border border-[var(--border-subtle)] object-cover"
                       />
                     ) : (
-                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#012722] text-[14px] font-bold text-[#D5FF7B]">
+                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#022825] text-[14px] font-bold text-[#D9EC83]">
                         {getInitials(fellow.name)}
                       </span>
                     )}

@@ -143,7 +143,7 @@ export function CertificatePortalClient() {
   return (
     <div className="space-y-10">
       {/* Header Band with Bilingual EN / FR Switcher */}
-      <section className="border-b border-[#0F4A42] bg-[#012722] text-[#F7F9F8]">
+      <section className="border-b border-[#0F4A42] bg-[#022825] text-[#F7F9F8]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
@@ -167,7 +167,7 @@ export function CertificatePortalClient() {
                     onClick={() => setLang(code)}
                     className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#D5FF7B] text-[#012722]"
+                        ? "bg-[#D9EC83] text-[#022825]"
                         : "text-[#A3B8B4] hover:text-[#F7F9F8]"
                     }`}
                   >
@@ -186,10 +186,10 @@ export function CertificatePortalClient() {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left: Live Bilingual Credential Preview */}
           <div className="lg:col-span-7">
-            <div className="rounded-[16px] border border-[#0F4A42] bg-[#012722] p-6 sm:p-10 text-[#F7F9F8]">
+            <div className="rounded-[16px] border border-[#0F4A42] bg-[#022825] p-6 sm:p-10 text-[#F7F9F8]">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#0F4A42] pb-6">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#D5FF7B] text-[#012722]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#D9EC83] text-[#022825]">
                     <LeadGreenRosette size={26} />
                   </span>
                   <div>
@@ -205,7 +205,7 @@ export function CertificatePortalClient() {
               </div>
 
               <div className="py-10 space-y-4">
-                <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#D5FF7B]">
+                <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#D9EC83]">
                   {dict.previewTitle}
                 </p>
                 <p className="text-[13px] text-[#A3B8B4]">
@@ -232,7 +232,7 @@ export function CertificatePortalClient() {
                   <p className="text-[11px] uppercase tracking-[0.08em] text-[#A3B8B4]">
                     {dict.credentialIdLabel}
                   </p>
-                  <p className="mt-1 tabular-metrics text-[14px] font-semibold text-[#D5FF7B]">
+                  <p className="mt-1 tabular-metrics text-[14px] font-semibold text-[#D9EC83]">
                     {record ? record.credentialId : "LGF-PENDING"}
                   </p>
                 </div>
@@ -332,7 +332,7 @@ export function CertificatePortalClient() {
             ) : (
               <Card padding="lg" className="space-y-6">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#012722] text-[#D5FF7B]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#022825] text-[#D9EC83]">
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="space-y-1">
