@@ -45,6 +45,15 @@ export interface CertificateUnlockedParams {
   certificatePortalUrl: string;
 }
 
+export interface ApplicationDraftResumeParams {
+  firstName?: string;
+  cohort?: string;
+  currentStep: number;
+  totalSteps?: number;
+  resumeUrl: string;
+  expiresInDays?: number;
+}
+
 function escapeHtml(raw: string): string {
   return raw
     .replace(/&/g, "&amp;")
@@ -310,6 +319,59 @@ export function buildCertificateUnlockedEmail(
     "Unlocked versions: English (EN) & French (FR)",
     "",
     `Access your certificate: ${params.certificatePortalUrl}`,
+    "— LeadGreen Fellowship",
+  ].join("\n");
+
+  return { subject, html, text };
+}
+
+export function buildApplicationDraftResumeEmail(
+  params: ApplicationDraftResumeParams
+): EmailRenderResult {
+  const cohort = params.cohort || "Cohort V";
+  const totalSteps = params.totalSteps || 8;
+  const step = Math.min(totalSteps, Math.max(1, Math.round(params.currentStep || 1)));
+  const expiresInDays = params.expiresInDays || 30;
+  const greetingName = (params.firstName || "").trim() || "Applicant";
+
+  const subject = `Resume your LeadGreen Fellowship ${cohort} application`;
+  const html = wrapEmailLayout({
+    title: `Continue your ${cohort} application`,
+    preheader: `Your private link to resume at Stage ${step} of ${totalSteps}.`,
+    bodyHtml: `
+      <p style="margin:0 0 16px 0;">Hello ${escapeHtml(greetingName)},</p>
+      <p style="margin:0 0 16px 0;">
+        Your progress on the <strong>LeadGreen Fellowship ${escapeHtml(cohort)}</strong> application has been saved at <strong>Stage ${step} of ${totalSteps}</strong>. Use the private link below to continue from any device.
+      </p>
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:20px 0;background-color:#F7F9F8;border:1px solid #DDE3E0;border-radius:10px;">
+        <tr>
+          <td style="padding:16px 20px;font-size:14px;line-height:1.6;color:#022825;">
+            <strong>Good to know</strong><br />
+            &bull; This link stays active for <strong>${expiresInDays} days</strong>.<br />
+            &bull; For security and privacy, headshot photos stay on the device where you uploaded them — if you resume on a new device, please re-attach your photo before submitting.<br />
+            &bull; Do not forward this email, as anyone with the link can edit your draft.
+          </td>
+        </tr>
+      </table>
+      <p style="margin:0;font-size:13px;line-height:1.55;color:#4E615E;word-break:break-all;">
+        If the button does not open, copy this link into your browser:<br />
+        <a href="${escapeHtml(params.resumeUrl)}" style="color:#022825;font-weight:600;text-decoration:underline;">${escapeHtml(params.resumeUrl)}</a>
+      </p>
+    `,
+    ctaLabel: `Resume Stage ${step} of ${totalSteps}`,
+    ctaUrl: params.resumeUrl,
+  });
+
+  const text = [
+    `Hello ${greetingName},`,
+    "",
+    `Your LeadGreen Fellowship ${cohort} application draft is saved at Stage ${step} of ${totalSteps}.`,
+    `Resume from any device using your private link (valid for ${expiresInDays} days):`,
+    params.resumeUrl,
+    "",
+    "Note: For privacy, headshot photos stay on the device where you uploaded them. If you switch devices, re-attach your photo before submitting.",
+    "Do not forward this email, as anyone with the link can edit your draft.",
+    "",
     "— LeadGreen Fellowship",
   ].join("\n");
 

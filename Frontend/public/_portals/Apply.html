@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
     <!-- Cache-Control: Prevent browser caching stale versions -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
@@ -79,6 +80,9 @@
             --danger: #B91C1C;
             --danger-bg: #FEF3F2;
             --danger-border: #FECDCA;
+            --amber-bg: #FEF3C7;
+            --amber-border: #F59E0B;
+            --amber-ink: #92400E;
         }
 
         * {
@@ -902,6 +906,590 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* ==============================================================
+           Hybrid Save & Resume UI (impeccable + emil-design-eng)
+           ============================================================== */
+        .draft-utility-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .save-status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 32px;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            background: var(--brand-tint);
+            border: 1px solid var(--border);
+            color: var(--brand-dark);
+            font-size: 12.5px;
+            font-weight: 500;
+            line-height: 1.3;
+            transition: opacity 180ms var(--ease-out), background-color var(--dur-ui) ease, border-color var(--dur-ui) ease, color var(--dur-ui) ease;
+        }
+
+        .save-status-chip .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #16A34A;
+            flex-shrink: 0;
+        }
+
+        .save-status-chip .status-icon {
+            display: none;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .save-status-chip .status-time {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-muted);
+        }
+
+        .save-status-chip[data-state="idle"] .status-dot {
+            background: var(--ink-muted);
+        }
+
+        .save-status-chip[data-state="saving"] {
+            background: #F0F9FF;
+            border-color: #BAE6FD;
+            color: var(--brand-dark);
+        }
+
+        .save-status-chip[data-state="saving"] .status-dot {
+            width: 11px;
+            height: 11px;
+            background: transparent;
+            border: 1.5px solid rgba(2, 132, 199, 0.25);
+            border-top-color: #0284C7;
+            animation: lgDraftSpin 650ms linear infinite;
+        }
+
+        .save-status-chip[data-state="photo-error"] {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+            color: var(--amber-ink);
+        }
+
+        .save-status-chip[data-state="photo-error"] .status-dot {
+            display: none;
+        }
+
+        .save-status-chip[data-state="photo-error"] .status-icon {
+            display: inline-block;
+            color: var(--amber-ink);
+        }
+
+        .save-status-chip[data-state="error"] {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        .save-status-chip[data-state="error"] .status-dot {
+            display: none;
+        }
+
+        .save-status-chip[data-state="error"] .status-icon {
+            display: inline-block;
+            color: var(--danger);
+        }
+
+        @keyframes lgDraftSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Resume Banner (full 1px border, zero left-bar, zero kicker) */
+        .resume-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px 24px;
+            flex-wrap: wrap;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            background: var(--brand-tint);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+        }
+
+        .resume-banner[hidden] {
+            display: none;
+        }
+
+        .resume-banner[data-tone="warning"] {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+        }
+
+        .resume-banner[data-tone="warning"] .resume-banner-icon {
+            background: var(--amber-ink);
+            color: #FFFFFF;
+        }
+
+        @starting-style {
+            .resume-banner:not([hidden]) {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+        }
+
+        .resume-banner-lead {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            flex: 1 1 260px;
+            min-width: 0;
+        }
+
+        .resume-banner-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--brand-dark);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .resume-banner-title {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            line-height: 1.3;
+            color: var(--brand-dark);
+            margin-bottom: 4px;
+        }
+
+        .resume-banner-meta {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--ink-muted);
+        }
+
+        .resume-banner-meta .mono-num {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-variant-numeric: tabular-nums;
+            color: var(--brand-dark);
+            font-weight: 500;
+        }
+
+        .resume-photo-note {
+            display: block;
+            margin-top: 3px;
+            font-size: 12.5px;
+            color: var(--amber-ink);
+            font-weight: 500;
+        }
+
+        .resume-photo-note[hidden] {
+            display: none;
+        }
+
+        .resume-banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .resume-banner-actions[hidden] {
+            display: none;
+        }
+
+        .resume-confirm-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--danger);
+        }
+
+        .btn-resume-primary,
+        .btn-resume-ghost,
+        .btn-resume-danger,
+        .btn-save-email {
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 9999px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: background-color var(--dur-ui) ease, border-color var(--dur-ui) ease, color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+        }
+
+        .btn-resume-primary {
+            background: var(--brand-dark);
+            color: var(--accent);
+            border: 1px solid var(--brand-dark);
+        }
+
+        .btn-resume-ghost {
+            background: #FFFFFF;
+            color: var(--brand-dark);
+            border: 1px solid var(--border);
+        }
+
+        .btn-resume-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .btn-save-email {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--brand-dark);
+        }
+
+        .btn-save-email--compact {
+            min-height: 36px;
+            padding: 0 14px;
+            font-size: 12.5px;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-resume-primary:hover { background: var(--brand); }
+            .btn-resume-ghost:hover { border-color: var(--brand-dark); background: var(--ground); }
+            .btn-resume-danger:hover { border-color: var(--danger); }
+            .btn-save-email:hover { background: var(--brand-tint); border-color: var(--brand-dark); }
+        }
+
+        .btn-resume-primary:active,
+        .btn-resume-ghost:active,
+        .btn-resume-danger:active,
+        .btn-save-email:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .form-actions-right {
+            display: flex;
+            gap: 12px;
+            margin-left: auto;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Centered Save & Email Link Modal */
+        .save-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            display: grid;
+            place-items: center;
+            padding: 16px;
+            background: rgba(0, 23, 20, 0.56);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+        }
+
+        .save-modal-backdrop[data-open="true"] {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .save-modal-dialog {
+            width: 100%;
+            max-width: 460px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 12px 32px rgba(2, 40, 37, 0.14);
+            transform-origin: center center;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+        }
+
+        .save-modal-backdrop[data-open="true"] .save-modal-dialog {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .save-modal-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .save-modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: var(--brand-dark);
+        }
+
+        .save-modal-close {
+            width: 44px;
+            height: 44px;
+            margin: -10px -10px -10px 0;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .save-modal-close:hover {
+                background: var(--brand-tint);
+                color: var(--brand-dark);
+            }
+        }
+
+        .save-modal-close:active {
+            transform: scale(0.95);
+        }
+
+        .save-modal-desc {
+            font-size: 14.5px;
+            line-height: 1.55;
+            color: var(--ink-muted);
+            margin-bottom: 20px;
+        }
+
+        .save-modal-label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--brand-dark);
+            margin-bottom: 8px;
+        }
+
+        .save-modal-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: var(--brand-dark);
+            font-family: inherit;
+            font-size: 16px;
+            transition: border-color var(--dur-ui) ease;
+        }
+
+        .save-modal-input::placeholder {
+            color: var(--ink-muted);
+            opacity: 1;
+        }
+
+        .save-modal-input:focus-visible {
+            outline: 2px solid var(--brand-dark);
+            outline-offset: 2px;
+            border-color: var(--brand-dark);
+        }
+
+        .save-modal-note {
+            margin-top: 10px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--ink-muted);
+        }
+
+        .save-modal-error {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.45;
+        }
+
+        .save-modal-error.show {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .save-modal-error[data-tone="warning"] {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+            color: var(--amber-ink);
+        }
+
+        .save-modal-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .save-modal-submit {
+            min-height: 44px;
+            padding: 0 22px;
+            border-radius: 10px;
+            border: none;
+            background: var(--brand-dark);
+            color: var(--accent);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out), opacity var(--dur-ui) ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .save-modal-submit:hover:not(:disabled) {
+                background: var(--brand);
+            }
+        }
+
+        .save-modal-submit:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .save-modal-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .save-modal-success-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--brand-dark);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .save-modal-email-echo {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--brand-dark);
+            word-break: break-all;
+        }
+
+        .save-link-copy-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .save-link-copy-input {
+            flex: 1;
+            min-width: 0;
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--ground);
+            color: var(--brand-dark);
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+        }
+
+        .save-link-copy-btn {
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 10px;
+            border: 1px solid var(--brand-dark);
+            background: var(--brand-dark);
+            color: var(--accent);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+        }
+
+        .save-link-copy-btn:active {
+            transform: scale(0.97);
+        }
+
+        @media (max-width: 960px) {
+            .form-actions-right {
+                width: 100%;
+                margin-left: 0;
+                flex-direction: column-reverse;
+            }
+            .btn-save-email {
+                width: 100%;
+                min-height: 48px;
+            }
+            .btn-save-email--compact {
+                width: auto;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .resume-banner { padding: 16px; }
+            .resume-banner-actions { width: 100%; }
+            .btn-resume-primary,
+            .btn-resume-ghost,
+            .btn-resume-danger { flex: 1 1 auto; }
+            .save-modal-dialog { padding: 22px 18px; }
+            .save-modal-actions { flex-direction: column-reverse; }
+            .save-modal-submit,
+            .save-modal-actions .btn-resume-ghost { width: 100%; }
+            .save-link-copy-row { flex-direction: column; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .save-status-chip[data-state="saving"] .status-dot {
+                animation: none;
+                border-color: #0284C7;
+                opacity: 0.7;
+            }
+            .resume-banner,
+            .save-modal-dialog {
+                transform: none !important;
+                transition: opacity 150ms ease;
+            }
+        }
     </style>
     <script src="portal-nav.js?v=20261215" defer></script>
 </head>
@@ -1017,6 +1605,46 @@
 
         <!-- Right Column: Clean Form Surface -->
         <section class="form-main-card">
+            <!-- Saved Draft Restore / Conflict / Status Banner -->
+            <div class="resume-banner" id="resumeDraftBanner" role="region" aria-label="Saved application draft" hidden>
+                <div class="resume-banner-lead">
+                    <span class="resume-banner-icon" aria-hidden="true"><i class="fa-solid fa-clock-rotate-left"></i></span>
+                    <div>
+                        <h2 class="resume-banner-title" id="resumeBannerTitle">Resume your Cohort V draft?</h2>
+                        <p class="resume-banner-meta" id="resumeBannerMeta">
+                            Saved at <span class="mono-num" id="resumeBannerStage">Stage 1 of 8</span>.
+                        </p>
+                        <span class="resume-photo-note" id="resumePhotoNote" hidden>Re-attach your headshot photo before submitting.</span>
+                    </div>
+                </div>
+                <div class="resume-banner-actions" id="resumeActionsDefault">
+                    <button type="button" class="btn-resume-primary" id="btnResumeDraft">Resume draft</button>
+                    <button type="button" class="btn-resume-ghost" id="btnStartFreshAsk">Start fresh</button>
+                </div>
+                <div class="resume-banner-actions" id="resumeActionsDismissOnly" hidden>
+                    <button type="button" class="btn-resume-ghost" id="btnDismissBanner">Dismiss</button>
+                </div>
+                <div class="resume-banner-actions" id="resumeActionsConfirm" hidden>
+                    <span class="resume-confirm-label">Clear saved draft?</span>
+                    <button type="button" class="btn-resume-danger" id="btnStartFreshConfirm">Yes, clear</button>
+                    <button type="button" class="btn-resume-ghost" id="btnStartFreshCancel">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Subtle Auto-Save Status Utility Bar -->
+            <div class="draft-utility-bar">
+                <div class="save-status-chip" id="draftSaveStatus" data-state="idle" role="status" aria-live="polite">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <i class="fa-solid fa-triangle-exclamation status-icon" aria-hidden="true"></i>
+                    <span id="draftSaveLabel">Auto-save on this device</span>
+                    <span class="status-time" id="draftSaveTime"></span>
+                </div>
+                <button type="button" class="btn-save-email btn-save-email--compact" id="btnEmailDraftTop">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                    <span>Save &amp; email link</span>
+                </button>
+            </div>
+
             <form id="applyForm" novalidate>
 
                 <!-- ==============================================
@@ -1702,7 +2330,11 @@
                     <i class="fa-solid fa-arrow-left"></i>
                     <span>Back</span>
                 </button>
-                <div style="display: flex; gap: 12px; margin-left: auto; align-items: center; flex-wrap: wrap;">
+                <div class="form-actions-right">
+                    <button type="button" class="btn-save-email" id="btnSaveEmailBottom">
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                        <span>Save &amp; email link</span>
+                    </button>
                     <button type="button" class="btn-action btn-action-next" id="btn-next">
                         <span>Save & Continue</span>
                         <i class="fa-solid fa-arrow-right"></i>
@@ -1716,6 +2348,64 @@
 
         </section>
     </main>
+
+    <!-- Save & Email Resume Link Modal (Centered Dialog) -->
+    <div class="save-modal-backdrop" id="saveEmailModal" data-open="false" aria-hidden="true">
+        <div class="save-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="saveEmailTitle">
+            <div id="saveEmailFormView">
+                <div class="save-modal-head">
+                    <h2 class="save-modal-title" id="saveEmailTitle">Email your resume link</h2>
+                    <button type="button" class="save-modal-close" id="btnCloseSaveModal" aria-label="Close dialog">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <p class="save-modal-desc">
+                    Send yourself a private link valid for 30 days so you can continue your Cohort V application on any phone or laptop.
+                </p>
+                <form id="saveEmailForm" novalidate>
+                    <label class="save-modal-label" for="resumeEmailInput">Email address</label>
+                    <input type="email" class="save-modal-input" id="resumeEmailInput" placeholder="name@example.com" autocomplete="email" required>
+                    <p class="save-modal-note">
+                        Your answers sync securely via your private link. For privacy, headshot photos stay on this device — re-attach your photo if you switch devices.
+                    </p>
+                    <div class="save-modal-error" id="saveEmailError" role="alert">
+                        <i class="fa-solid fa-circle-exclamation" aria-hidden="true" style="margin-top:2px;"></i>
+                        <span id="saveEmailErrorText"></span>
+                    </div>
+                    <div class="save-modal-actions">
+                        <button type="button" class="btn-resume-ghost" id="btnCancelSaveModal">Cancel</button>
+                        <button type="submit" class="save-modal-submit" id="btnSendResumeLink">
+                            <span>Send resume link</span>
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="saveEmailSuccessView" hidden>
+                <div class="save-modal-head">
+                    <div class="save-modal-success-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+                    <button type="button" class="save-modal-close" id="btnCloseSaveModalDone" aria-label="Close dialog">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <h2 class="save-modal-title" id="saveSuccessTitle" style="margin-bottom:8px;">Check your inbox</h2>
+                <p class="save-modal-desc" id="saveSuccessDesc" style="margin-bottom:10px;">
+                    We sent a private resume link to <span class="save-modal-email-echo" id="saveSuccessEmail"></span>.
+                </p>
+                <p class="save-modal-note" style="margin-top:0;">
+                    Keep this link private. You can also copy it below as a backup:
+                </p>
+                <div class="save-link-copy-row">
+                    <input type="text" class="save-link-copy-input" id="saveSuccessLinkInput" readonly aria-label="Private resume link">
+                    <button type="button" class="save-link-copy-btn" id="btnCopyResumeLink">Copy link</button>
+                </div>
+                <div class="save-modal-actions">
+                    <button type="button" class="save-modal-submit" id="btnDoneSaveModal">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Site Footer (V2 Dark Forest) -->
     <footer style="margin-top: 60px; background: var(--brand-dark); padding: 36px 32px 28px; text-align: center; font-size: 13px; color: var(--ground); line-height: 1.7; border-top: 1px solid var(--brand);">
@@ -1752,6 +2442,34 @@
         const totalSteps = 8;
         let currentStep = 1;
         let draftId = null;
+        let resumeToken = null;
+        let headshotOriginalFileName = "";
+        let lastSavedAtIso = "";
+        let localSaveBlocked = false;
+        let pendingLocalDraft = null;
+        let isRestoringDraft = false;
+        let localSaveTimer = null;
+        let cloudSyncTimer = null;
+        let modalOpenerEl = null;
+
+        const DRAFT_STORAGE_KEY = 'leadgreen_cohort5_draft_v1';
+        const CHECKBOX_IDS = [
+            'chkProgram', 'chkAgeEnglish', 'chkMission',
+            'chkCertificateFee', 'chkAccurate', 'declarationConsent'
+        ];
+        const TEXT_IDS = [
+            'fullName', 'email', 'whatsapp', 'country', 'city', 'age',
+            'referralSource', 'currentStatusOther', 'fieldOfStudy',
+            'actionPlan30Days', 'initiativeExample', 'whyCohortV',
+            'skillsToDevelop', 'fiveYearVision'
+        ];
+        const RADIO_NAMES = [
+            'englishProficiency', 'currentStatus', 'previousParticipation',
+            'leadMissionInterest', 'weeklyHours', 'commitFullDuration',
+            'crossBorderCollab', 'participateMission',
+            'sharedOutputWillingness', 'certificateFeeAcknowledged'
+        ];
+        const CHECKBOX_GROUP_NAMES = ['environmentalInterests', 'collabSkills'];
 
         const sections = document.querySelectorAll('.step-section');
         const sidebarButtons = document.querySelectorAll('.step-nav-btn');
@@ -1866,14 +2584,16 @@
                     ctx.drawImage(img, 0, 0, width, height);
 
                     headshotDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    headshotOriginalFileName = `${file.name} (${Math.round(file.size / 1024)} KB)`;
 
                     headshotPreviewImg.src = headshotDataUrl;
                     headshotPreviewImg.style.display = 'block';
                     headshotDefaultIcon.style.display = 'none';
-                    headshotFileName.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+                    headshotFileName.textContent = headshotOriginalFileName;
                     btnRemoveHeadshot.style.display = 'inline-flex';
                     headshotDropzone.style.borderColor = 'var(--brand)';
                     headshotDropzone.style.background = 'var(--brand-tint)';
+                    scheduleLocalSave(true);
                 };
                 img.src = e.target.result;
             };
@@ -1891,6 +2611,7 @@
         if (btnRemoveHeadshot) {
             btnRemoveHeadshot.addEventListener('click', () => {
                 headshotDataUrl = "";
+                headshotOriginalFileName = "";
                 if (headshotFileInput) headshotFileInput.value = "";
                 headshotPreviewImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
                 headshotPreviewImg.style.display = "none";
@@ -1899,6 +2620,7 @@
                 btnRemoveHeadshot.style.display = "none";
                 headshotDropzone.style.borderColor = "var(--border)";
                 headshotDropzone.style.background = "var(--surface-subtle)";
+                scheduleLocalSave(true);
             });
         }
 
@@ -1985,6 +2707,7 @@
                 if (targetStep >= 1 && targetStep <= totalSteps) {
                     currentStep = targetStep;
                     updateUI();
+                    scheduleLocalSave(true);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
             });
@@ -1996,6 +2719,7 @@
                 if (currentStep > 1) {
                     currentStep--;
                     updateUI();
+                    scheduleLocalSave(true);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
             });
@@ -2097,12 +2821,16 @@
                             abandonedAt: serverTimestamp()
                         }).then(docRef => {
                             draftId = docRef.id;
+                            persistLocalDraftNow();
+                            scheduleCloudSync();
                         }).catch(e => console.log("Draft notice: ", e));
                     }
                 }
 
                 currentStep++;
                 updateUI();
+                scheduleLocalSave(true);
+                scheduleCloudSync();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
@@ -2111,6 +2839,7 @@
             if (currentStep > 1) {
                 currentStep--;
                 updateUI();
+                scheduleLocalSave(true);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
@@ -2236,7 +2965,18 @@
                     }
                 }
 
-                window.location.href = 'AppicationReceived.html';
+                if (resumeToken) {
+                    try {
+                        await fetch(`/api/application-draft?token=${encodeURIComponent(resumeToken)}`, {
+                            method: 'DELETE'
+                        });
+                    } catch (err) {
+                        console.log("Cloud draft cleanup: ", err);
+                    }
+                }
+
+                clearLocalDraft();
+                window.location.href = '/application-received';
             } catch (err) {
                 console.error("Submission error: ", err);
                 alert("Error submitting application: " + err.message + ". Please try again or contact leadgreenfellowship@gmail.com.");
@@ -2245,8 +2985,687 @@
             }
         });
 
-        // Initialize UI on load
+        /* ==============================================================
+           Hybrid Save-and-Resume Controller (Option A + Option B)
+           - Local: instant auto-save to localStorage (includes photo w/ quota fallback)
+           - Cloud: isolated /api/application-draft (SHA-256 token, no photo in DB)
+           - Strictly never touches `applications` or `certificate_payments`
+           ============================================================== */
+        const saveStatusEl = document.getElementById('draftSaveStatus');
+        const saveLabelEl = document.getElementById('draftSaveLabel');
+        const saveTimeEl = document.getElementById('draftSaveTime');
+
+        const resumeBanner = document.getElementById('resumeDraftBanner');
+        const resumeBannerTitle = document.getElementById('resumeBannerTitle');
+        const resumeBannerMeta = document.getElementById('resumeBannerMeta');
+        const resumePhotoNote = document.getElementById('resumePhotoNote');
+        const resumeActionsDefault = document.getElementById('resumeActionsDefault');
+        const resumeActionsDismissOnly = document.getElementById('resumeActionsDismissOnly');
+        const resumeActionsConfirm = document.getElementById('resumeActionsConfirm');
+        const btnResumeDraft = document.getElementById('btnResumeDraft');
+        const btnStartFreshAsk = document.getElementById('btnStartFreshAsk');
+        const btnStartFreshConfirm = document.getElementById('btnStartFreshConfirm');
+        const btnStartFreshCancel = document.getElementById('btnStartFreshCancel');
+        const btnDismissBanner = document.getElementById('btnDismissBanner');
+
+        const btnEmailDraftTop = document.getElementById('btnEmailDraftTop');
+        const btnSaveEmailBottom = document.getElementById('btnSaveEmailBottom');
+        const saveEmailModal = document.getElementById('saveEmailModal');
+        const saveEmailFormView = document.getElementById('saveEmailFormView');
+        const saveEmailSuccessView = document.getElementById('saveEmailSuccessView');
+        const saveEmailForm = document.getElementById('saveEmailForm');
+        const resumeEmailInput = document.getElementById('resumeEmailInput');
+        const saveEmailError = document.getElementById('saveEmailError');
+        const saveEmailErrorText = document.getElementById('saveEmailErrorText');
+        const btnSendResumeLink = document.getElementById('btnSendResumeLink');
+        const btnCloseSaveModal = document.getElementById('btnCloseSaveModal');
+        const btnCloseSaveModalDone = document.getElementById('btnCloseSaveModalDone');
+        const btnCancelSaveModal = document.getElementById('btnCancelSaveModal');
+        const btnDoneSaveModal = document.getElementById('btnDoneSaveModal');
+        const saveSuccessTitle = document.getElementById('saveSuccessTitle');
+        const saveSuccessDesc = document.getElementById('saveSuccessDesc');
+        const saveSuccessLinkInput = document.getElementById('saveSuccessLinkInput');
+        const btnCopyResumeLink = document.getElementById('btnCopyResumeLink');
+        const applyForm = document.getElementById('applyForm');
+
+        function formatClockTime(isoString) {
+            try {
+                const d = isoString ? new Date(isoString) : new Date();
+                if (Number.isNaN(d.getTime())) return '';
+                return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            } catch {
+                return '';
+            }
+        }
+
+        function setSaveStatus(state, label, isoTime) {
+            if (!saveStatusEl) return;
+            saveStatusEl.setAttribute('data-state', state);
+            if (saveLabelEl) saveLabelEl.textContent = label;
+            if (saveTimeEl) saveTimeEl.textContent = isoTime ? `· ${formatClockTime(isoTime)}` : '';
+        }
+
+        function collectFormFields({ includePhoto = false } = {}) {
+            const fields = {};
+            CHECKBOX_IDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) fields[id] = Boolean(el.checked);
+            });
+            TEXT_IDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) fields[id] = el.value || '';
+            });
+            RADIO_NAMES.forEach(name => {
+                const picked = document.querySelector(`input[name="${name}"]:checked`);
+                fields[name] = picked ? picked.value : '';
+            });
+            CHECKBOX_GROUP_NAMES.forEach(name => {
+                fields[name] = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
+            });
+            fields.hasHeadshot = Boolean(headshotDataUrl);
+            fields.headshotFileName = headshotOriginalFileName || '';
+            if (includePhoto && headshotDataUrl) {
+                fields.headshotDataUrl = headshotDataUrl;
+            }
+            return fields;
+        }
+
+        function hasMeaningfulData(draft) {
+            if (!draft || !draft.fields) return false;
+            const f = draft.fields;
+            if (draft.currentStep > 1 || draft.headshotDataUrl) return true;
+            for (const id of CHECKBOX_IDS) {
+                if (f[id]) return true;
+            }
+            for (const id of TEXT_IDS) {
+                if (typeof f[id] === 'string' && f[id].trim().length > 0) return true;
+            }
+            for (const name of RADIO_NAMES) {
+                if (typeof f[name] === 'string' && f[name].trim().length > 0) return true;
+            }
+            for (const name of CHECKBOX_GROUP_NAMES) {
+                if (Array.isArray(f[name]) && f[name].length > 0) return true;
+            }
+            return false;
+        }
+
+        function restoreHeadshotPreview(dataUrl, fileLabel) {
+            if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+                return false;
+            }
+            headshotDataUrl = dataUrl;
+            headshotOriginalFileName = fileLabel || 'Saved portrait';
+            headshotPreviewImg.src = headshotDataUrl;
+            headshotPreviewImg.style.display = 'block';
+            headshotDefaultIcon.style.display = 'none';
+            headshotFileName.textContent = headshotOriginalFileName;
+            btnRemoveHeadshot.style.display = 'inline-flex';
+            headshotDropzone.style.borderColor = 'var(--brand)';
+            headshotDropzone.style.background = 'var(--brand-tint)';
+            return true;
+        }
+
+        function applyDraftToForm(draft, options = {}) {
+            if (!draft || !draft.fields) return;
+            isRestoringDraft = true;
+            try {
+                const f = draft.fields;
+                CHECKBOX_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && typeof f[id] === 'boolean') el.checked = f[id];
+                });
+                TEXT_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && typeof f[id] === 'string') el.value = f[id];
+                });
+                RADIO_NAMES.forEach(name => {
+                    const val = typeof f[name] === 'string' ? f[name] : '';
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+                        radio.checked = Boolean(val && radio.value === val);
+                    });
+                });
+                CHECKBOX_GROUP_NAMES.forEach(name => {
+                    const arr = Array.isArray(f[name]) ? f[name] : [];
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(cb => {
+                        cb.checked = arr.includes(cb.value);
+                    });
+                });
+
+                const pickedStatus = document.querySelector('input[name="currentStatus"]:checked');
+                if (statusOtherWrap) {
+                    statusOtherWrap.style.display = (pickedStatus && pickedStatus.value === 'Other') ? 'block' : 'none';
+                }
+
+                if (draft.abandonedDraftId) draftId = draft.abandonedDraftId;
+                if (draft.resumeToken) resumeToken = draft.resumeToken;
+
+                const photoSource = draft.headshotDataUrl || f.headshotDataUrl || options.keepLocalPhoto || '';
+                if (photoSource) {
+                    restoreHeadshotPreview(photoSource, f.headshotFileName || options.keepLocalPhotoName || '');
+                }
+
+                const stepNum = Number(draft.currentStep || 1);
+                currentStep = Number.isFinite(stepNum) ? Math.min(totalSteps, Math.max(1, Math.round(stepNum))) : 1;
+                checkAgeEligibility();
+                checkEnglishEligibility();
+                updateUI();
+            } finally {
+                isRestoringDraft = false;
+            }
+        }
+
+        function resetFormCleanly() {
+            isRestoringDraft = true;
+            try {
+                if (applyForm) applyForm.reset();
+                CHECKBOX_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.checked = false;
+                });
+                CHECKBOX_GROUP_NAMES.forEach(name => {
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(cb => { cb.checked = false; });
+                });
+                if (statusOtherWrap) statusOtherWrap.style.display = 'none';
+                headshotDataUrl = '';
+                headshotOriginalFileName = '';
+                if (headshotFileInput) headshotFileInput.value = '';
+                headshotPreviewImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
+                headshotPreviewImg.style.display = 'none';
+                headshotDefaultIcon.style.display = 'block';
+                headshotFileName.textContent = '';
+                btnRemoveHeadshot.style.display = 'none';
+                headshotDropzone.style.borderColor = 'var(--border)';
+                headshotDropzone.style.background = 'var(--surface-subtle)';
+                draftId = null;
+                resumeToken = null;
+                lastSavedAtIso = '';
+                currentStep = 1;
+                checkAgeEligibility();
+                checkEnglishEligibility();
+                updateUI();
+            } finally {
+                isRestoringDraft = false;
+            }
+        }
+
+        function readLocalDraft() {
+            try {
+                const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return null;
+                return parsed;
+            } catch {
+                return null;
+            }
+        }
+
+        function clearLocalDraft() {
+            try {
+                localStorage.removeItem(DRAFT_STORAGE_KEY);
+            } catch {
+                // Ignore storage errors
+            }
+            pendingLocalDraft = null;
+        }
+
+        function persistLocalDraftNow() {
+            if (isRestoringDraft) return;
+            const nowIso = new Date().toISOString();
+            const fields = collectFormFields({ includePhoto: false });
+            const payload = {
+                version: 1,
+                cohort: 'Cohort V',
+                currentStep,
+                abandonedDraftId: draftId || '',
+                resumeToken: resumeToken || '',
+                updatedAt: nowIso,
+                headshotDataUrl: headshotDataUrl || '',
+                photoOmitted: false,
+                fields
+            };
+
+            try {
+                localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+                lastSavedAtIso = nowIso;
+                pendingLocalDraft = null;
+                setSaveStatus('saved', 'Saved on this device', nowIso);
+            } catch (err) {
+                // QuotaExceededError fallback: save all answers without base64 headshot
+                try {
+                    const fallbackPayload = { ...payload, headshotDataUrl: '', photoOmitted: Boolean(headshotDataUrl) };
+                    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(fallbackPayload));
+                    lastSavedAtIso = nowIso;
+                    pendingLocalDraft = null;
+                    if (headshotDataUrl) {
+                        setSaveStatus('photo-error', 'Could not save photo', nowIso);
+                    } else {
+                        setSaveStatus('saved', 'Saved on this device', nowIso);
+                    }
+                } catch {
+                    setSaveStatus('error', 'Device storage full — email link to save', '');
+                }
+            }
+        }
+
+        function scheduleLocalSave(immediate = false) {
+            if (isRestoringDraft) return;
+            if (localSaveBlocked) {
+                // User started actively editing a fresh form; release hold
+                localSaveBlocked = false;
+                if (resumeBanner && !resumeBanner.hidden && !resumeActionsDismissOnly.hidden) {
+                    // Keep informational notice visible
+                } else if (resumeBanner) {
+                    resumeBanner.hidden = true;
+                }
+            }
+            if (localSaveTimer) clearTimeout(localSaveTimer);
+            if (immediate) {
+                persistLocalDraftNow();
+                return;
+            }
+            setSaveStatus('saving', 'Saving…', '');
+            localSaveTimer = setTimeout(persistLocalDraftNow, 380);
+        }
+
+        function scheduleCloudSync() {
+            if (isRestoringDraft || !resumeToken) return;
+            if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+            cloudSyncTimer = setTimeout(async () => {
+                if (!resumeToken) return;
+                try {
+                    const fields = collectFormFields({ includePhoto: false });
+                    const emailVal = (document.getElementById('email')?.value || '').trim();
+                    const res = await fetch('/api/application-draft', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            token: resumeToken,
+                            email: emailVal || '',
+                            currentStep,
+                            abandonedDraftId: draftId || '',
+                            fields,
+                            sendEmail: false
+                        })
+                    });
+                    if (res.ok) {
+                        lastSavedAtIso = new Date().toISOString();
+                        setSaveStatus('saved', 'Saved locally & to link', lastSavedAtIso);
+                    }
+                } catch {
+                    // Silent best-effort sync; local save remains intact
+                }
+            }, 2500);
+        }
+
+        function showBanner({ title, stageText, timeText, photoNote, mode, tone }) {
+            if (!resumeBanner) return;
+            resumeBanner.hidden = false;
+            if (tone === 'warning') {
+                resumeBanner.setAttribute('data-tone', 'warning');
+            } else {
+                resumeBanner.removeAttribute('data-tone');
+            }
+            resumeBannerTitle.textContent = title;
+            if (stageText) {
+                resumeBannerMeta.innerHTML = '';
+                const prefix = document.createTextNode('Saved at ');
+                const stageSpan = document.createElement('span');
+                stageSpan.className = 'mono-num';
+                stageSpan.textContent = stageText;
+                resumeBannerMeta.appendChild(prefix);
+                resumeBannerMeta.appendChild(stageSpan);
+                if (timeText) {
+                    const sep = document.createTextNode(' · ');
+                    const timeSpan = document.createElement('span');
+                    timeSpan.className = 'mono-num';
+                    timeSpan.textContent = timeText;
+                    resumeBannerMeta.appendChild(sep);
+                    resumeBannerMeta.appendChild(timeSpan);
+                }
+                resumeBannerMeta.appendChild(document.createTextNode('.'));
+            } else if (timeText) {
+                resumeBannerMeta.textContent = timeText;
+            }
+            if (photoNote) {
+                resumePhotoNote.textContent = photoNote;
+                resumePhotoNote.hidden = false;
+            } else {
+                resumePhotoNote.hidden = true;
+            }
+            resumeActionsDefault.hidden = mode !== 'resume';
+            resumeActionsConfirm.hidden = true;
+            resumeActionsDismissOnly.hidden = mode !== 'info';
+        }
+
+        if (btnResumeDraft) {
+            btnResumeDraft.addEventListener('click', () => {
+                if (pendingLocalDraft) {
+                    applyDraftToForm(pendingLocalDraft);
+                    const omitted = pendingLocalDraft.photoOmitted || (!pendingLocalDraft.headshotDataUrl && pendingLocalDraft.fields?.hasHeadshot);
+                    localSaveBlocked = false;
+                    pendingLocalDraft = null;
+                    resumeBanner.hidden = true;
+                    setSaveStatus(
+                        omitted ? 'photo-error' : 'saved',
+                        omitted ? 'Could not save photo' : 'Draft restored on this device',
+                        lastSavedAtIso || new Date().toISOString()
+                    );
+                }
+            });
+        }
+
+        if (btnStartFreshAsk) {
+            btnStartFreshAsk.addEventListener('click', () => {
+                resumeActionsDefault.hidden = true;
+                resumeActionsConfirm.hidden = false;
+            });
+        }
+        if (btnStartFreshCancel) {
+            btnStartFreshCancel.addEventListener('click', () => {
+                resumeActionsConfirm.hidden = true;
+                resumeActionsDefault.hidden = false;
+            });
+        }
+        if (btnStartFreshConfirm) {
+            btnStartFreshConfirm.addEventListener('click', async () => {
+                const tokenToDelete = (pendingLocalDraft && pendingLocalDraft.resumeToken) || resumeToken;
+                clearLocalDraft();
+                resetFormCleanly();
+                localSaveBlocked = false;
+                resumeBanner.hidden = true;
+                setSaveStatus('idle', 'Started a fresh application', '');
+                if (tokenToDelete) {
+                    try {
+                        await fetch(`/api/application-draft?token=${encodeURIComponent(tokenToDelete)}`, {
+                            method: 'DELETE'
+                        });
+                    } catch {
+                        // Best-effort cleanup
+                    }
+                }
+            });
+        }
+        if (btnDismissBanner) {
+            btnDismissBanner.addEventListener('click', () => {
+                resumeBanner.hidden = true;
+            });
+        }
+
+        // Bind auto-save listeners across all form inputs
+        if (applyForm) {
+            applyForm.addEventListener('input', (e) => {
+                if (e.target && e.target.id === 'headshotFile') return;
+                scheduleLocalSave(false);
+                scheduleCloudSync();
+            });
+            applyForm.addEventListener('change', (e) => {
+                if (e.target && e.target.id === 'headshotFile') return;
+                scheduleLocalSave(true);
+                scheduleCloudSync();
+            });
+        }
+
+        // Save & Email Resume Link Modal Controls
+        function setModalError(message, tone = 'error') {
+            if (!saveEmailError || !saveEmailErrorText) return;
+            if (!message) {
+                saveEmailError.classList.remove('show');
+                saveEmailError.removeAttribute('data-tone');
+                saveEmailErrorText.textContent = '';
+                return;
+            }
+            saveEmailErrorText.textContent = message;
+            if (tone === 'warning') {
+                saveEmailError.setAttribute('data-tone', 'warning');
+            } else {
+                saveEmailError.removeAttribute('data-tone');
+            }
+            saveEmailError.classList.add('show');
+        }
+
+        function openSaveEmailModal(triggerEl) {
+            modalOpenerEl = triggerEl || document.activeElement;
+            setModalError('');
+            saveEmailFormView.hidden = false;
+            saveEmailSuccessView.hidden = true;
+            const formEmail = (document.getElementById('email')?.value || '').trim();
+            if (formEmail && !resumeEmailInput.value.trim()) {
+                resumeEmailInput.value = formEmail;
+            } else if (formEmail) {
+                resumeEmailInput.value = formEmail;
+            }
+            btnCopyResumeLink.textContent = 'Copy link';
+            saveEmailModal.setAttribute('data-open', 'true');
+            saveEmailModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => { resumeEmailInput.focus(); }, 60);
+        }
+
+        function closeSaveEmailModal() {
+            saveEmailModal.setAttribute('data-open', 'false');
+            saveEmailModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (modalOpenerEl && typeof modalOpenerEl.focus === 'function') {
+                modalOpenerEl.focus();
+            }
+        }
+
+        if (btnEmailDraftTop) btnEmailDraftTop.addEventListener('click', () => openSaveEmailModal(btnEmailDraftTop));
+        if (btnSaveEmailBottom) btnSaveEmailBottom.addEventListener('click', () => openSaveEmailModal(btnSaveEmailBottom));
+        if (btnCloseSaveModal) btnCloseSaveModal.addEventListener('click', closeSaveEmailModal);
+        if (btnCloseSaveModalDone) btnCloseSaveModalDone.addEventListener('click', closeSaveEmailModal);
+        if (btnCancelSaveModal) btnCancelSaveModal.addEventListener('click', closeSaveEmailModal);
+        if (btnDoneSaveModal) btnDoneSaveModal.addEventListener('click', closeSaveEmailModal);
+
+        if (saveEmailModal) {
+            saveEmailModal.addEventListener('click', (e) => {
+                if (e.target === saveEmailModal) closeSaveEmailModal();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && saveEmailModal.getAttribute('data-open') === 'true') {
+                closeSaveEmailModal();
+            }
+        });
+
+        if (btnCopyResumeLink) {
+            btnCopyResumeLink.addEventListener('click', async () => {
+                const link = saveSuccessLinkInput.value || '';
+                if (!link) return;
+                try {
+                    await navigator.clipboard.writeText(link);
+                    btnCopyResumeLink.textContent = 'Copied';
+                    setTimeout(() => { btnCopyResumeLink.textContent = 'Copy link'; }, 2000);
+                } catch {
+                    saveSuccessLinkInput.select();
+                    document.execCommand('copy');
+                    btnCopyResumeLink.textContent = 'Copied';
+                    setTimeout(() => { btnCopyResumeLink.textContent = 'Copy link'; }, 2000);
+                }
+            });
+        }
+
+        if (saveEmailForm) {
+            saveEmailForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                setModalError('');
+                const emailVal = resumeEmailInput.value.trim().toLowerCase();
+                if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                    setModalError('Enter a valid email address so we can send your private resume link.');
+                    resumeEmailInput.focus();
+                    return;
+                }
+
+                // Sync email into main form if empty
+                const mainEmailEl = document.getElementById('email');
+                if (mainEmailEl && !mainEmailEl.value.trim()) {
+                    mainEmailEl.value = emailVal;
+                }
+                persistLocalDraftNow();
+
+                const origHtml = btnSendResumeLink.innerHTML;
+                btnSendResumeLink.disabled = true;
+                btnSendResumeLink.innerHTML = '<span>Saving…</span> <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>';
+
+                try {
+                    const fields = collectFormFields({ includePhoto: false });
+                    const res = await fetch('/api/application-draft', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            token: resumeToken || undefined,
+                            email: emailVal,
+                            currentStep,
+                            abandonedDraftId: draftId || '',
+                            fields,
+                            sendEmail: true
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+
+                    if (!res.ok || !data.ok) {
+                        if (data.code === 'DRAFT_RULES_PENDING') {
+                            setModalError(
+                                'Cloud resume links are almost ready — Firestore rules deployment is pending. Your progress is safely auto-saved on this device.',
+                                'warning'
+                            );
+                        } else {
+                            setModalError(data.error || 'Unable to save your resume link right now. Your progress is still saved on this device.');
+                        }
+                        return;
+                    }
+
+                    resumeToken = data.token;
+                    persistLocalDraftNow();
+                    setSaveStatus('saved', 'Saved locally & to link', new Date().toISOString());
+
+                    saveSuccessLinkInput.value = data.resumeUrl || '';
+                    if (data.emailSent) {
+                        saveSuccessTitle.textContent = 'Check your inbox';
+                        saveSuccessDesc.innerHTML = '';
+                        saveSuccessDesc.appendChild(document.createTextNode('We sent a private resume link to '));
+                        const echo = document.createElement('span');
+                        echo.className = 'save-modal-email-echo';
+                        echo.textContent = emailVal;
+                        saveSuccessDesc.appendChild(echo);
+                        saveSuccessDesc.appendChild(document.createTextNode('.'));
+                    } else {
+                        saveSuccessTitle.textContent = 'Your resume link is ready';
+                        saveSuccessDesc.textContent = data.emailMode === 'cooldown'
+                            ? 'A link was sent moments ago. Copy your private link below to continue on another device.'
+                            : 'Email delivery is not active right now, so copy and save your private link below to continue on any device.';
+                    }
+
+                    saveEmailFormView.hidden = true;
+                    saveEmailSuccessView.hidden = false;
+                } catch {
+                    setModalError('Network error while saving your cloud link. Your answers remain safely saved on this device.');
+                } finally {
+                    btnSendResumeLink.disabled = false;
+                    btnSendResumeLink.innerHTML = origHtml;
+                }
+            });
+        }
+
+        // Hydrate on Load: ?draft=<token> (Option B) OR localStorage (Option A)
+        async function initializeSavedDrafts() {
+            const localDraft = readLocalDraft();
+            const params = new URLSearchParams(window.location.search);
+            const urlToken = (params.get('draft') || '').trim();
+
+            if (urlToken) {
+                // Immediately strip sensitive token from URL bar / browser history
+                window.history.replaceState({}, '', '/apply');
+                setSaveStatus('saving', 'Loading saved draft…', '');
+
+                try {
+                    const res = await fetch(`/api/application-draft?token=${encodeURIComponent(urlToken)}`, {
+                        method: 'GET',
+                        headers: { Accept: 'application/json' },
+                        cache: 'no-store'
+                    });
+                    const data = await res.json().catch(() => ({}));
+
+                    if (res.ok && data.ok && data.draft) {
+                        const cloudDraft = data.draft;
+                        const cloudTime = new Date(cloudDraft.updatedAt || 0).getTime();
+                        const localTime = localDraft ? new Date(localDraft.updatedAt || 0).getTime() : 0;
+
+                        if (localDraft && hasMeaningfulData(localDraft) && localTime > cloudTime + 15000) {
+                            // Local device has newer edits than the link — let user choose
+                            pendingLocalDraft = localDraft;
+                            localSaveBlocked = true;
+                            showBanner({
+                                title: 'Newer draft found on this device',
+                                stageText: `Stage ${localDraft.currentStep || 1} of ${totalSteps}`,
+                                timeText: formatClockTime(localDraft.updatedAt),
+                                photoNote: localDraft.photoOmitted ? 'Re-attach your headshot photo before submitting.' : '',
+                                mode: 'resume'
+                            });
+                            resumeToken = urlToken;
+                            setSaveStatus('saved', 'Draft available', localDraft.updatedAt);
+                            return;
+                        }
+
+                        resumeToken = urlToken;
+                        applyDraftToForm(
+                            { ...cloudDraft, resumeToken: urlToken },
+                            {
+                                keepLocalPhoto: localDraft?.headshotDataUrl || '',
+                                keepLocalPhotoName: localDraft?.fields?.headshotFileName || ''
+                            }
+                        );
+                        persistLocalDraftNow();
+                        const needsPhoto = !headshotDataUrl && Boolean(cloudDraft.fields?.hasHeadshot);
+                        showBanner({
+                            title: 'Draft loaded from your private link',
+                            stageText: `Stage ${currentStep} of ${totalSteps}`,
+                            timeText: formatClockTime(cloudDraft.updatedAt),
+                            photoNote: needsPhoto ? 'Headshot photos stay on the original device. Please re-attach your photo before submitting.' : '',
+                            mode: 'info',
+                            tone: needsPhoto ? 'warning' : 'default'
+                        });
+                        return;
+                    }
+
+                    showBanner({
+                        title: 'Resume link expired or not found',
+                        timeText: data.error || 'This link may have expired after 30 days. You can start fresh below.',
+                        mode: 'info',
+                        tone: 'warning'
+                    });
+                    setSaveStatus('idle', 'Auto-save on this device', '');
+                } catch {
+                    showBanner({
+                        title: 'Could not load your saved link',
+                        timeText: 'Check your connection and reopen the link from your email.',
+                        mode: 'info',
+                        tone: 'warning'
+                    });
+                    setSaveStatus('idle', 'Auto-save on this device', '');
+                }
+                return;
+            }
+
+            if (localDraft && hasMeaningfulData(localDraft)) {
+                pendingLocalDraft = localDraft;
+                localSaveBlocked = true;
+                const omitted = localDraft.photoOmitted || (!localDraft.headshotDataUrl && Boolean(localDraft.fields?.hasHeadshot));
+                showBanner({
+                    title: 'Resume your Cohort V draft?',
+                    stageText: `Stage ${localDraft.currentStep || 1} of ${totalSteps}`,
+                    timeText: formatClockTime(localDraft.updatedAt),
+                    photoNote: omitted ? 'Re-attach your headshot photo before submitting.' : '',
+                    mode: 'resume'
+                });
+                setSaveStatus('saved', 'Draft saved on this device', localDraft.updatedAt);
+            }
+        }
+
+        // Initialize UI & Saved Drafts on load
         updateUI();
+        initializeSavedDrafts();
     </script>
 </body>
 

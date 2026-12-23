@@ -60,5 +60,69 @@ service cloud.firestore {
       allow update: if (request.resource.data.fellowEmail is string || request.resource.data.email is string) || request.auth != null;
       allow delete: if request.auth != null;
     }
+
+    // 6. Cohort V Applicant Save-and-Resume Drafts (strictly isolated; never touches applications or payments)
+    match /application_drafts/{tokenHash} {
+      allow list: if false;
+      allow get: if tokenHash.matches('^[a-f0-9]{64}$') &&
+                    resource.data.expiresAt is timestamp &&
+                    resource.data.expiresAt > request.time;
+      allow create: if tokenHash.matches('^[a-f0-9]{64}$') &&
+                       request.resource.data.keys().hasOnly([
+                         'version',
+                         'cohort',
+                         'currentStep',
+                         'abandonedDraftId',
+                         'email',
+                         'fields',
+                         'updatedAt',
+                         'expiresAt'
+                       ]) &&
+                       request.resource.data.version == 1 &&
+                       request.resource.data.cohort == 'Cohort V' &&
+                       request.resource.data.currentStep is int &&
+                       request.resource.data.currentStep >= 1 &&
+                       request.resource.data.currentStep <= 8 &&
+                       request.resource.data.email is string &&
+                       request.resource.data.email.size() <= 160 &&
+                       request.resource.data.abandonedDraftId is string &&
+                       request.resource.data.abandonedDraftId.size() <= 128 &&
+                       request.resource.data.fields is map &&
+                       request.resource.data.fields.size() <= 40 &&
+                       request.resource.data.updatedAt == request.time &&
+                       request.resource.data.expiresAt is timestamp &&
+                       request.resource.data.expiresAt > request.time &&
+                       request.resource.data.expiresAt <= request.time + duration.value(31, 'd');
+      allow update: if tokenHash.matches('^[a-f0-9]{64}$') &&
+                       resource.data.expiresAt is timestamp &&
+                       resource.data.expiresAt > request.time &&
+                       resource.data.cohort == 'Cohort V' &&
+                       request.resource.data.keys().hasOnly([
+                         'version',
+                         'cohort',
+                         'currentStep',
+                         'abandonedDraftId',
+                         'email',
+                         'fields',
+                         'updatedAt',
+                         'expiresAt'
+                       ]) &&
+                       request.resource.data.version == 1 &&
+                       request.resource.data.cohort == 'Cohort V' &&
+                       request.resource.data.currentStep is int &&
+                       request.resource.data.currentStep >= 1 &&
+                       request.resource.data.currentStep <= 8 &&
+                       request.resource.data.email is string &&
+                       request.resource.data.email.size() <= 160 &&
+                       request.resource.data.abandonedDraftId is string &&
+                       request.resource.data.abandonedDraftId.size() <= 128 &&
+                       request.resource.data.fields is map &&
+                       request.resource.data.fields.size() <= 40 &&
+                       request.resource.data.updatedAt == request.time &&
+                       request.resource.data.expiresAt is timestamp &&
+                       request.resource.data.expiresAt > request.time &&
+                       request.resource.data.expiresAt <= request.time + duration.value(31, 'd');
+      allow delete: if tokenHash.matches('^[a-f0-9]{64}$');
+    }
   }
 }
