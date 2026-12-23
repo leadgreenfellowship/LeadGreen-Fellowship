@@ -30,7 +30,7 @@ export const VERIFIED_IMPACT_METRICS: ImpactMetric[] = [
     detail: "Young African leaders equipped across Cohorts I through IV.",
   },
   {
-    value: "54",
+    value: "46",
     label: "African Countries",
     detail: "Full Pan-African representation across every region on the continent.",
   },
@@ -73,7 +73,7 @@ export const LEADGREEN_PROGRAMS: LeadGreenProgram[] = [
     outcomes: [
       "12 weeks of practical Pan-African climate leadership training in English",
       "Hands-on execution of a required collaborative team climate project",
-      "Peer network spanning all 54 African countries and 2,000+ alumni",
+      "Peer network spanning 46 African countries represented and 2,000+ alumni",
       "Optional paid official verified lifetime certificate (English & French)",
     ],
     ctaLabel: "Open Cohort V Portal",

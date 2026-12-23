@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s · LeadGreen Fellowship",
   },
   description:
-    "Equipping young Africans aged 30 and under across 54 African countries to lead practical, measurable climate action. Cohort V (12 weeks, purely English), Career Accelerator, Tech Future Academy, and Scholarship Accelerator.",
+    "Equipping young Africans aged 30 and under across 46 African countries to lead practical, measurable climate action. Cohort V (12 weeks, purely English), Career Accelerator, Tech Future Academy, and Scholarship Accelerator.",
   metadataBase: new URL("https://leadgreenfellowship.com"),
 };
 

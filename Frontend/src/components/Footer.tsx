@@ -10,7 +10,7 @@ export function Footer() {
             <LeadGreenLogo size="md" inverted />
             <p className="max-w-md text-[15px] leading-relaxed text-[#A3B8B4]">
               A Pan-African youth climate leadership fellowship training young
-              Africans across all 54 African countries to design, execute, and
+              Africans across 46 African countries to design, execute, and
               measure grassroots environmental action.
             </p>
             <p className="tabular-metrics text-[13px] font-semibold tracking-[0.06em] text-[#D9EC83]">
@@ -89,7 +89,7 @@ export function Footer() {
             Pan-African climate leadership.
           </p>
           <p className="tabular-metrics text-[12px]">
-            2,000 Fellows &middot; 54 African Countries &middot; 200+ Local
+            2,000 Fellows &middot; 46 African Countries Represented &middot; 200+ Local
             Projects
           </p>
         </div>
