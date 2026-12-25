@@ -2416,7 +2416,7 @@
     <!-- Firebase SDK & Client Form Controller -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+        import { initializeFirestore, getFirestore, collection, addDoc, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA5lPT8Fyp265fvebWq4BelNE0dYxuWvCE",
@@ -2427,7 +2427,12 @@
             appId: "1:639331926711:web:03d9d47c8b33cef84a0332"
         };
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        let db;
+        try {
+            db = initializeFirestore(app, { experimentalForceLongPolling: true });
+        } catch {
+            db = getFirestore(app);
+        }
 
         const stepTitles = [
             "Personal Information",
