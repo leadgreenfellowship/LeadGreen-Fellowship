@@ -643,48 +643,101 @@
             if (statusBar) statusBar.style.display = 'none';
         }
 
+        const FELLOWS_CACHE_KEY = 'leadgreen_fellows_cache_v1';
+        const FELLOWS_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour browser cache
+
+        function readCachedFellows() {
+            try {
+                const raw = localStorage.getItem(FELLOWS_CACHE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !Array.isArray(parsed.records) || !parsed.records.length) return null;
+                return {
+                    records: parsed.records,
+                    fresh: (Date.now() - (parsed.savedAt || 0)) < FELLOWS_CACHE_TTL_MS
+                };
+            } catch {
+                return null;
+            }
+        }
+
+        function writeCachedFellows(records) {
+            try {
+                if (!Array.isArray(records) || !records.length) return;
+                localStorage.setItem(FELLOWS_CACHE_KEY, JSON.stringify({
+                    savedAt: Date.now(),
+                    records
+                }));
+            } catch {
+                // Ignore localStorage quota errors
+            }
+        }
+
+        async function fetchAlumniViaEdgeApi() {
+            const resp = await withTimeout(fetch('/api/fellows', { headers: { Accept: 'application/json' } }), 12000, 'Cached directory API');
+            if (!resp.ok) {
+                throw new Error(`Directory API returned HTTP ${resp.status}`);
+            }
+            const payload = await resp.json();
+            if (!payload || !payload.ok || !Array.isArray(payload.records)) {
+                throw new Error('Directory API returned invalid payload');
+            }
+            return payload.records;
+        }
+
+        function hydrateFellowsList(rawRecords) {
+            allFellows = rawRecords
+                .map(data => {
+                    const cleanName = String(data.name || '').replace(/\s+/g, ' ').trim();
+                    if (!cleanName) return null;
+                    return {
+                        name: cleanName,
+                        searchKey: normalizeSearchText(cleanName),
+                        cohort: normalizeCohort(data.cohort, data.importedAt),
+                        photoURL: String(data.photoURL || '').trim()
+                    };
+                })
+                .filter(Boolean)
+                .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+
+            isLoaded = true;
+            applyFiltersAndRender(1);
+        }
+
         async function loadAllFellows() {
+            const cached = readCachedFellows();
+            if (cached && cached.fresh) {
+                hydrateFellowsList(cached.records);
+                return;
+            }
+
             showLoadingSpinner();
             try {
                 let rawRecords = [];
                 try {
-                    rawRecords = await fetchAlumniViaSdk();
-                } catch (sdkErr) {
-                    console.warn("Firestore SDK directory load fell back to HTTPS REST:", sdkErr);
+                    rawRecords = await fetchAlumniViaEdgeApi();
+                } catch (apiErr) {
+                    console.warn("Edge-cached /api/fellows unavailable, falling back to Firestore REST:", apiErr);
                     rawRecords = await fetchAlumniViaRest();
                 }
 
-                // Fallback to REST if SDK returned empty unexpectedly
-                if (!rawRecords.length) {
-                    try {
-                        rawRecords = await fetchAlumniViaRest();
-                    } catch (restErr) {
-                        console.warn("REST fallback returned error:", restErr);
-                    }
+                if (rawRecords.length) {
+                    writeCachedFellows(rawRecords);
+                    hydrateFellowsList(rawRecords);
+                    return;
                 }
-
-                allFellows = rawRecords
-                    .map(data => {
-                        const cleanName = String(data.name || '').replace(/\s+/g, ' ').trim();
-                        if (!cleanName) return null;
-                        return {
-                            name: cleanName,
-                            searchKey: normalizeSearchText(cleanName),
-                            cohort: normalizeCohort(data.cohort, data.importedAt),
-                            photoURL: String(data.photoURL || '').trim()
-                        };
-                    })
-                    .filter(Boolean)
-                    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
-
-                isLoaded = true;
-                applyFiltersAndRender(1);
+                throw new Error('No fellow records returned.');
             } catch (err) {
+                if (cached && cached.records.length) {
+                    // Graceful stale-cache fallback if Firestore quota or network is temporarily unavailable
+                    hydrateFellowsList(cached.records);
+                    return;
+                }
                 console.error("Error fetching alumni directory:", err);
                 loadingState.innerHTML = `
                     <i class="fa-solid fa-triangle-exclamation" style="font-size: 28px; color: #D97706; margin-bottom: 10px; display: inline-block;"></i>
                     <p style="color:#92400E; font-weight:600;">Unable to load the fellows directory right now.</p>
-                    <p style="font-size: 13px; color: var(--ink-muted); margin-top: 6px;">Please check your internet connection and try again.</p>
+                    <p style="font-size: 13px; color: var(--ink-muted); margin-top: 6px;">Please check your internet connection or try again shortly.</p>
                     <button type="button" class="btn-retry-dir" id="btnRetryDirectory">
                         <i class="fa-solid fa-rotate-right"></i> Retry Loading
                     </button>

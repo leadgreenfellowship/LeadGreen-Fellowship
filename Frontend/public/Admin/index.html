@@ -692,11 +692,26 @@
 
         const cohortCache = new Map();
 
-        async function fetchApplications(selectedCohort = CURRENT_COHORT_LABEL) {
+        function withTimeout(promise, ms, label) {
+            let timer;
+            return Promise.race([
+                promise,
+                new Promise((_, reject) => {
+                    timer = setTimeout(() => reject(new Error(`${label} timed out (Firestore may be over its daily free read quota).`)), ms);
+                })
+            ]).finally(() => clearTimeout(timer));
+        }
+
+        function isQuotaError(err) {
+            const msg = String(err?.code || err?.message || err || '').toLowerCase();
+            return msg.includes('resource-exhausted') || msg.includes('quota') || msg.includes('429') || msg.includes('timed out');
+        }
+
+        async function fetchApplications(selectedCohort = CURRENT_COHORT_LABEL, forceRefresh = false) {
             const cacheKey = selectedCohort || '__ALL__';
             const tableBody = document.getElementById('tableBody');
 
-            if (cohortCache.has(cacheKey)) {
+            if (!forceRefresh && cohortCache.has(cacheKey)) {
                 applications = cohortCache.get(cacheKey);
                 renderTable(true);
                 return;
@@ -710,6 +725,8 @@
             try {
                 const collected = [];
                 const seenKeys = new Set();
+                let lastErr = null;
+                let anySuccess = false;
 
                 const pushDoc = (docSnap, sourceCollection) => {
                     const data = docSnap.data();
@@ -723,33 +740,41 @@
                 };
 
                 if (selectedCohort === CURRENT_COHORT_LABEL) {
-                    // Fast path: only Cohort V docs (dedicated cohort_5_applications + any early Cohort V in legacy applications)
                     const [c5Res, legacyC5Res] = await Promise.allSettled([
-                        getDocs(collection(db, CURRENT_COHORT_COLLECTION)),
-                        getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL)))
+                        withTimeout(getDocs(collection(db, CURRENT_COHORT_COLLECTION)), 12000, 'Cohort V registry'),
+                        withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL))), 12000, 'Legacy Cohort V query')
                     ]);
                     if (c5Res.status === 'fulfilled') {
+                        anySuccess = true;
                         c5Res.value.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION));
                     } else {
+                        lastErr = c5Res.reason;
                         console.warn("cohort_5_applications query warning:", c5Res.reason);
                     }
                     if (legacyC5Res.status === 'fulfilled') {
+                        anySuccess = true;
                         legacyC5Res.value.forEach((d) => pushDoc(d, "applications"));
                     } else {
+                        lastErr = lastErr || legacyC5Res.reason;
                         console.warn("legacy Cohort V query warning:", legacyC5Res.reason);
                     }
                 } else if (selectedCohort) {
-                    // Single legacy cohort archive query
-                    const legacySnap = await getDocs(query(collection(db, "applications"), where("cohort", "==", selectedCohort)));
+                    const legacySnap = await withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", selectedCohort))), 15000, `${selectedCohort} query`);
+                    anySuccess = true;
                     legacySnap.forEach((d) => pushDoc(d, "applications"));
                 } else {
-                    // All cohorts combined
                     const [c5Res, legacyRes] = await Promise.allSettled([
-                        getDocs(collection(db, CURRENT_COHORT_COLLECTION)),
-                        getDocs(query(collection(db, "applications"), limit(5000)))
+                        withTimeout(getDocs(collection(db, CURRENT_COHORT_COLLECTION)), 15000, 'Cohort V registry'),
+                        withTimeout(getDocs(query(collection(db, "applications"), limit(5000))), 15000, 'All cohorts archive')
                     ]);
-                    if (c5Res.status === 'fulfilled') c5Res.value.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION));
-                    if (legacyRes.status === 'fulfilled') legacyRes.value.forEach((d) => pushDoc(d, "applications"));
+                    if (c5Res.status === 'fulfilled') { anySuccess = true; c5Res.value.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION)); }
+                    else { lastErr = c5Res.reason; }
+                    if (legacyRes.status === 'fulfilled') { anySuccess = true; legacyRes.value.forEach((d) => pushDoc(d, "applications")); }
+                    else { lastErr = lastErr || legacyRes.reason; }
+                }
+
+                if (!anySuccess && lastErr) {
+                    throw lastErr;
                 }
 
                 collected.sort((a, b) => getTimestampMs(b.submittedAt) - getTimestampMs(a.submittedAt));
@@ -760,7 +785,18 @@
             } catch (e) {
                 console.error("Error loading application states: ", e);
                 if (tableBody) {
-                    tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#D97706;padding:30px;">Error loading data: ${escapeHTML(e.message || 'Please refresh')}</td></tr>`;
+                    const quotaHint = isQuotaError(e)
+                        ? 'Firestore daily free read quota (50,000/day) may be reached. Upgrade to Blaze in Firebase Console or wait for the 09:00 WAT daily reset.'
+                        : escapeHTML(e.message || 'Please check your connection and try again.');
+                    tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;">
+                        <div style="max-width:520px;margin:0 auto;background:#FEF3C7;border:1px solid #F59E0B;border-radius:10px;padding:16px 20px;color:#92400E;">
+                            <div style="font-weight:700;margin-bottom:6px;">Unable to load applications right now</div>
+                            <div style="font-size:13px;line-height:1.5;margin-bottom:12px;">${quotaHint}</div>
+                            <button type="button" id="btnRetryApps" style="padding:8px 18px;border-radius:9999px;border:none;background:#022825;color:#D9EC83;font-weight:600;cursor:pointer;">Retry</button>
+                        </div>
+                    </td></tr>`;
+                    const retryBtn = document.getElementById('btnRetryApps');
+                    if (retryBtn) retryBtn.addEventListener('click', () => fetchApplications(selectedCohort, true));
                 }
             }
         }
