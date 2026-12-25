@@ -9,8 +9,12 @@ import {
   normalizeCohortLabel,
   normalizeEmail,
   normalizeFullName,
-  upsertVerifiedCertificatePayment,
 } from "@/lib/firebase";
+import {
+  FieldValue,
+  getAdminDb,
+  isAdminSdkConfigured,
+} from "@/lib/firebase-admin";
 import { sendLeadGreenEmail } from "@/lib/resend-mailer";
 
 type PaymentProvider = "paystack" | "selar" | "coachli";
@@ -42,6 +46,7 @@ export async function GET() {
           process.env.COACHLI_WEBHOOK_SECRET
       ),
       firebase: isFirebaseConfigured(),
+      firestoreAdmin: isAdminSdkConfigured(),
       resend: Boolean(process.env.RESEND_API_KEY),
     },
   });
@@ -153,21 +158,70 @@ export async function POST(request: Request) {
     );
   }
 
-  const persistence = await upsertVerifiedCertificatePayment({
-    fullName: cleanDisplayName,
-    normalizedName: cleanNormalizedName,
-    email: cleanEmail,
-    normalizedEmail: cleanEmail,
-    cohort: cleanCohort,
-    credentialId,
-    paymentProvider: normalized.provider,
-    paymentReference: normalized.reference,
-    amountPaid: normalized.amountPaid,
-    currency: normalized.currency,
-    status: "verified",
-    languagesUnlocked: ["EN", "FR"],
-    paidAt: normalized.paidAt,
-  });
+  // Server-side writes now require Firebase Admin SDK credentials (Firestore rules reject
+  // unauthenticated client writes). Fail closed with a clear 503 so providers retry once fixed.
+  let adminDb: ReturnType<typeof getAdminDb> = null;
+  try {
+    adminDb = getAdminDb();
+  } catch (adminInitErr) {
+    console.error(
+      "Firebase Admin SDK initialization failed:",
+      adminInitErr instanceof Error ? adminInitErr.message : adminInitErr
+    );
+  }
+  if (!adminDb) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "FIREBASE_ADMIN_NOT_CONFIGURED",
+        error:
+          "Payment webhook persistence is disabled: configure FIREBASE_SERVICE_ACCOUNT_JSON (or FIREBASE_PROJECT_ID + FIREBASE_CLIENT_EMAIL + FIREBASE_PRIVATE_KEY) in the server environment.",
+      },
+      { status: 503 }
+    );
+  }
+
+  try {
+    await adminDb
+      .collection("certificate_payments")
+      .doc(safeDocId)
+      .set(
+        {
+          fullName: cleanDisplayName,
+          normalizedName: cleanNormalizedName,
+          email: cleanEmail,
+          normalizedEmail: cleanEmail,
+          cohort: cleanCohort,
+          credentialId,
+          paymentProvider: normalized.provider,
+          paymentReference: normalized.reference,
+          amount:
+            typeof normalized.amountPaid === "number" ? normalized.amountPaid : 0,
+          amountPaid: normalized.amountPaid,
+          currency: normalized.currency,
+          status: "paid",
+          languagesUnlocked: ["EN", "FR"],
+          paidAt: normalized.paidAt,
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+        { merge: true }
+      );
+  } catch (persistErr) {
+    console.error(
+      "Payment webhook persistence failed:",
+      persistErr instanceof Error ? persistErr.message : persistErr
+    );
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "FIRESTORE_WRITE_FAILED",
+        error: "Unable to persist verified payment record. Provider should retry.",
+      },
+      { status: 503 }
+    );
+  }
+
+  const persistence = { persisted: true, docId: safeDocId };
 
   const portalBase = (
     process.env.NEXT_PUBLIC_PORTAL_BASE_URL ||

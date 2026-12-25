@@ -1481,6 +1481,114 @@
             }
         }
 
+        // Hash contract shared with `scripts/refresh-snapshots.mjs` and `/api/certificate-verification`.
+        async function sha256Hex(value) {
+            const bytes = new TextEncoder().encode(String(value));
+            const digest = await crypto.subtle.digest('SHA-256', bytes);
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Resolves a live paid payment record by verified email (used when an index-only session must be
+        // re-checked). Distinguishes "not found / unpaid" from "Firestore unreachable or quota-exhausted".
+        async function fetchPaymentByEmailLive(email) {
+            const normalizedEmail = String(email || '').toLowerCase().trim();
+            if (!normalizedEmail) return { status: 'missing', id: null, data: null };
+            try {
+                const q = query(collection(db, "certificate_payments"), where("email", "==", normalizedEmail), limit(5));
+                const snap = await withTimeout(getDocs(q), 8000, 'Email payment re-check');
+                let found = null;
+                snap.forEach(docSnap => {
+                    if (found || docSnap.id.startsWith('GLOBAL_LAYOUT')) return;
+                    const d = docSnap.data();
+                    if (isPaymentRecordPaid(d) && (d.email || '').toLowerCase().trim() === normalizedEmail) {
+                        found = { id: docSnap.id, data: d };
+                    }
+                });
+                if (found) return { status: 'found', id: found.id, data: found.data };
+                return { status: 'missing', id: null, data: null };
+            } catch (sdkErr) {
+                console.warn("SDK email payment re-check fell back to REST:", sdkErr);
+            }
+            try {
+                const resp = await withTimeout(fetch(`${FIRESTORE_REST_BASE}:runQuery`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        structuredQuery: {
+                            from: [{ collectionId: 'certificate_payments' }],
+                            where: {
+                                fieldFilter: {
+                                    field: { fieldPath: 'email' },
+                                    op: 'EQUAL',
+                                    value: { stringValue: normalizedEmail }
+                                }
+                            },
+                            limit: 5
+                        }
+                    })
+                }), 8000, 'REST email payment re-check');
+                if (!resp.ok) {
+                    return { status: 'unavailable', id: null, data: null };
+                }
+                const rows = await resp.json();
+                if (Array.isArray(rows)) {
+                    for (const row of rows) {
+                        const docJson = row && row.document;
+                        if (!docJson) continue;
+                        const id = (docJson.name || '').split('/').pop();
+                        if (!id || id.startsWith('GLOBAL_LAYOUT')) continue;
+                        const data = fromFirestoreRestFields(docJson.fields);
+                        if (isPaymentRecordPaid(data) && (data.email || '').toLowerCase().trim() === normalizedEmail) {
+                            return { status: 'found', id: id, data: data };
+                        }
+                    }
+                    return { status: 'missing', id: null, data: null };
+                }
+            } catch (restErr) {
+                console.warn("REST email payment re-check failed:", restErr);
+            }
+            return { status: 'unavailable', id: null, data: null };
+        }
+
+        // Zero-Firestore-read certificate lookup through the server-side hashed index.
+        async function fetchPaymentIndexMatch(input, isEmail, normalizedQuery, normalizeName) {
+            if (!window.crypto || !crypto.subtle) return null;
+            try {
+                const keyInput = isEmail
+                    ? 'leadgreen-cert-v1|email|' + normalizedQuery
+                    : 'leadgreen-cert-v1|name|' + normalizeName(input);
+                const key = await sha256Hex(keyInput);
+                const resp = await withTimeout(
+                    fetch(`/api/certificate-verification?keys=${key}`, { headers: { Accept: 'application/json' } }),
+                    4000,
+                    'Certificate index lookup'
+                );
+                if (!resp.ok) return null;
+                const payload = await resp.json();
+                const match = payload && payload.ok ? payload.match : null;
+                if (!match || !isPaymentRecordPaid(match)) return null;
+                const record = {
+                    fullName: match.fullName || '',
+                    email: (match.email || '').toLowerCase().trim(),
+                    paymentReference: match.paymentReference || '',
+                    amount: match.amount,
+                    currency: match.currency || '',
+                    cohort: match.cohort || '',
+                    status: 'paid',
+                    paidAt: match.paidAt || ''
+                };
+                if (!record.fullName) return null;
+                return {
+                    id: match.docId || ('index:' + (record.paymentReference || key.slice(0, 16))),
+                    data: record,
+                    fromIndex: true
+                };
+            } catch (indexErr) {
+                console.warn("Certificate index lookup unavailable, using live Firestore:", indexErr);
+                return null;
+            }
+        }
+
         async function fetchAllPaymentsRest() {
             const all = [];
             let pageToken = '';
@@ -2134,6 +2242,7 @@
                 const paymentsRef = collection(db, "certificate_payments");
                 let matchedDoc = null;
                 let matchedId = null;
+                let matchedFromIndex = false;
 
                 // Helper to normalize names (strips accents and punctuation cleanly for EN & FR names)
                 const normalizeName = (s) => String(s || '')
@@ -2153,8 +2262,16 @@
                     }
                 }
 
+                // 0. Server-side hashed index lookup (zero Firestore reads; fallback to live queries below)
+                const indexMatch = await fetchPaymentIndexMatch(input, isEmail, normalizedQuery, normalizeName);
+                if (indexMatch) {
+                    matchedDoc = indexMatch.data;
+                    matchedId = indexMatch.id;
+                    matchedFromIndex = true;
+                }
+
                 // 1. Direct fast query if input is an email address
-                if (isEmail) {
+                if (!matchedDoc && isEmail) {
                     try {
                         const q = query(paymentsRef, where("email", "==", normalizedQuery), limit(5));
                         const querySnapshot = await withTimeout(getDocs(q), 10000, 'Email verification');
@@ -2228,7 +2345,7 @@
                 }
 
                 if (matchedDoc && matchedId && isPaymentRecordPaid(matchedDoc)) {
-                    handlePaidSuccess(matchedDoc, matchedId);
+                    handlePaidSuccess(matchedDoc, matchedId, matchedFromIndex);
                 } else {
                     verifiedPaymentSession = null;
                     window.appState.verifiedFellow = null;
@@ -2271,7 +2388,7 @@
                 .trim();
         }
 
-        function handlePaidSuccess(record, docId) {
+        function handlePaidSuccess(record, docId, fromIndex) {
             if (!docId || !isPaymentRecordPaid(record)) {
                 return;
             }
@@ -2285,7 +2402,8 @@
                 rawName: rawName,
                 email: (record.email || '').toLowerCase().trim(),
                 reference: verifiedRef,
-                status: String(record.status || '').toLowerCase().trim()
+                status: String(record.status || '').toLowerCase().trim(),
+                fromIndex: Boolean(fromIndex) || String(docId).startsWith('index:')
             };
 
             window.appState.verifiedFellow = {
@@ -2354,8 +2472,48 @@
                 lockPortalToUnverified(dict.paymentRequiredError);
                 return null;
             }
-            const liveDoc = await fetchPaymentDocLive(verifiedPaymentSession.docId);
-            if (!liveDoc || !isPaymentRecordPaid(liveDoc)) {
+            let liveDocId = verifiedPaymentSession.docId;
+            const isIndexId = String(liveDocId).startsWith('index:');
+            let liveDoc = null;
+            let lookupStatus = 'missing';
+            if (!isIndexId) {
+                try {
+                    liveDoc = await fetchPaymentDocLive(liveDocId);
+                    lookupStatus = liveDoc ? 'found' : 'missing';
+                } catch (docErr) {
+                    if (!verifiedPaymentSession.fromIndex) throw docErr;
+                    console.warn("Live payment re-check unavailable for index match:", docErr);
+                    lookupStatus = 'unavailable';
+                }
+            }
+            if (!liveDoc && verifiedPaymentSession.email) {
+                // Index-only match (or a docId that no longer resolves): re-resolve the live record by email
+                // so revoked / unpaid records stay locked whenever Firestore is reachable.
+                const byEmail = await fetchPaymentByEmailLive(verifiedPaymentSession.email);
+                lookupStatus = byEmail.status;
+                if (byEmail.status === 'found' && byEmail.data) {
+                    liveDoc = byEmail.data;
+                    liveDocId = byEmail.id;
+                }
+            }
+            if (!liveDoc) {
+                // Firestore reachable and the record is gone/unpaid -> lock. Firestore unreachable (429/network)
+                // -> only an index-verified session may still download (the index is a server-built artifact;
+                // live revocation checks resume as soon as Firestore is reachable again).
+                if (lookupStatus === 'missing' || !verifiedPaymentSession.fromIndex) {
+                    const lookupHint = verifiedPaymentSession.email || verifiedPaymentSession.fullName || 'this record';
+                    lockPortalToUnverified(dict.paymentRequiredError);
+                    handleUnpaidStatus(lookupHint);
+                    return null;
+                }
+                liveDoc = {
+                    fullName: verifiedPaymentSession.rawName || verifiedPaymentSession.fullName,
+                    email: verifiedPaymentSession.email,
+                    paymentReference: verifiedPaymentSession.reference,
+                    status: 'paid'
+                };
+            }
+            if (!isPaymentRecordPaid(liveDoc)) {
                 const lookupHint = verifiedPaymentSession.email || verifiedPaymentSession.fullName || 'this record';
                 lockPortalToUnverified(dict.paymentRequiredError);
                 handleUnpaidStatus(lookupHint);
@@ -2366,10 +2524,11 @@
                 lockPortalToUnverified(dict.paymentRequiredError);
                 return null;
             }
+            verifiedPaymentSession.docId = liveDocId;
             return {
-                docId: verifiedPaymentSession.docId,
+                docId: liveDocId,
                 data: liveDoc,
-                reference: liveDoc.paymentReference || verifiedPaymentSession.reference || verifiedPaymentSession.docId
+                reference: liveDoc.paymentReference || verifiedPaymentSession.reference || liveDocId
             };
         }
 

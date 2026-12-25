@@ -601,7 +601,8 @@
             let guard = 0;
             do {
                 guard++;
-                const url = `${FIRESTORE_REST_BASE}/alumni?pageSize=300${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
+                const maskParams = '&mask.fieldPaths=name&mask.fieldPaths=fullName&mask.fieldPaths=cohort&mask.fieldPaths=photoURL&mask.fieldPaths=isPublic&mask.fieldPaths=importedAt';
+                const url = `${FIRESTORE_REST_BASE}/alumni?pageSize=300${maskParams}${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
                 const resp = await withTimeout(fetch(url), 12000, 'Directory REST request');
                 if (!resp.ok) {
                     throw new Error(`Server returned HTTP ${resp.status}`);
@@ -673,6 +674,22 @@
             }
         }
 
+        // Static CDN snapshot refreshed by `scripts/refresh-snapshots.mjs` (0 Firestore reads,
+        // keeps the directory online even when the daily Spark read quota is exhausted).
+        const FELLOWS_SNAPSHOT_URL = '/data/alumni.json?v=20261225a';
+
+        async function fetchAlumniViaSnapshot() {
+            const resp = await withTimeout(fetch(FELLOWS_SNAPSHOT_URL, { headers: { Accept: 'application/json' } }), 10000, 'Directory snapshot');
+            if (!resp.ok) {
+                throw new Error(`Directory snapshot returned HTTP ${resp.status}`);
+            }
+            const payload = await resp.json();
+            if (!payload || !Array.isArray(payload.records) || !payload.records.length) {
+                throw new Error('Directory snapshot returned no records');
+            }
+            return payload.records;
+        }
+
         async function fetchAlumniViaEdgeApi() {
             const resp = await withTimeout(fetch('/api/fellows', { headers: { Accept: 'application/json' } }), 12000, 'Cached directory API');
             if (!resp.ok) {
@@ -715,10 +732,16 @@
             try {
                 let rawRecords = [];
                 try {
-                    rawRecords = await fetchAlumniViaEdgeApi();
-                } catch (apiErr) {
-                    console.warn("Edge-cached /api/fellows unavailable, falling back to Firestore REST:", apiErr);
-                    rawRecords = await fetchAlumniViaRest();
+                    // 1) Static JSON snapshot served straight from the CDN (zero Firestore reads).
+                    rawRecords = await fetchAlumniViaSnapshot();
+                } catch (snapshotErr) {
+                    console.warn("Static directory snapshot unavailable, trying cached /api/fellows:", snapshotErr);
+                    try {
+                        rawRecords = await fetchAlumniViaEdgeApi();
+                    } catch (apiErr) {
+                        console.warn("Edge-cached /api/fellows unavailable, falling back to Firestore REST:", apiErr);
+                        rawRecords = await fetchAlumniViaRest();
+                    }
                 }
 
                 if (rawRecords.length) {
