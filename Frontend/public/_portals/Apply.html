@@ -2439,6 +2439,8 @@
             "Impact Labs Profile",
             "Fee & Declaration"
         ];
+        const APPLICATIONS_COLLECTION = "cohort_5_applications";
+        const ABANDONED_COLLECTION = "cohort_5_abandoned_applications";
         const totalSteps = 8;
         let currentStep = 1;
         let draftId = null;
@@ -2811,7 +2813,7 @@
                     const userEmail = document.getElementById('email')?.value.trim();
                     const userName = document.getElementById('fullName')?.value.trim();
                     if (userEmail) {
-                        addDoc(collection(db, "abandoned_applications"), {
+                        addDoc(collection(db, ABANDONED_COLLECTION), {
                             fullName: userName || '',
                             email: userEmail,
                             whatsapp: document.getElementById('whatsapp')?.value.trim() || '',
@@ -2955,11 +2957,11 @@
                     applicationStatus: "pending"
                 };
 
-                await addDoc(collection(db, "applications"), payload);
+                await addDoc(collection(db, APPLICATIONS_COLLECTION), payload);
 
                 if (draftId) {
                     try {
-                        await deleteDoc(doc(db, "abandoned_applications", draftId));
+                        await deleteDoc(doc(db, ABANDONED_COLLECTION, draftId));
                     } catch (err) {
                         console.log("Draft cleanup: ", err);
                     }

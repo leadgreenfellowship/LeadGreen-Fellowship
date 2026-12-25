@@ -353,6 +353,9 @@
         // Get ID from URL
         const urlParams = new URLSearchParams(window.location.search);
         const appId = urlParams.get('id');
+        const requestedCol = urlParams.get('col');
+        const ALLOWED_COLLECTIONS = new Set(['cohort_5_applications', 'applications']);
+        let activeCollection = ALLOWED_COLLECTIONS.has(requestedCol) ? requestedCol : 'cohort_5_applications';
         const root = document.getElementById('appDetailsRoot');
 
         function escapeHTML(str) {
@@ -366,6 +369,12 @@
             }[tag]));
         }
 
+        function formatFieldVal(val) {
+            if (Array.isArray(val)) return val.length ? val.join(', ') : 'N/A';
+            if (val === undefined || val === null || String(val).trim() === '') return 'N/A';
+            return String(val);
+        }
+
         async function fetchApplication() {
             if (!appId) {
                 root.innerHTML = '<div style="color:#D97706; padding: 30px;">Error: No Application ID provided in URL.</div>';
@@ -373,8 +382,15 @@
             }
 
             try {
-                const docRef = doc(db, "applications", appId);
-                const docSnap = await getDoc(docRef);
+                let docSnap = await getDoc(doc(db, activeCollection, appId));
+                if (!docSnap.exists()) {
+                    const fallbackCol = activeCollection === 'cohort_5_applications' ? 'applications' : 'cohort_5_applications';
+                    const fallbackSnap = await getDoc(doc(db, fallbackCol, appId));
+                    if (fallbackSnap.exists()) {
+                        activeCollection = fallbackCol;
+                        docSnap = fallbackSnap;
+                    }
+                }
 
                 if (docSnap.exists()) {
                     renderApplication(docSnap.data(), docSnap.id);
@@ -392,6 +408,11 @@
             let statusLabel = 'Submitted (Pending Review)';
             if (statusStr === 'selected') statusLabel = 'Selected';
             if (statusStr === 'not_selected') statusLabel = 'Not Selected';
+            const displayName = data.fullName || `${data.firstName || ''} ${data.lastName || ''}`.trim() || 'Applicant';
+            const cohortBadge = data.cohort || (activeCollection === 'cohort_5_applications' ? 'Cohort V' : 'Legacy Cohort');
+            const headshotMarkup = data.headshotUrl
+                ? `<img src="${escapeHTML(data.headshotUrl)}" alt="${escapeHTML(displayName)}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #DDE3E0;flex-shrink:0;">`
+                : '';
 
             let html = `
                 <div class="header-toolbar">
@@ -399,44 +420,48 @@
                 </div>
 
                 <div class="card">
-                    <h2 style="font-size: 24px; margin-bottom: 5px;">${escapeHTML(data.firstName) || ''} ${escapeHTML(data.lastName) || ''}</h2>
-                    <p style="color: var(--text-muted); margin-bottom: 15px;">Application ID: ${escapeHTML(id)}</p>
-                    <div class="status-badge ${statusStr}">${statusLabel}</div>
+                    <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+                        ${headshotMarkup}
+                        <div>
+                            <h2 style="font-size: 24px; margin-bottom: 4px;">${escapeHTML(displayName)}</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 8px;">${escapeHTML(cohortBadge)} &middot; ID: ${escapeHTML(id)} &middot; Registry: ${escapeHTML(activeCollection)}</p>
+                            <div class="status-badge ${statusStr}">${statusLabel}</div>
+                        </div>
+                    </div>
                     
                     <h3 class="section-title">Personal Information</h3>
                     <div class="info-grid" style="margin-bottom: 30px;">
-                        <div class="info-block"><span class="label">Email</span><span class="value">${escapeHTML(data.email) || 'N/A'}</span></div>
-                        <div class="info-block"><span class="label">WhatsApp Number</span><span class="value">${escapeHTML(data.whatsapp) || 'N/A'}</span></div>
-                        <div class="info-block"><span class="label">Country / City</span><span class="value">${escapeHTML(data.country) || 'N/A'}, ${escapeHTML(data.city) || 'N/A'}</span></div>
-                        <div class="info-block"><span class="label">Age / Gender</span><span class="value">${escapeHTML(data.age) || 'N/A'} - ${escapeHTML(data.gender) || 'N/A'}</span></div>
-                        <div class="info-block full"><span class="label">How did you hear about us?</span><span class="value">${escapeHTML(data.referralSource) || 'N/A'}</span></div>
+                        <div class="info-block"><span class="label">Email</span><span class="value">${escapeHTML(formatFieldVal(data.email))}</span></div>
+                        <div class="info-block"><span class="label">WhatsApp Number</span><span class="value">${escapeHTML(formatFieldVal(data.whatsapp))}</span></div>
+                        <div class="info-block"><span class="label">Country / City</span><span class="value">${escapeHTML(formatFieldVal(data.country))}, ${escapeHTML(formatFieldVal(data.city))}</span></div>
+                        <div class="info-block"><span class="label">Age / English Proficiency</span><span class="value">${escapeHTML(formatFieldVal(data.age))} &middot; ${escapeHTML(formatFieldVal(data.englishProficiency || data.gender))}</span></div>
+                        <div class="info-block full"><span class="label">How did you hear about us?</span><span class="value">${escapeHTML(formatFieldVal(data.referralSource))}</span></div>
                     </div>
 
-                    <h3 class="section-title">Background</h3>
+                    <h3 class="section-title">Education &amp; Background</h3>
                     <div class="info-grid" style="margin-bottom: 30px;">
-                        <div class="info-block full"><span class="label">Education / Profession</span><span class="value">${escapeHTML(data.education) || 'N/A'}</span></div>
-                        <div class="info-block full"><span class="label">Impact Experience</span><span class="value">${escapeHTML(data.impactExperience) || 'N/A'}</span></div>
-                        <div class="info-block full"><span class="label">Leadership Experience</span><span class="value">${escapeHTML(data.leadershipExperience) || 'N/A'}</span></div>
+                        <div class="info-block"><span class="label">Current Status</span><span class="value">${escapeHTML(formatFieldVal(data.currentStatusOther ? `${data.currentStatus} (${data.currentStatusOther})` : data.currentStatus))}</span></div>
+                        <div class="info-block"><span class="label">Field of Study / Profession</span><span class="value">${escapeHTML(formatFieldVal(data.fieldOfStudy || data.education))}</span></div>
+                        <div class="info-block full"><span class="label">Previous Environmental Participation / Impact Experience</span><span class="value">${escapeHTML(formatFieldVal(data.previousParticipation || data.impactExperience))}</span></div>
+                        <div class="info-block full"><span class="label">Leadership Initiative Example</span><span class="value">${escapeHTML(formatFieldVal(data.initiativeExample || data.leadershipExperience))}</span></div>
                     </div>
 
-                    <h3 class="section-title">Motivation</h3>
+                    <h3 class="section-title">Motivation &amp; Goals</h3>
                     <div class="info-grid" style="margin-bottom: 30px;">
-                        <div class="info-block full"><span class="label">Why LeadGreen?</span><span class="value">${escapeHTML(data.whyLeadGreen) || 'N/A'}</span></div>
-                        <div class="info-block full"><span class="label">Environmental Problem</span><span class="value">${escapeHTML(data.environmentalProblem) || 'N/A'}</span></div>
-                        <div class="info-block full"><span class="label">Desired Change</span><span class="value">${escapeHTML(data.desiredChange) || 'N/A'}</span></div>
+                        <div class="info-block full"><span class="label">Why LeadGreen Fellowship?</span><span class="value">${escapeHTML(formatFieldVal(data.whyCohortV || data.whyLeadGreen))}</span></div>
+                        <div class="info-block full"><span class="label">30-Day Action Plan / Environmental Problem</span><span class="value">${escapeHTML(formatFieldVal(data.actionPlan30Days || data.environmentalProblem))}</span></div>
+                        <div class="info-block full"><span class="label">Skills to Develop</span><span class="value">${escapeHTML(formatFieldVal(data.skillsToDevelop))}</span></div>
+                        <div class="info-block full"><span class="label">5-Year Vision / Desired Change</span><span class="value">${escapeHTML(formatFieldVal(data.fiveYearVision || data.desiredChange))}</span></div>
                     </div>
 
-                    <h3 class="section-title">Action & Leadership</h3>
+                    <h3 class="section-title">Environmental Focus, Skills &amp; Commitment</h3>
                     <div class="info-grid" style="margin-bottom: 30px;">
-                        <div class="info-block"><span class="label">Preferred Climate Area</span><span class="value">${escapeHTML(data.climateArea) || 'N/A'}</span></div>
-                        <div class="info-block"><span class="label">Interested in Leading?</span><span class="value">${escapeHTML(data.leadInterest) || 'N/A'}</span></div>
-                        <div class="info-block full"><span class="label">Proposed Project / Action</span><span class="value">${escapeHTML(data.proposedProject) || 'N/A'}</span></div>
-                        <div class="info-block full"><span class="label">Leadership / Teamwork Style</span><span class="value">${escapeHTML(data.leadershipStyle) || 'N/A'}</span></div>
-                    </div>
-
-                    <h3 class="section-title">Commitment</h3>
-                    <div class="info-grid" style="margin-bottom: 30px;">
-                        <div class="info-block full"><span class="label">Weekly Availability</span><span class="value">${escapeHTML(data.availabilityOverview) || 'N/A'}</span></div>
+                        <div class="info-block full"><span class="label">Environmental Interests / Climate Area</span><span class="value">${escapeHTML(formatFieldVal(data.environmentalInterests || data.climateArea))}</span></div>
+                        <div class="info-block full"><span class="label">Collaborative Skills Profile</span><span class="value">${escapeHTML(formatFieldVal(data.collaborativeSkills || data.proposedProject))}</span></div>
+                        <div class="info-block"><span class="label">Interested in Leading Mission?</span><span class="value">${escapeHTML(formatFieldVal(data.leadMissionInterest || data.leadInterest))}</span></div>
+                        <div class="info-block"><span class="label">Weekly Availability</span><span class="value">${escapeHTML(formatFieldVal(data.weeklyHours || data.availabilityOverview))}</span></div>
+                        <div class="info-block"><span class="label">12-Week Commitment &amp; Team Project</span><span class="value">${escapeHTML(formatFieldVal(data.commitFullDuration))} / Team: ${escapeHTML(formatFieldVal(data.participateMission || data.teamProjectComfortable))}</span></div>
+                        <div class="info-block"><span class="label">Certificate Fee Acknowledged</span><span class="value">${escapeHTML(formatFieldVal(data.certificateFeeAcknowledged || data.certificateFee))}</span></div>
                     </div>
 
                     <h3 class="section-title">Admin Notes</h3>
@@ -464,7 +489,7 @@
             document.getElementById('btnSaveNotes').addEventListener('click', async () => {
                 const note = document.getElementById('adminNotesInput').value;
                 try {
-                    const docRef = doc(db, "applications", id);
+                    const docRef = doc(db, activeCollection, id);
                     await updateDoc(docRef, { adminNote: note });
                     alert("Admin notes saved successfully.");
                 } catch (error) {
@@ -478,7 +503,7 @@
                 const conf = confirm(`Are you sure you want to mark this applicant as ${newStatus.replace('_', ' ').toUpperCase()}?`);
                 if (!conf) return;
 
-                const docRef = doc(db, "applications", id);
+                const docRef = doc(db, activeCollection, id);
                 await updateDoc(docRef, {
                     applicationStatus: newStatus,
                     decision: newStatus,
@@ -491,11 +516,12 @@
                     try {
                         const alumniRef = collection(db, "alumni");
                         await addDoc(alumniRef, {
-                            name: `${data.firstName || ''} ${data.lastName || ''}`.trim(),
-                            cohort: data.cohort || "Cohort 4",
+                            name: data.fullName || `${data.firstName || ''} ${data.lastName || ''}`.trim(),
+                            cohort: data.cohort || (activeCollection === 'cohort_5_applications' ? "Cohort V" : "Cohort 4"),
                             country: data.country || "",
                             email: data.email || "",
                             originalAppId: id,
+                            sourceCollection: activeCollection,
                             createdAt: new Date().toISOString()
                         });
                         alert("Decision recorded. Applicant automatically added to Alumni Database!");

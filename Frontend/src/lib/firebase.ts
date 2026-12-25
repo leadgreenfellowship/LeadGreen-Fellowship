@@ -25,8 +25,10 @@ import {
 
 export const COLLECTIONS = {
   ALUMNI: "alumni",
-  APPLICATIONS: "applications",
-  ABANDONED_APPLICATIONS: "abandoned_applications",
+  APPLICATIONS: "cohort_5_applications",
+  LEGACY_APPLICATIONS: "applications",
+  ABANDONED_APPLICATIONS: "cohort_5_abandoned_applications",
+  LEGACY_ABANDONED_APPLICATIONS: "abandoned_applications",
   CERTIFICATE_PAYMENTS: "certificate_payments",
   MISSIONS: "missions",
 } as const;

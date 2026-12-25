@@ -124,5 +124,21 @@ service cloud.firestore {
                        request.resource.data.expiresAt <= request.time + duration.value(31, 'd');
       allow delete: if tokenHash.matches('^[a-f0-9]{64}$');
     }
+
+    // 7. Dedicated Cohort V Registration Collections (isolated from legacy Cohort 1-4 `applications`)
+    match /cohort_5_applications/{applicationId} {
+      allow create: if request.resource.data.firstName is string &&
+                       request.resource.data.firstName.size() < 100 &&
+                       request.resource.data.email is string &&
+                       request.resource.data.email.size() < 100 &&
+                       request.resource.data.applicationStatus == 'pending' &&
+                       request.resource.data.keys().hasAll(['firstName', 'email', 'country']);
+      allow read, update, delete: if request.auth != null;
+    }
+
+    match /cohort_5_abandoned_applications/{draftId} {
+      allow create, delete: if true;
+      allow read, update: if request.auth != null;
+    }
   }
 }

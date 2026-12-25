@@ -505,9 +505,9 @@
         <main class="content">
             <div class="page-header">
                 <div class="header-title">
-                    <h1>Applications Dashboard</h1>
-                    <p>Welcome back, Admin 👋</p>
-                    <p class="subtitle">Review and manage fellowship applications.</p>
+                    <h1 id="dashboardHeading">Cohort V Applications Dashboard</h1>
+                    <p>Welcome back, Admin</p>
+                    <p class="subtitle" id="dashboardSubtitle">Showing current cohort registrations (Cohort V &middot; dedicated cohort_5_applications registry).</p>
                 </div>
             </div>
 
@@ -545,12 +545,13 @@
                         </div>
                     </div>
                     <div class="toolbar-right">
-                        <select class="filter-select" id="cohortFilter">
-                            <option value="">All Cohorts</option>
-                            <option value="Cohort 1">Cohort 1</option>
-                            <option value="Cohort 2">Cohort 2</option>
-                            <option value="Cohort 3">Cohort 3</option>
-                            <option value="Cohort 4">Cohort 4</option>
+                        <select class="filter-select" id="cohortFilter" aria-label="Select cohort">
+                            <option value="Cohort V" selected>Cohort V (Current)</option>
+                            <option value="Cohort 4">Cohort 4 (Archive)</option>
+                            <option value="Cohort 3">Cohort 3 (Archive)</option>
+                            <option value="Cohort 2">Cohort 2 (Archive)</option>
+                            <option value="Cohort 1">Cohort 1 (Archive)</option>
+                            <option value="">All Cohorts (Archive)</option>
                         </select>
                         <select class="filter-select" id="statusFilter">
                             <option value="">All Statuses</option>
@@ -577,8 +578,8 @@
                             <tr>
                                 <th>Applicant Name</th>
                                 <th>Country / City</th>
-                                <th>Gender</th>
-                                <th>Climate Area</th>
+                                <th>Background / Age</th>
+                                <th>Climate Focus</th>
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -655,38 +656,94 @@
             }[tag]));
         }
 
+        const CURRENT_COHORT_LABEL = "Cohort V";
+        const CURRENT_COHORT_COLLECTION = "cohort_5_applications";
+
+        function normalizeCohortValue(raw, sourceCollection) {
+            const val = String(raw || '').trim();
+            if (!val) return sourceCollection === CURRENT_COHORT_COLLECTION ? CURRENT_COHORT_LABEL : '';
+            const low = val.toLowerCase();
+            if (low === 'cohort 5' || low === 'cohort v' || low === '5') return 'Cohort V';
+            if (low === 'cohort 4' || low === 'cohort iv' || low === '4') return 'Cohort 4';
+            if (low === 'cohort 3' || low === 'cohort iii' || low === '3') return 'Cohort 3';
+            if (low === 'cohort 2' || low === 'cohort ii' || low === '2') return 'Cohort 2';
+            if (low === 'cohort 1' || low === 'cohort i' || low === '1') return 'Cohort 1';
+            return val;
+        }
+
+        function getTimestampMs(val) {
+            if (!val) return 0;
+            if (typeof val.toMillis === 'function') return val.toMillis();
+            if (typeof val.toDate === 'function') return val.toDate().getTime();
+            const parsed = new Date(val).getTime();
+            return Number.isFinite(parsed) ? parsed : 0;
+        }
+
         async function fetchApplications() {
             try {
-                const appsQuery = query(collection(db, "applications"), orderBy("submittedAt", "desc"));
-                const querySnapshot = await getDocs(appsQuery);
+                const [c5Snap, legacySnap] = await Promise.all([
+                    getDocs(query(collection(db, CURRENT_COHORT_COLLECTION), orderBy("submittedAt", "desc"))).catch(() => getDocs(collection(db, CURRENT_COHORT_COLLECTION))),
+                    getDocs(query(collection(db, "applications"), orderBy("submittedAt", "desc"))).catch(() => getDocs(collection(db, "applications")))
+                ]);
+
                 applications = [];
-                let total = 0, submitted = 0, reviewing = 0, selected = 0, notSelected = 0;
+                const seenKeys = new Set();
 
-                querySnapshot.forEach((doc) => {
-                    const data = doc.data();
-                    data.id = doc.id;
-
-                    const stat = data.applicationStatus || 'pending';
-                    total++;
-                    if (stat === 'pending') submitted++;
-                    else if (stat === 'under_review') reviewing++;
-                    else if (stat === 'selected') selected++;
-                    else if (stat === 'not_selected') notSelected++;
-
+                const pushDoc = (docSnap, sourceCollection) => {
+                    const data = docSnap.data();
+                    data.id = docSnap.id;
+                    data._collection = sourceCollection;
+                    data.cohort = normalizeCohortValue(data.cohort, sourceCollection);
+                    const dedupeKey = `${sourceCollection}:${docSnap.id}`;
+                    if (seenKeys.has(dedupeKey)) return;
+                    seenKeys.add(dedupeKey);
                     applications.push(data);
-                });
+                };
 
-                document.getElementById('stat-total').innerText = total;
-                document.getElementById('stat-submitted').innerText = submitted;
-                document.getElementById('stat-reviewing').innerText = reviewing;
-                document.getElementById('stat-selected').innerText = selected;
-                document.getElementById('stat-not-selected').innerText = notSelected;
+                c5Snap.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION));
+                legacySnap.forEach((d) => pushDoc(d, "applications"));
+
+                applications.sort((a, b) => getTimestampMs(b.submittedAt) - getTimestampMs(a.submittedAt));
 
                 renderTable(true);
             } catch (e) {
                 console.error("Error loading application states: ", e);
                 document.getElementById('tableBody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:#D97706;">Error loading data</td></tr>';
             }
+        }
+
+        function updateHeaderAndStats(cohortFilter) {
+            const heading = document.getElementById('dashboardHeading');
+            const subtitle = document.getElementById('dashboardSubtitle');
+            if (heading && subtitle) {
+                if (cohortFilter === CURRENT_COHORT_LABEL) {
+                    heading.textContent = 'Cohort V Applications Dashboard';
+                    subtitle.textContent = 'Showing current cohort registrations (Cohort V · dedicated cohort_5_applications registry).';
+                } else if (cohortFilter) {
+                    heading.textContent = `${cohortFilter} Applications Archive`;
+                    subtitle.textContent = `Showing archived registrations for ${cohortFilter}.`;
+                } else {
+                    heading.textContent = 'All Cohorts Applications Archive';
+                    subtitle.textContent = 'Showing combined registrations across Cohort V and legacy cohorts.';
+                }
+            }
+
+            const cohortScoped = applications.filter(app => cohortFilter === '' || app.cohort === cohortFilter);
+            let total = 0, submitted = 0, reviewing = 0, selected = 0, notSelected = 0;
+            cohortScoped.forEach(data => {
+                const stat = data.applicationStatus || 'pending';
+                total++;
+                if (stat === 'pending') submitted++;
+                else if (stat === 'under_review') reviewing++;
+                else if (stat === 'selected') selected++;
+                else if (stat === 'not_selected') notSelected++;
+            });
+
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-submitted').innerText = submitted;
+            document.getElementById('stat-reviewing').innerText = reviewing;
+            document.getElementById('stat-selected').innerText = selected;
+            document.getElementById('stat-not-selected').innerText = notSelected;
         }
 
         function renderTable(resetPage = true) {
@@ -696,8 +753,10 @@
             const statusFilter = document.getElementById('statusFilter').value;
             const cohortFilter = document.getElementById('cohortFilter').value;
 
+            updateHeaderAndStats(cohortFilter);
+
             filteredApps = applications.filter(app => {
-                const fullName = `${app.firstName || ''} ${app.lastName || ''}`.toLowerCase();
+                const fullName = `${app.fullName || ''} ${app.firstName || ''} ${app.lastName || ''}`.toLowerCase();
                 const email = (app.email || '').toLowerCase();
                 const appId = (app.id || '').toLowerCase();
                 const matchesSearch = fullName.includes(searchTerm) || email.includes(searchTerm) || appId.includes(searchTerm);
@@ -744,9 +803,14 @@
                 const safeEmail = escapeHTML(app.email);
                 const safeCountry = escapeHTML(app.country) || '-';
                 const safeCity = escapeHTML(app.city) || '-';
-                const safeGender = escapeHTML(app.gender) || '-';
-                const safeArea = escapeHTML(app.climateArea) || '-';
+                const bgParts = [app.currentStatus || app.gender || '', app.age ? `Age ${app.age}` : ''].filter(Boolean);
+                const safeBackground = escapeHTML(bgParts.join(' · ')) || '-';
+                const rawFocus = Array.isArray(app.environmentalInterests) && app.environmentalInterests.length
+                    ? app.environmentalInterests.slice(0, 2).join(', ') + (app.environmentalInterests.length > 2 ? ` +${app.environmentalInterests.length - 2}` : '')
+                    : (app.climateArea || '-');
+                const safeArea = escapeHTML(rawFocus);
                 const safeId = escapeHTML(app.id);
+                const safeCol = encodeURIComponent(app._collection || CURRENT_COHORT_COLLECTION);
 
                 const statusStr = app.applicationStatus || 'pending';
                 let statusLabel = 'Submitted';
@@ -765,10 +829,10 @@
                         </div>
                     </td>
                     <td>${safeCountry} / ${safeCity}</td>
-                    <td>${safeGender}</td>
+                    <td>${safeBackground}</td>
                     <td>${safeArea}</td>
                     <td><span class="badge ${statusStr}">${statusLabel}</span></td>
-                    <td><a href="AdminApplicationDetails.html?id=${safeId}" class="btn-view">Review Application</a></td>
+                    <td><a href="AdminApplicationDetails.html?id=${safeId}&col=${safeCol}" class="btn-view">Review Application</a></td>
                 `;
                 tableBody.appendChild(tr);
             });
@@ -831,21 +895,23 @@
         });
 
         document.getElementById('btnExportAllCSV').addEventListener('click', () => {
-            if (applications.length === 0) {
+            const exportList = filteredApps.length > 0 ? filteredApps : applications;
+            if (exportList.length === 0) {
                 alert('No applications to export.');
                 return;
             }
 
             const escapeCsv = (str) => {
                 if (str == null) return "";
-                let cleaned = String(str).replace(/"/g, '""');
+                const val = Array.isArray(str) ? str.join("; ") : String(str);
+                let cleaned = val.replace(/"/g, '""');
                 return `"${cleaned}"`;
             };
 
             let csvContent = "data:text/csv;charset=utf-8,";
-            csvContent += "Application ID,Submitted At,First Name,Last Name,Email,WhatsApp,Country,City,Age,Gender,Referral Source,Education,Impact Experience,Leadership Experience,Why LeadGreen,Environmental Problem,Desired Change,Climate Area,Lead Interest,Proposed Project,Leadership Style,Availability,Certificate Fee,Commit Hours,Commit Duration,Commit Tech,Commit Platforms,Declaration Signed,Admin Notes,Cohort,Status\n";
+            csvContent += "Application ID,Submitted At,First Name,Last Name,Email,WhatsApp,Country,City,Age,Current Status / Gender,Referral Source,Field of Study / Education,Impact / Previous Participation,Initiative / Leadership,Why LeadGreen / Cohort V,Action Plan / Problem,Vision / Desired Change,Environmental Interests / Climate Area,Lead Interest,Collaborative Skills,Weekly Hours,12-Week Commitment,Team Project,Certificate Fee Acknowledged,Admin Notes,Cohort,Collection,Status\n";
 
-            applications.forEach(app => {
+            exportList.forEach(app => {
                 const submittedDate = app.submittedAt && app.submittedAt.toDate ? app.submittedAt.toDate().toLocaleString() : "";
                 const row = [
                     escapeCsv(app.id),
@@ -857,36 +923,34 @@
                     escapeCsv(app.country),
                     escapeCsv(app.city),
                     escapeCsv(app.age),
-                    escapeCsv(app.gender),
+                    escapeCsv(app.currentStatus || app.gender),
                     escapeCsv(app.referralSource),
-                    escapeCsv(app.education),
-                    escapeCsv(app.impactExperience),
-                    escapeCsv(app.leadershipExperience),
-                    escapeCsv(app.whyLeadGreen),
-                    escapeCsv(app.environmentalProblem),
-                    escapeCsv(app.desiredChange),
-                    escapeCsv(app.climateArea),
-                    escapeCsv(app.leadInterest),
-                    escapeCsv(app.proposedProject),
-                    escapeCsv(app.leadershipStyle),
-                    escapeCsv(app.availabilityOverview),
-                    escapeCsv(app.certificateFee),
-                    escapeCsv(app.commitHours),
-                    escapeCsv(app.commitDuration),
-                    escapeCsv(app.commitTech),
-                    escapeCsv(app.commitPlatforms),
-                    escapeCsv(app.declarationSigned),
+                    escapeCsv(app.fieldOfStudy || app.education),
+                    escapeCsv(app.previousParticipation || app.impactExperience),
+                    escapeCsv(app.initiativeExample || app.leadershipExperience),
+                    escapeCsv(app.whyCohortV || app.whyLeadGreen),
+                    escapeCsv(app.actionPlan30Days || app.environmentalProblem),
+                    escapeCsv(app.fiveYearVision || app.desiredChange),
+                    escapeCsv(app.environmentalInterests || app.climateArea),
+                    escapeCsv(app.leadMissionInterest || app.leadInterest),
+                    escapeCsv(app.collaborativeSkills || app.proposedProject),
+                    escapeCsv(app.weeklyHours || app.commitHours),
+                    escapeCsv(app.commitFullDuration || app.commitDuration),
+                    escapeCsv(app.participateMission || app.teamProjectComfortable),
+                    escapeCsv(app.certificateFeeAcknowledged || app.certificateFee),
                     escapeCsv(app.adminNote),
                     escapeCsv(app.cohort),
+                    escapeCsv(app._collection || "applications"),
                     escapeCsv(app.applicationStatus || "pending")
                 ].join(",");
                 csvContent += row + "\n";
             });
 
+            const cohortSlug = (document.getElementById('cohortFilter').value || 'All_Cohorts').replace(/\s+/g, '_');
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement("a");
             link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "LeadGreen_All_Applications.csv");
+            link.setAttribute("download", `LeadGreen_${cohortSlug}_Applications.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
