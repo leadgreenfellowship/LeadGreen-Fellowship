@@ -609,7 +609,7 @@
     <!-- Firebase Integration -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, limit, orderBy, writeBatch, doc } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+        import { initializeFirestore, getFirestore, collection, getDocs, query, where, limit, orderBy, writeBatch, doc } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -623,12 +623,23 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getFirestore(app);
+        let db;
+        try {
+            db = initializeFirestore(app, { experimentalForceLongPolling: true });
+        } catch {
+            db = getFirestore(app);
+        }
 
-        // Security Guard
+        let authInitialized = false;
+        // Security Guard — wait for Firebase Auth before querying protected collections
         onAuthStateChanged(auth, (user) => {
             if (!user) {
                 window.location.href = "AdminLogin.html";
+                return;
+            }
+            if (!authInitialized) {
+                authInitialized = true;
+                fetchApplications(document.getElementById('cohortFilter').value);
             }
         });
 
@@ -679,14 +690,25 @@
             return Number.isFinite(parsed) ? parsed : 0;
         }
 
-        async function fetchApplications() {
-            try {
-                const [c5Snap, legacySnap] = await Promise.all([
-                    getDocs(query(collection(db, CURRENT_COHORT_COLLECTION), orderBy("submittedAt", "desc"))).catch(() => getDocs(collection(db, CURRENT_COHORT_COLLECTION))),
-                    getDocs(query(collection(db, "applications"), orderBy("submittedAt", "desc"))).catch(() => getDocs(collection(db, "applications")))
-                ]);
+        const cohortCache = new Map();
 
-                applications = [];
+        async function fetchApplications(selectedCohort = CURRENT_COHORT_LABEL) {
+            const cacheKey = selectedCohort || '__ALL__';
+            const tableBody = document.getElementById('tableBody');
+
+            if (cohortCache.has(cacheKey)) {
+                applications = cohortCache.get(cacheKey);
+                renderTable(true);
+                return;
+            }
+
+            if (tableBody) {
+                const label = selectedCohort || 'All Cohorts';
+                tableBody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 30px;">Loading ${escapeHTML(label)} applications...</td></tr>`;
+            }
+
+            try {
+                const collected = [];
                 const seenKeys = new Set();
 
                 const pushDoc = (docSnap, sourceCollection) => {
@@ -697,18 +719,49 @@
                     const dedupeKey = `${sourceCollection}:${docSnap.id}`;
                     if (seenKeys.has(dedupeKey)) return;
                     seenKeys.add(dedupeKey);
-                    applications.push(data);
+                    collected.push(data);
                 };
 
-                c5Snap.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION));
-                legacySnap.forEach((d) => pushDoc(d, "applications"));
+                if (selectedCohort === CURRENT_COHORT_LABEL) {
+                    // Fast path: only Cohort V docs (dedicated cohort_5_applications + any early Cohort V in legacy applications)
+                    const [c5Res, legacyC5Res] = await Promise.allSettled([
+                        getDocs(collection(db, CURRENT_COHORT_COLLECTION)),
+                        getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL)))
+                    ]);
+                    if (c5Res.status === 'fulfilled') {
+                        c5Res.value.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION));
+                    } else {
+                        console.warn("cohort_5_applications query warning:", c5Res.reason);
+                    }
+                    if (legacyC5Res.status === 'fulfilled') {
+                        legacyC5Res.value.forEach((d) => pushDoc(d, "applications"));
+                    } else {
+                        console.warn("legacy Cohort V query warning:", legacyC5Res.reason);
+                    }
+                } else if (selectedCohort) {
+                    // Single legacy cohort archive query
+                    const legacySnap = await getDocs(query(collection(db, "applications"), where("cohort", "==", selectedCohort)));
+                    legacySnap.forEach((d) => pushDoc(d, "applications"));
+                } else {
+                    // All cohorts combined
+                    const [c5Res, legacyRes] = await Promise.allSettled([
+                        getDocs(collection(db, CURRENT_COHORT_COLLECTION)),
+                        getDocs(query(collection(db, "applications"), limit(5000)))
+                    ]);
+                    if (c5Res.status === 'fulfilled') c5Res.value.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION));
+                    if (legacyRes.status === 'fulfilled') legacyRes.value.forEach((d) => pushDoc(d, "applications"));
+                }
 
-                applications.sort((a, b) => getTimestampMs(b.submittedAt) - getTimestampMs(a.submittedAt));
+                collected.sort((a, b) => getTimestampMs(b.submittedAt) - getTimestampMs(a.submittedAt));
+                cohortCache.set(cacheKey, collected);
+                applications = collected;
 
                 renderTable(true);
             } catch (e) {
                 console.error("Error loading application states: ", e);
-                document.getElementById('tableBody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:#D97706;">Error loading data</td></tr>';
+                if (tableBody) {
+                    tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#D97706;padding:30px;">Error loading data: ${escapeHTML(e.message || 'Please refresh')}</td></tr>`;
+                }
             }
         }
 
@@ -877,7 +930,7 @@
 
         document.getElementById('searchInput').addEventListener('input', () => renderTable(true));
         document.getElementById('statusFilter').addEventListener('change', () => renderTable(true));
-        document.getElementById('cohortFilter').addEventListener('change', () => renderTable(true));
+        document.getElementById('cohortFilter').addEventListener('change', (e) => fetchApplications(e.target.value));
 
         document.getElementById('btnPrevPage').addEventListener('click', () => {
             if (currentPage > 1) {
@@ -1250,7 +1303,7 @@
         }
 
         // Initialization
-        fetchApplications();
+        // Initial fetch is triggered by onAuthStateChanged once admin auth is confirmed.
     </script>
 </body>
 

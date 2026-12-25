@@ -354,7 +354,7 @@
     <!-- Firebase SDKs -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, limit } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+        import { initializeFirestore, getFirestore, collection, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
 
         // Global Chart.js configuration
@@ -379,12 +379,23 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getFirestore(app);
+        let db;
+        try {
+            db = initializeFirestore(app, { experimentalForceLongPolling: true });
+        } catch {
+            db = getFirestore(app);
+        }
 
-        // Security
+        let authInitialized = false;
+        // Security — wait for Firebase Auth before querying protected collections
         onAuthStateChanged(auth, (user) => {
             if (!user) {
                 window.location.href = "AdminLogin.html";
+                return;
+            }
+            if (!authInitialized) {
+                authInitialized = true;
+                fetchAnalytics(document.getElementById('analyticsCohortFilter').value);
             }
         });
 
@@ -431,36 +442,67 @@
             metrics[category][cleanKey]++;
         }
 
-        async function fetchAnalytics() {
+        const analyticsCache = new Map();
+
+        async function fetchAnalytics(selectedCohort = CURRENT_COHORT_LABEL) {
+            const cacheKey = selectedCohort || '__ALL__';
+            const loadingEl = document.getElementById('loading');
+            const kpisEl = document.getElementById('analytics-kpis');
+            const contentEl = document.getElementById('analytics-content');
+
+            if (analyticsCache.has(cacheKey)) {
+                allApplications = analyticsCache.get(cacheKey);
+                loadingEl.style.display = 'none';
+                kpisEl.style.display = 'grid';
+                contentEl.style.display = 'grid';
+                renderCohortAnalytics(selectedCohort);
+                return;
+            }
+
+            loadingEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="font-size: 24px; color: var(--primary-green); margin-bottom: 10px;"></i><p>Loading ${selectedCohort || 'All Cohorts'} analytics...</p>`;
+            loadingEl.style.display = 'block';
+            kpisEl.style.display = 'none';
+            contentEl.style.display = 'none';
+
             try {
-                const [c5Snap, legacySnap] = await Promise.all([
-                    getDocs(query(collection(db, CURRENT_COHORT_COLLECTION), limit(5000))),
-                    getDocs(query(collection(db, "applications"), limit(5000)))
-                ]);
-
-                allApplications = [];
-                c5Snap.forEach(d => {
+                const collected = [];
+                const pushDoc = (d, colName) => {
                     const data = d.data();
-                    data.cohort = normalizeCohortValue(data.cohort, CURRENT_COHORT_COLLECTION);
-                    data._collection = CURRENT_COHORT_COLLECTION;
-                    allApplications.push(data);
-                });
-                legacySnap.forEach(d => {
-                    const data = d.data();
-                    data.cohort = normalizeCohortValue(data.cohort, "applications");
-                    data._collection = "applications";
-                    allApplications.push(data);
-                });
+                    data.cohort = normalizeCohortValue(data.cohort, colName);
+                    data._collection = colName;
+                    collected.push(data);
+                };
 
-                renderCohortAnalytics(document.getElementById('analyticsCohortFilter').value);
+                if (selectedCohort === CURRENT_COHORT_LABEL) {
+                    const [c5Res, legacyC5Res] = await Promise.allSettled([
+                        getDocs(collection(db, CURRENT_COHORT_COLLECTION)),
+                        getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL)))
+                    ]);
+                    if (c5Res.status === 'fulfilled') c5Res.value.forEach(d => pushDoc(d, CURRENT_COHORT_COLLECTION));
+                    if (legacyC5Res.status === 'fulfilled') legacyC5Res.value.forEach(d => pushDoc(d, "applications"));
+                } else if (selectedCohort) {
+                    const snap = await getDocs(query(collection(db, "applications"), where("cohort", "==", selectedCohort)));
+                    snap.forEach(d => pushDoc(d, "applications"));
+                } else {
+                    const [c5Res, legacyRes] = await Promise.allSettled([
+                        getDocs(collection(db, CURRENT_COHORT_COLLECTION)),
+                        getDocs(query(collection(db, "applications"), limit(5000)))
+                    ]);
+                    if (c5Res.status === 'fulfilled') c5Res.value.forEach(d => pushDoc(d, CURRENT_COHORT_COLLECTION));
+                    if (legacyRes.status === 'fulfilled') legacyRes.value.forEach(d => pushDoc(d, "applications"));
+                }
 
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('analytics-kpis').style.display = 'grid';
-                document.getElementById('analytics-content').style.display = 'grid';
+                analyticsCache.set(cacheKey, collected);
+                allApplications = collected;
+
+                loadingEl.style.display = 'none';
+                kpisEl.style.display = 'grid';
+                contentEl.style.display = 'grid';
+                renderCohortAnalytics(selectedCohort);
 
             } catch (error) {
                 console.error("Error fetching data:", error);
-                document.getElementById('loading').innerHTML = '<p style="color:#DC2626;">Error loading analytics data. Check console for details.</p>';
+                loadingEl.innerHTML = `<p style="color:#DC2626;">Error loading analytics data: ${error.message || 'Please refresh.'}</p>`;
             }
         }
 
@@ -632,11 +674,10 @@
         }
 
         document.getElementById('analyticsCohortFilter').addEventListener('change', (e) => {
-            renderCohortAnalytics(e.target.value);
+            fetchAnalytics(e.target.value);
         });
 
-        // Init
-        fetchAnalytics();
+        // Initial fetch is triggered by onAuthStateChanged once admin auth is confirmed.
     </script>
 </body>
 
