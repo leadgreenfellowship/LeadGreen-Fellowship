@@ -5,6 +5,56 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async headers() {
+    // Private / transactional portals: keep out of Google Search and all search engines.
+    // NOTE: Intentionally NOT blocked in robots.txt — crawlers must be able to fetch
+    // these pages to see the noindex directive, otherwise they stay indexed.
+    const noindexHeaders = [
+      { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+    ];
+    return [
+      {
+        source: "/project-submission",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/ProjectSubmission.html",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/_portals/ProjectSubmission.html",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/certificates",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/certificate-studio",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/CertificatePortal.html",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/_portals/CertificatePortal.html",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/application-received",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/AppicationReceived.html",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/_portals/AppicationReceived.html",
+        headers: noindexHeaders,
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/index.html", destination: "/", permanent: true },

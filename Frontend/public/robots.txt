@@ -7,5 +7,9 @@ Allow: /
 User-agent: Googlebot-Image
 Allow: /
 
+# Private portals (/project-submission, /certificates, /application-received)
+# are intentionally NOT disallowed here. They carry noindex meta tags and
+# X-Robots-Tag headers so search engines can crawl them and drop them from search.
+
 Sitemap: https://www.leadgreenfellowship.com/sitemap.xml
 
