@@ -249,6 +249,7 @@
                 <div>
                     <select id="analyticsCohortFilter" aria-label="Select cohort analytics" style="padding:10px 14px;border:1px solid #DDE3E0;border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;color:#022825;background:#FFFFFF;cursor:pointer;">
                         <option value="Cohort V" selected>Cohort V (Current)</option>
+                        <option value="Cohort V (Firebase)">Cohort V (Firebase Archive)</option>
                         <option value="Cohort 4">Cohort 4 (Archive)</option>
                         <option value="Cohort 3">Cohort 3 (Archive)</option>
                         <option value="Cohort 2">Cohort 2 (Archive)</option>
@@ -407,6 +408,7 @@
         });
 
         const CURRENT_COHORT_LABEL = "Cohort V";
+        const FIREBASE_COHORT_V_KEY = "Cohort V (Firebase)";
         const CURRENT_COHORT_COLLECTION = "cohort_5_applications";
 
         let allApplications = [];
@@ -532,6 +534,15 @@
                         if (legacyC5Res.status === 'fulfilled') { anySuccess = true; legacyC5Res.value.forEach(d => pushDoc(d, "applications")); }
                         else { lastErr = lastErr || legacyC5Res.reason; }
                     }
+                } else if (selectedCohort === FIREBASE_COHORT_V_KEY) {
+                    const [c5Res, legacyC5Res] = await Promise.allSettled([
+                        withTimeout(getDocs(collection(db, CURRENT_COHORT_COLLECTION)), 15000, 'Firebase Cohort V analytics'),
+                        withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL))), 15000, 'Firebase legacy Cohort V analytics')
+                    ]);
+                    if (c5Res.status === 'fulfilled') { anySuccess = true; c5Res.value.forEach(d => pushDoc(d, CURRENT_COHORT_COLLECTION)); }
+                    else { lastErr = c5Res.reason; }
+                    if (legacyC5Res.status === 'fulfilled') { anySuccess = true; legacyC5Res.value.forEach(d => pushDoc(d, "applications")); }
+                    else { lastErr = lastErr || legacyC5Res.reason; }
                 } else if (selectedCohort) {
                     const snap = await withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", selectedCohort))), 15000, `${selectedCohort} analytics`);
                     anySuccess = true;
@@ -588,9 +599,15 @@
             const title2 = document.getElementById('titleChart2');
 
             const isCurrentCohort = selectedCohort === CURRENT_COHORT_LABEL;
+            const isFirebaseC5 = selectedCohort === FIREBASE_COHORT_V_KEY;
             if (isCurrentCohort) {
                 heading.textContent = 'Cohort V Application Analytics';
                 subtitle.textContent = 'Visualizing current cohort registrations (Cohort V · Supabase Postgres registry).';
+                title1.textContent = 'Current Status Distribution';
+                title2.textContent = 'Environmental Interest Areas';
+            } else if (isFirebaseC5) {
+                heading.textContent = 'Cohort V Analytics (Firebase Archive)';
+                subtitle.textContent = 'Visualizing earlier Cohort V registrations stored in Firebase prior to Supabase migration.';
                 title1.textContent = 'Current Status Distribution';
                 title2.textContent = 'Environmental Interest Areas';
             } else if (selectedCohort) {
@@ -605,7 +622,8 @@
                 title2.textContent = 'Environmental & Climate Areas';
             }
 
-            const scoped = allApplications.filter(d => selectedCohort === '' || d.cohort === selectedCohort);
+            const effectiveCohort = isFirebaseC5 ? CURRENT_COHORT_LABEL : selectedCohort;
+            const scoped = allApplications.filter(d => effectiveCohort === '' || d.cohort === effectiveCohort);
             const metrics = createEmptyMetrics();
             let leadYes = 0, certYes = 0;
 

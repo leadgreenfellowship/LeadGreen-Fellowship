@@ -469,6 +469,94 @@
             color: white;
             border-color: var(--primary-green);
         }
+
+        /* Firebase Cohort V -> Supabase One-Way Sync Control & Status Banner */
+        .btn-sync-firebase {
+            padding: 10px 16px;
+            background: #022825;
+            color: #D9EC83;
+            border: 1px solid #022825;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+                transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+                opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-sync-firebase:hover:not(:disabled) {
+                background: #0B403A;
+            }
+        }
+
+        .btn-sync-firebase:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .btn-sync-firebase:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .btn-sync-firebase[hidden] {
+            display: none;
+        }
+
+        .sync-status-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-radius: 10px;
+            border: 1px solid #DDE3E0;
+            background: #F7F9F8;
+            color: #022825;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .sync-status-banner[hidden] {
+            display: none;
+        }
+
+        .sync-status-banner.is-success {
+            background: #DCFCE7;
+            border-color: #86EFAC;
+            color: #022825;
+        }
+
+        .sync-status-banner.is-error {
+            background: #FEE2E2;
+            border-color: #FCA5A5;
+            color: #991B1B;
+        }
+
+        .sync-status-close {
+            background: transparent;
+            border: none;
+            color: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn-sync-firebase {
+                transition: none;
+            }
+            .btn-sync-firebase:active:not(:disabled) {
+                transform: none;
+            }
+        }
     </style>
 </head>
 
@@ -547,6 +635,7 @@
                     <div class="toolbar-right">
                         <select class="filter-select" id="cohortFilter" aria-label="Select cohort">
                             <option value="Cohort V" selected>Cohort V (Current)</option>
+                            <option value="Cohort V (Firebase)">Cohort V (Firebase Archive)</option>
                             <option value="Cohort 4">Cohort 4 (Archive)</option>
                             <option value="Cohort 3">Cohort 3 (Archive)</option>
                             <option value="Cohort 2">Cohort 2 (Archive)</option>
@@ -560,6 +649,10 @@
                             <option value="selected">Selected</option>
                             <option value="not_selected">Not Selected</option>
                         </select>
+                        <button id="btnSyncFirebaseC5" type="button" class="btn-sync-firebase"
+                            title="Copy earlier Cohort V applicants from Firebase into Supabase (deduplicated by email; Firebase stays untouched)">
+                            <i class="fa-solid fa-arrows-rotate"></i> Sync Firebase Cohort V &rarr; Supabase
+                        </button>
                         <button id="btnExportAllCSV"
                             style="padding: 10px 16px; background: #138A56; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px;"><i
                                 class="fa-solid fa-file-csv"></i> Export All</button>
@@ -570,6 +663,11 @@
                             style="padding: 10px 16px; background: #3B82F6; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px;"><i
                                 class="fa-solid fa-cloud-arrow-up"></i> Sync DB & Alumni</button>
                     </div>
+                </div>
+
+                <div id="firebaseSyncStatus" class="sync-status-banner" role="status" aria-live="polite" hidden>
+                    <span id="firebaseSyncStatusText"></span>
+                    <button type="button" id="btnDismissSyncStatus" class="sync-status-close" aria-label="Dismiss sync status">&times;</button>
                 </div>
 
                 <div class="table-responsive">
@@ -668,7 +766,73 @@
         }
 
         const CURRENT_COHORT_LABEL = "Cohort V";
+        const FIREBASE_COHORT_V_KEY = "Cohort V (Firebase)";
         const CURRENT_COHORT_COLLECTION = "cohort_5_applications";
+
+        function serializeTimestampIso(val) {
+            if (!val) return null;
+            if (typeof val.toDate === 'function') {
+                const d = val.toDate();
+                return Number.isFinite(d.getTime()) ? d.toISOString() : null;
+            }
+            if (typeof val.toMillis === 'function') {
+                const d = new Date(val.toMillis());
+                return Number.isFinite(d.getTime()) ? d.toISOString() : null;
+            }
+            const d = new Date(val);
+            return Number.isFinite(d.getTime()) ? d.toISOString() : null;
+        }
+
+        function setSyncBanner(message, variant = '') {
+            const banner = document.getElementById('firebaseSyncStatus');
+            const textEl = document.getElementById('firebaseSyncStatusText');
+            if (!banner || !textEl) return;
+            textEl.textContent = message;
+            banner.className = 'sync-status-banner' + (variant ? ` is-${variant}` : '');
+            banner.hidden = false;
+        }
+
+        async function readFirebaseCohortVRecords() {
+            const collected = [];
+            const seenKeys = new Set();
+            let anySuccess = false;
+            let lastErr = null;
+
+            const pushRecord = (docSnap, sourceCollection) => {
+                const data = docSnap.data();
+                data.id = docSnap.id;
+                data._collection = sourceCollection;
+                data.cohort = normalizeCohortValue(data.cohort, sourceCollection);
+                const dedupeKey = `${sourceCollection}:${docSnap.id}`;
+                if (seenKeys.has(dedupeKey)) return;
+                seenKeys.add(dedupeKey);
+                collected.push(data);
+            };
+
+            const [c5Res, legacyC5Res] = await Promise.allSettled([
+                withTimeout(getDocs(collection(db, CURRENT_COHORT_COLLECTION)), 15000, 'Firebase Cohort V registry'),
+                withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL))), 15000, 'Firebase legacy Cohort V query')
+            ]);
+            if (c5Res.status === 'fulfilled') {
+                anySuccess = true;
+                c5Res.value.forEach((d) => pushRecord(d, CURRENT_COHORT_COLLECTION));
+            } else {
+                lastErr = c5Res.reason;
+                console.warn("cohort_5_applications query warning:", c5Res.reason);
+            }
+            if (legacyC5Res.status === 'fulfilled') {
+                anySuccess = true;
+                legacyC5Res.value.forEach((d) => pushRecord(d, "applications"));
+            } else {
+                lastErr = lastErr || legacyC5Res.reason;
+                console.warn("legacy Cohort V query warning:", legacyC5Res.reason);
+            }
+
+            if (!anySuccess && lastErr) {
+                throw lastErr;
+            }
+            return collected;
+        }
 
         function normalizeCohortValue(raw, sourceCollection) {
             const val = String(raw || '').trim();
@@ -778,25 +942,14 @@
 
                     // Fallback to Firebase ONLY if Supabase isn't configured yet
                     if (!supabaseActive) {
-                        const [c5Res, legacyC5Res] = await Promise.allSettled([
-                            withTimeout(getDocs(collection(db, CURRENT_COHORT_COLLECTION)), 12000, 'Cohort V registry'),
-                            withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL))), 12000, 'Legacy Cohort V query')
-                        ]);
-                        if (c5Res.status === 'fulfilled') {
-                            anySuccess = true;
-                            c5Res.value.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION));
-                        } else {
-                            lastErr = c5Res.reason;
-                            console.warn("cohort_5_applications query warning:", c5Res.reason);
-                        }
-                        if (legacyC5Res.status === 'fulfilled') {
-                            anySuccess = true;
-                            legacyC5Res.value.forEach((d) => pushDoc(d, "applications"));
-                        } else {
-                            lastErr = lastErr || legacyC5Res.reason;
-                            console.warn("legacy Cohort V query warning:", legacyC5Res.reason);
-                        }
+                        const fbRows = await readFirebaseCohortVRecords();
+                        anySuccess = true;
+                        fbRows.forEach((row) => collected.push(row));
                     }
+                } else if (selectedCohort === FIREBASE_COHORT_V_KEY) {
+                    const fbRows = await readFirebaseCohortVRecords();
+                    anySuccess = true;
+                    fbRows.forEach((row) => collected.push(row));
                 } else if (selectedCohort) {
                     const legacySnap = await withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", selectedCohort))), 15000, `${selectedCohort} query`);
                     anySuccess = true;
@@ -843,10 +996,17 @@
         function updateHeaderAndStats(cohortFilter) {
             const heading = document.getElementById('dashboardHeading');
             const subtitle = document.getElementById('dashboardSubtitle');
+            const syncBtn = document.getElementById('btnSyncFirebaseC5');
+            if (syncBtn) {
+                syncBtn.hidden = !(cohortFilter === CURRENT_COHORT_LABEL || cohortFilter === FIREBASE_COHORT_V_KEY);
+            }
             if (heading && subtitle) {
                 if (cohortFilter === CURRENT_COHORT_LABEL) {
                     heading.textContent = 'Cohort V Applications Dashboard';
                     subtitle.textContent = 'Showing current cohort registrations (Cohort V · Supabase Postgres registry).';
+                } else if (cohortFilter === FIREBASE_COHORT_V_KEY) {
+                    heading.textContent = 'Cohort V Applications (Firebase Archive)';
+                    subtitle.textContent = 'Showing earlier Cohort V registrations stored in Firebase before the Supabase migration. Click Sync to copy any missing records into Supabase.';
                 } else if (cohortFilter) {
                     heading.textContent = `${cohortFilter} Applications Archive`;
                     subtitle.textContent = `Showing archived registrations for ${cohortFilter}.`;
@@ -856,7 +1016,8 @@
                 }
             }
 
-            const cohortScoped = applications.filter(app => cohortFilter === '' || app.cohort === cohortFilter);
+            const effectiveCohort = cohortFilter === FIREBASE_COHORT_V_KEY ? CURRENT_COHORT_LABEL : cohortFilter;
+            const cohortScoped = applications.filter(app => effectiveCohort === '' || app.cohort === effectiveCohort);
             let total = 0, submitted = 0, reviewing = 0, selected = 0, notSelected = 0;
             cohortScoped.forEach(data => {
                 const stat = data.applicationStatus || 'pending';
@@ -883,6 +1044,8 @@
 
             updateHeaderAndStats(cohortFilter);
 
+            const effectiveCohort = cohortFilter === FIREBASE_COHORT_V_KEY ? CURRENT_COHORT_LABEL : cohortFilter;
+
             filteredApps = applications.filter(app => {
                 const fullName = `${app.fullName || ''} ${app.firstName || ''} ${app.lastName || ''}`.toLowerCase();
                 const email = (app.email || '').toLowerCase();
@@ -892,7 +1055,7 @@
                 const stat = app.applicationStatus || 'pending';
                 const matchesStatus = statusFilter === '' || stat === statusFilter;
 
-                const matchesCohort = cohortFilter === '' || app.cohort === cohortFilter;
+                const matchesCohort = effectiveCohort === '' || app.cohort === effectiveCohort;
 
                 return matchesSearch && matchesStatus && matchesCohort;
             });
@@ -1007,6 +1170,119 @@
         document.getElementById('statusFilter').addEventListener('change', () => renderTable(true));
         document.getElementById('cohortFilter').addEventListener('change', (e) => fetchApplications(e.target.value));
 
+        const dismissSyncBtn = document.getElementById('btnDismissSyncStatus');
+        if (dismissSyncBtn) {
+            dismissSyncBtn.addEventListener('click', () => {
+                const banner = document.getElementById('firebaseSyncStatus');
+                if (banner) banner.hidden = true;
+            });
+        }
+
+        const btnSyncFirebaseC5 = document.getElementById('btnSyncFirebaseC5');
+        if (btnSyncFirebaseC5) {
+            btnSyncFirebaseC5.addEventListener('click', async () => {
+                if (!auth.currentUser) return;
+                const originalHtml = btnSyncFirebaseC5.innerHTML;
+                btnSyncFirebaseC5.disabled = true;
+                btnSyncFirebaseC5.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Reading Firebase...';
+                setSyncBanner('Reading earlier Cohort V applications from Firebase (read-only)...');
+
+                try {
+                    const fbRecords = await readFirebaseCohortVRecords();
+                    if (!fbRecords.length) {
+                        setSyncBanner('No earlier Cohort V records were found in Firebase. Nothing to import.', 'success');
+                        return;
+                    }
+
+                    const idToken = await auth.currentUser.getIdToken();
+                    // Build size-budgeted batches (max 5 records or ~1.8 MB per POST) so base64 headshots never hit Vercel's 4.5 MB limit
+                    const batches = [];
+                    let curBatch = [];
+                    let curBytes = 0;
+                    const MAX_BATCH_ITEMS = 5;
+                    const MAX_BATCH_BYTES = 1_800_000;
+
+                    for (const rec of fbRecords) {
+                        const serialized = {
+                            ...rec,
+                            submittedAt: serializeTimestampIso(rec.submittedAt),
+                            reviewedAt: serializeTimestampIso(rec.reviewedAt),
+                        };
+                        const itemBytes = JSON.stringify(serialized).length;
+                        if (curBatch.length > 0 && (curBatch.length >= MAX_BATCH_ITEMS || curBytes + itemBytes > MAX_BATCH_BYTES)) {
+                            batches.push(curBatch);
+                            curBatch = [];
+                            curBytes = 0;
+                        }
+                        curBatch.push(serialized);
+                        curBytes += itemBytes;
+                    }
+                    if (curBatch.length > 0) batches.push(curBatch);
+
+                    const totalBatches = batches.length;
+                    let totalImported = 0;
+                    let totalSkipped = 0;
+                    let totalInvalid = 0;
+                    let latestSupabaseTotal = null;
+
+                    for (let b = 0; b < batches.length; b++) {
+                        const batchNum = b + 1;
+                        btnSyncFirebaseC5.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Syncing ${batchNum}/${totalBatches}...`;
+                        setSyncBanner(`Found ${fbRecords.length} Firebase Cohort V record(s). Syncing batch ${batchNum} of ${totalBatches} into Supabase...`);
+
+                        const payloadApps = batches[b];
+
+                        const res = await fetch('/api/cohort-applications/import', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Authorization: `Bearer ${idToken}`,
+                            },
+                            body: JSON.stringify({
+                                cohort: CURRENT_COHORT_LABEL,
+                                applications: payloadApps,
+                            }),
+                        });
+
+                        const data = await res.json().catch(() => ({}));
+                        if (!res.ok || !data.ok) {
+                            throw new Error(data.error || `Import batch ${batchNum} failed (HTTP ${res.status}).`);
+                        }
+
+                        totalImported += Number(data.imported || 0);
+                        totalSkipped += Number(data.skippedDuplicates || 0);
+                        totalInvalid += Number(data.skippedInvalid || 0);
+                        if (typeof data.totalInSupabase === 'number') {
+                            latestSupabaseTotal = data.totalInSupabase;
+                        }
+                    }
+
+                    cohortCache.delete(CURRENT_COHORT_LABEL);
+                    const cohortSel = document.getElementById('cohortFilter');
+                    if (cohortSel) cohortSel.value = CURRENT_COHORT_LABEL;
+                    await fetchApplications(CURRENT_COHORT_LABEL, true);
+
+                    const parts = [
+                        `Sync complete: ${totalImported} new applicant${totalImported === 1 ? '' : 's'} imported into Supabase`,
+                        `${totalSkipped} already in Supabase (skipped)`
+                    ];
+                    if (totalInvalid > 0) parts.push(`${totalInvalid} missing valid email`);
+                    if (latestSupabaseTotal !== null) parts.push(`Total Cohort V in Supabase: ${latestSupabaseTotal}`);
+                    parts.push('Firebase archive was left 100% untouched.');
+                    setSyncBanner(parts.join(' · '), 'success');
+                } catch (err) {
+                    console.error('Firebase -> Supabase sync error:', err);
+                    const msg = isQuotaError(err)
+                        ? 'Firebase daily read quota is currently reached. Try again right after the 09:00 WAT daily reset.'
+                        : (err?.message || 'Unable to sync right now.');
+                    setSyncBanner(`Sync paused: ${msg}`, 'error');
+                } finally {
+                    btnSyncFirebaseC5.disabled = false;
+                    btnSyncFirebaseC5.innerHTML = originalHtml;
+                }
+            });
+        }
+
         document.getElementById('btnPrevPage').addEventListener('click', () => {
             if (currentPage > 1) {
                 currentPage--;
@@ -1040,7 +1316,11 @@
             csvContent += "Application ID,Submitted At,First Name,Last Name,Email,WhatsApp,Country,City,Age,Current Status / Gender,Referral Source,Field of Study / Education,Impact / Previous Participation,Initiative / Leadership,Why LeadGreen / Cohort V,Action Plan / Problem,Vision / Desired Change,Environmental Interests / Climate Area,Lead Interest,Collaborative Skills,Weekly Hours,12-Week Commitment,Team Project,Certificate Fee Acknowledged,Admin Notes,Cohort,Collection,Status\n";
 
             exportList.forEach(app => {
-                const submittedDate = app.submittedAt && app.submittedAt.toDate ? app.submittedAt.toDate().toLocaleString() : "";
+                const submittedDate = app.submittedAt
+                    ? (typeof app.submittedAt.toDate === 'function'
+                        ? app.submittedAt.toDate().toLocaleString()
+                        : new Date(app.submittedAt).toLocaleString())
+                    : "";
                 const row = [
                     escapeCsv(app.id),
                     escapeCsv(submittedDate),
