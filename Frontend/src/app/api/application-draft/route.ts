@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import { buildApplicationDraftResumeEmail } from "@/lib/email-templates";
+import { isSupabaseAdminConfigured, supabaseRest } from "@/lib/supabase-admin";
 
 export const runtime = "nodejs";
 
@@ -441,6 +442,57 @@ export async function GET(req: Request) {
   }
 
   const tokenHash = hashToken(rawToken);
+
+  // Primary: Supabase Postgres (no daily read/write caps)
+  if (isSupabaseAdminConfigured()) {
+    try {
+      const sbRes = await supabaseRest(
+        `application_drafts?token_hash=eq.${encodeURIComponent(tokenHash)}&select=*&limit=1`
+      );
+      if (sbRes.ok) {
+        const rows = (await sbRes.json()) as Array<{
+          cohort?: string;
+          current_step?: number;
+          abandoned_draft_id?: string;
+          email?: string;
+          fields?: Record<string, unknown>;
+          updated_at?: string;
+          expires_at?: string;
+        }>;
+        if (rows.length > 0) {
+          const row = rows[0];
+          if (row.expires_at && new Date(row.expires_at).getTime() <= Date.now()) {
+            return NextResponse.json(
+              {
+                ok: false,
+                code: "DRAFT_EXPIRED",
+                error: "This resume link has expired. Please start a fresh application.",
+              },
+              { status: 404, headers }
+            );
+          }
+          return NextResponse.json(
+            {
+              ok: true,
+              draft: {
+                cohort: row.cohort || "Cohort V",
+                currentStep: Math.min(8, Math.max(1, Math.round(row.current_step || 1))),
+                abandonedDraftId: row.abandoned_draft_id || "",
+                email: row.email || "",
+                fields: sanitizeFields(row.fields),
+                updatedAt: row.updated_at || "",
+                expiresAt: row.expires_at || "",
+              },
+            },
+            { status: 200, headers }
+          );
+        }
+      }
+    } catch {
+      // Fall through to legacy Firestore lookup for links created before migration
+    }
+  }
+
   let res: Response;
   try {
     res = await fetch(draftDocUrl(tokenHash), {
@@ -616,14 +668,56 @@ export async function POST(req: Request) {
     Date.now() + DRAFT_TTL_DAYS * 24 * 60 * 60 * 1000
   ).toISOString();
 
-  const saved = await commitDraftWithServerTimestamp({
-    tokenHash,
-    currentStep,
-    abandonedDraftId,
-    email: rawEmail,
-    fields,
-    expiresAtIso,
-  });
+  let saved:
+    | { ok: true }
+    | { ok: false; status: number; code: string; error: string };
+
+  if (isSupabaseAdminConfigured()) {
+    try {
+      const sbRes = await supabaseRest("application_drafts?on_conflict=token_hash", {
+        method: "POST",
+        prefer: "resolution=merge-duplicates,return=minimal",
+        body: {
+          token_hash: tokenHash,
+          version: 1,
+          cohort: "Cohort V",
+          current_step: currentStep,
+          abandoned_draft_id: abandonedDraftId,
+          email: rawEmail,
+          fields,
+          updated_at: new Date().toISOString(),
+          expires_at: expiresAtIso,
+        },
+      });
+      if (sbRes.ok) {
+        saved = { ok: true };
+      } else {
+        const txt = await sbRes.text().catch(() => "");
+        saved = {
+          ok: false,
+          status: 502,
+          code: "SUPABASE_WRITE_FAILED",
+          error: `Cloud draft save failed (HTTP ${sbRes.status}): ${txt.slice(0, 140)}`,
+        };
+      }
+    } catch (err) {
+      saved = {
+        ok: false,
+        status: 502,
+        code: "SUPABASE_NETWORK_ERROR",
+        error: err instanceof Error ? err.message : "Cloud draft storage unreachable.",
+      };
+    }
+  } else {
+    saved = await commitDraftWithServerTimestamp({
+      tokenHash,
+      currentStep,
+      abandonedDraftId,
+      email: rawEmail,
+      fields,
+      expiresAtIso,
+    });
+  }
 
   if (!saved.ok) {
     return NextResponse.json(
@@ -720,6 +814,12 @@ export async function DELETE(req: Request) {
   }
 
   const tokenHash = hashToken(rawToken);
+  if (isSupabaseAdminConfigured()) {
+    await supabaseRest(
+      `application_drafts?token_hash=eq.${encodeURIComponent(tokenHash)}`,
+      { method: "DELETE" }
+    ).catch(() => {});
+  }
   try {
     await fetch(draftDocUrl(tokenHash), {
       method: "DELETE",

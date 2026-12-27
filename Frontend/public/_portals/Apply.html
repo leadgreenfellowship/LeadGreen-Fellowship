@@ -2813,23 +2813,40 @@
 
         btnNext.addEventListener('click', () => {
             if (validateStep(currentStep)) {
-                // Auto-capture draft on completing Step 1
+                // Auto-capture Stage-1 abandoned lead (Supabase primary, Firebase fallback)
                 if (currentStep === 1 && !draftId) {
                     const userEmail = document.getElementById('email')?.value.trim();
                     const userName = document.getElementById('fullName')?.value.trim();
                     if (userEmail) {
-                        addDoc(collection(db, ABANDONED_COLLECTION), {
+                        const leadBody = {
                             fullName: userName || '',
                             email: userEmail,
                             whatsapp: document.getElementById('whatsapp')?.value.trim() || '',
                             country: document.getElementById('country')?.value.trim() || '',
                             city: document.getElementById('city')?.value.trim() || '',
-                            cohort: "Cohort V",
-                            abandonedAt: serverTimestamp()
-                        }).then(docRef => {
-                            draftId = docRef.id;
-                            persistLocalDraftNow();
-                            scheduleCloudSync();
+                            cohort: "Cohort V"
+                        };
+                        fetch('/api/cohort-abandoned', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(leadBody)
+                        }).then(async (res) => {
+                            const data = await res.json().catch(() => ({}));
+                            if (res.ok && data.ok && data.id) {
+                                draftId = data.id;
+                                persistLocalDraftNow();
+                                scheduleCloudSync();
+                                return;
+                            }
+                            if (data.code === 'SUPABASE_NOT_CONFIGURED') {
+                                const docRef = await addDoc(collection(db, ABANDONED_COLLECTION), {
+                                    ...leadBody,
+                                    abandonedAt: serverTimestamp()
+                                });
+                                draftId = docRef.id;
+                                persistLocalDraftNow();
+                                scheduleCloudSync();
+                            }
                         }).catch(e => console.log("Draft notice: ", e));
                     }
                 }
@@ -2962,13 +2979,43 @@
                     applicationStatus: "pending"
                 };
 
-                await addDoc(collection(db, APPLICATIONS_COLLECTION), payload);
+                // Primary submission: Supabase Postgres via /api/cohort-applications (unlimited free reads/writes + Cloudinary headshot)
+                const apiPayload = {
+                    ...payload,
+                    abandonedDraftId: draftId || '',
+                    resumeToken: resumeToken || ''
+                };
+                delete apiPayload.submittedAt;
 
-                if (draftId) {
-                    try {
-                        await deleteDoc(doc(db, ABANDONED_COLLECTION, draftId));
-                    } catch (err) {
-                        console.log("Draft cleanup: ", err);
+                let submittedViaSupabase = false;
+                try {
+                    const apiRes = await fetch('/api/cohort-applications', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(apiPayload)
+                    });
+                    const apiData = await apiRes.json().catch(() => ({}));
+                    if (apiRes.ok && apiData.ok) {
+                        submittedViaSupabase = true;
+                    } else if (apiData.code !== 'SUPABASE_NOT_CONFIGURED') {
+                        throw new Error(apiData.error || `Submission failed (HTTP ${apiRes.status})`);
+                    }
+                } catch (apiErr) {
+                    if (String(apiErr?.message || '').includes('Submission failed') || String(apiErr?.message || '').includes('Applicants must')) {
+                        throw apiErr;
+                    }
+                    console.warn("Supabase intake fallback to Firestore:", apiErr);
+                }
+
+                // Graceful fallback to Firebase ONLY if SUPABASE_SECRET_KEY is not yet added in Vercel
+                if (!submittedViaSupabase) {
+                    await addDoc(collection(db, APPLICATIONS_COLLECTION), payload);
+                    if (draftId) {
+                        try {
+                            await deleteDoc(doc(db, ABANDONED_COLLECTION, draftId));
+                        } catch (err) {
+                            console.log("Draft cleanup: ", err);
+                        }
                     }
                 }
 

@@ -244,7 +244,7 @@
             <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
                 <div class="header-title">
                     <h1 id="analyticsHeading">Cohort V Application Analytics</h1>
-                    <p id="analyticsSubtitle">Visualizing current cohort registrations (Cohort V &middot; cohort_5_applications).</p>
+                    <p id="analyticsSubtitle">Visualizing current cohort registrations (Cohort V &middot; Supabase Postgres registry).</p>
                 </div>
                 <div>
                     <select id="analyticsCohortFilter" aria-label="Select cohort analytics" style="padding:10px 14px;border:1px solid #DDE3E0;border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;color:#022825;background:#FFFFFF;cursor:pointer;">
@@ -491,14 +491,47 @@
                 };
 
                 if (selectedCohort === CURRENT_COHORT_LABEL) {
-                    const [c5Res, legacyC5Res] = await Promise.allSettled([
-                        withTimeout(getDocs(collection(db, CURRENT_COHORT_COLLECTION)), 12000, 'Cohort V analytics'),
-                        withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL))), 12000, 'Legacy Cohort V analytics')
-                    ]);
-                    if (c5Res.status === 'fulfilled') { anySuccess = true; c5Res.value.forEach(d => pushDoc(d, CURRENT_COHORT_COLLECTION)); }
-                    else { lastErr = c5Res.reason; }
-                    if (legacyC5Res.status === 'fulfilled') { anySuccess = true; legacyC5Res.value.forEach(d => pushDoc(d, "applications")); }
-                    else { lastErr = lastErr || legacyC5Res.reason; }
+                    let supabaseActive = false;
+                    try {
+                        const idToken = auth.currentUser ? await auth.currentUser.getIdToken() : '';
+                        if (idToken) {
+                            const sbRes = await withTimeout(
+                                fetch(`/api/cohort-applications?cohort=${encodeURIComponent(CURRENT_COHORT_LABEL)}&mode=analytics`, {
+                                    headers: { Authorization: `Bearer ${idToken}` },
+                                    cache: 'no-store'
+                                }),
+                                12000,
+                                'Supabase Cohort V analytics'
+                            );
+                            const sbData = await sbRes.json().catch(() => ({}));
+                            if (sbRes.ok && sbData.ok && Array.isArray(sbData.applications)) {
+                                supabaseActive = true;
+                                anySuccess = true;
+                                sbData.applications.forEach((item) => {
+                                    collected.push({
+                                        ...item,
+                                        cohort: normalizeCohortValue(item.cohort, CURRENT_COHORT_COLLECTION),
+                                        _collection: 'supabase'
+                                    });
+                                });
+                            } else if (sbData.code !== 'SUPABASE_NOT_CONFIGURED') {
+                                lastErr = new Error(sbData.error || `Supabase analytics HTTP ${sbRes.status}`);
+                            }
+                        }
+                    } catch (sbErr) {
+                        lastErr = sbErr;
+                    }
+
+                    if (!supabaseActive) {
+                        const [c5Res, legacyC5Res] = await Promise.allSettled([
+                            withTimeout(getDocs(collection(db, CURRENT_COHORT_COLLECTION)), 12000, 'Cohort V analytics'),
+                            withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL))), 12000, 'Legacy Cohort V analytics')
+                        ]);
+                        if (c5Res.status === 'fulfilled') { anySuccess = true; c5Res.value.forEach(d => pushDoc(d, CURRENT_COHORT_COLLECTION)); }
+                        else { lastErr = c5Res.reason; }
+                        if (legacyC5Res.status === 'fulfilled') { anySuccess = true; legacyC5Res.value.forEach(d => pushDoc(d, "applications")); }
+                        else { lastErr = lastErr || legacyC5Res.reason; }
+                    }
                 } else if (selectedCohort) {
                     const snap = await withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", selectedCohort))), 15000, `${selectedCohort} analytics`);
                     anySuccess = true;
@@ -557,7 +590,7 @@
             const isCurrentCohort = selectedCohort === CURRENT_COHORT_LABEL;
             if (isCurrentCohort) {
                 heading.textContent = 'Cohort V Application Analytics';
-                subtitle.textContent = 'Visualizing current cohort registrations (Cohort V · dedicated cohort_5_applications registry).';
+                subtitle.textContent = 'Visualizing current cohort registrations (Cohort V · Supabase Postgres registry).';
                 title1.textContent = 'Current Status Distribution';
                 title2.textContent = 'Environmental Interest Areas';
             } else if (selectedCohort) {

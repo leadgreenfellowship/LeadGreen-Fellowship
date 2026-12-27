@@ -507,7 +507,7 @@
                 <div class="header-title">
                     <h1 id="dashboardHeading">Cohort V Applications Dashboard</h1>
                     <p>Welcome back, Admin</p>
-                    <p class="subtitle" id="dashboardSubtitle">Showing current cohort registrations (Cohort V &middot; dedicated cohort_5_applications registry).</p>
+                    <p class="subtitle" id="dashboardSubtitle">Showing current cohort registrations (Cohort V &middot; Supabase Postgres registry).</p>
                 </div>
             </div>
 
@@ -740,23 +740,62 @@
                 };
 
                 if (selectedCohort === CURRENT_COHORT_LABEL) {
-                    const [c5Res, legacyC5Res] = await Promise.allSettled([
-                        withTimeout(getDocs(collection(db, CURRENT_COHORT_COLLECTION)), 12000, 'Cohort V registry'),
-                        withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL))), 12000, 'Legacy Cohort V query')
-                    ]);
-                    if (c5Res.status === 'fulfilled') {
-                        anySuccess = true;
-                        c5Res.value.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION));
-                    } else {
-                        lastErr = c5Res.reason;
-                        console.warn("cohort_5_applications query warning:", c5Res.reason);
+                    // Primary: Supabase Postgres via /api/cohort-applications (zero Firebase quota usage, instant load)
+                    let supabaseActive = false;
+                    try {
+                        const idToken = auth.currentUser ? await auth.currentUser.getIdToken() : '';
+                        if (idToken) {
+                            const sbRes = await withTimeout(
+                                fetch(`/api/cohort-applications?cohort=${encodeURIComponent(CURRENT_COHORT_LABEL)}&mode=list`, {
+                                    headers: { Authorization: `Bearer ${idToken}` },
+                                    cache: 'no-store'
+                                }),
+                                12000,
+                                'Supabase Cohort V API'
+                            );
+                            const sbData = await sbRes.json().catch(() => ({}));
+                            if (sbRes.ok && sbData.ok && Array.isArray(sbData.applications)) {
+                                supabaseActive = true;
+                                anySuccess = true;
+                                sbData.applications.forEach((item) => {
+                                    const dedupeKey = `supabase:${item.id}`;
+                                    if (seenKeys.has(dedupeKey)) return;
+                                    seenKeys.add(dedupeKey);
+                                    collected.push({
+                                        ...item,
+                                        _collection: 'supabase',
+                                        cohort: normalizeCohortValue(item.cohort, CURRENT_COHORT_COLLECTION)
+                                    });
+                                });
+                            } else if (sbData.code !== 'SUPABASE_NOT_CONFIGURED') {
+                                lastErr = new Error(sbData.error || `Supabase API HTTP ${sbRes.status}`);
+                            }
+                        }
+                    } catch (sbErr) {
+                        lastErr = sbErr;
+                        console.warn("Supabase Cohort V fetch warning:", sbErr);
                     }
-                    if (legacyC5Res.status === 'fulfilled') {
-                        anySuccess = true;
-                        legacyC5Res.value.forEach((d) => pushDoc(d, "applications"));
-                    } else {
-                        lastErr = lastErr || legacyC5Res.reason;
-                        console.warn("legacy Cohort V query warning:", legacyC5Res.reason);
+
+                    // Fallback to Firebase ONLY if Supabase isn't configured yet
+                    if (!supabaseActive) {
+                        const [c5Res, legacyC5Res] = await Promise.allSettled([
+                            withTimeout(getDocs(collection(db, CURRENT_COHORT_COLLECTION)), 12000, 'Cohort V registry'),
+                            withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", CURRENT_COHORT_LABEL))), 12000, 'Legacy Cohort V query')
+                        ]);
+                        if (c5Res.status === 'fulfilled') {
+                            anySuccess = true;
+                            c5Res.value.forEach((d) => pushDoc(d, CURRENT_COHORT_COLLECTION));
+                        } else {
+                            lastErr = c5Res.reason;
+                            console.warn("cohort_5_applications query warning:", c5Res.reason);
+                        }
+                        if (legacyC5Res.status === 'fulfilled') {
+                            anySuccess = true;
+                            legacyC5Res.value.forEach((d) => pushDoc(d, "applications"));
+                        } else {
+                            lastErr = lastErr || legacyC5Res.reason;
+                            console.warn("legacy Cohort V query warning:", legacyC5Res.reason);
+                        }
                     }
                 } else if (selectedCohort) {
                     const legacySnap = await withTimeout(getDocs(query(collection(db, "applications"), where("cohort", "==", selectedCohort))), 15000, `${selectedCohort} query`);
@@ -807,7 +846,7 @@
             if (heading && subtitle) {
                 if (cohortFilter === CURRENT_COHORT_LABEL) {
                     heading.textContent = 'Cohort V Applications Dashboard';
-                    subtitle.textContent = 'Showing current cohort registrations (Cohort V · dedicated cohort_5_applications registry).';
+                    subtitle.textContent = 'Showing current cohort registrations (Cohort V · Supabase Postgres registry).';
                 } else if (cohortFilter) {
                     heading.textContent = `${cohortFilter} Applications Archive`;
                     subtitle.textContent = `Showing archived registrations for ${cohortFilter}.`;

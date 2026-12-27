@@ -364,8 +364,11 @@
         const urlParams = new URLSearchParams(window.location.search);
         const appId = urlParams.get('id');
         const requestedCol = urlParams.get('col');
-        const ALLOWED_COLLECTIONS = new Set(['cohort_5_applications', 'applications']);
-        let activeCollection = ALLOWED_COLLECTIONS.has(requestedCol) ? requestedCol : 'cohort_5_applications';
+        const ALLOWED_COLLECTIONS = new Set(['supabase', 'cohort_5_applications', 'applications']);
+        const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+        let activeCollection = ALLOWED_COLLECTIONS.has(requestedCol)
+            ? requestedCol
+            : (UUID_RE.test(appId || '') ? 'supabase' : 'cohort_5_applications');
         const root = document.getElementById('appDetailsRoot');
 
         function escapeHTML(str) {
@@ -392,6 +395,24 @@
             }
 
             try {
+                if (activeCollection === 'supabase' || UUID_RE.test(appId)) {
+                    const idToken = currentUser ? await currentUser.getIdToken() : '';
+                    const res = await fetch(`/api/cohort-applications?id=${encodeURIComponent(appId)}`, {
+                        headers: { Authorization: `Bearer ${idToken}` },
+                        cache: 'no-store'
+                    });
+                    const payload = await res.json().catch(() => ({}));
+                    if (res.ok && payload.ok && payload.application) {
+                        activeCollection = 'supabase';
+                        renderApplication(payload.application, payload.application.id);
+                        return;
+                    }
+                    if (activeCollection === 'supabase') {
+                        root.innerHTML = `<div style="color:#D97706; padding: 30px;">Error: ${escapeHTML(payload.error || 'Application not found.')}</div>`;
+                        return;
+                    }
+                }
+
                 let docSnap = await getDoc(doc(db, activeCollection, appId));
                 if (!docSnap.exists()) {
                     const fallbackCol = activeCollection === 'cohort_5_applications' ? 'applications' : 'cohort_5_applications';
@@ -499,8 +520,22 @@
             document.getElementById('btnSaveNotes').addEventListener('click', async () => {
                 const note = document.getElementById('adminNotesInput').value;
                 try {
-                    const docRef = doc(db, activeCollection, id);
-                    await updateDoc(docRef, { adminNote: note });
+                    if (activeCollection === 'supabase') {
+                        const idToken = currentUser ? await currentUser.getIdToken() : '';
+                        const res = await fetch('/api/cohort-applications', {
+                            method: 'PATCH',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Authorization: `Bearer ${idToken}`
+                            },
+                            body: JSON.stringify({ id, adminNote: note })
+                        });
+                        const out = await res.json().catch(() => ({}));
+                        if (!res.ok || !out.ok) throw new Error(out.error || 'Failed to save notes');
+                    } else {
+                        const docRef = doc(db, activeCollection, id);
+                        await updateDoc(docRef, { adminNote: note });
+                    }
                     alert("Admin notes saved successfully.");
                 } catch (error) {
                     alert("Error saving notes: " + error.message);
@@ -513,13 +548,27 @@
                 const conf = confirm(`Are you sure you want to mark this applicant as ${newStatus.replace('_', ' ').toUpperCase()}?`);
                 if (!conf) return;
 
-                const docRef = doc(db, activeCollection, id);
-                await updateDoc(docRef, {
-                    applicationStatus: newStatus,
-                    decision: newStatus,
-                    reviewedAt: new Date().toISOString(),
-                    reviewedBy: currentUser ? currentUser.uid : 'Unknown'
-                });
+                if (activeCollection === 'supabase') {
+                    const idToken = currentUser ? await currentUser.getIdToken() : '';
+                    const res = await fetch('/api/cohort-applications', {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${idToken}`
+                        },
+                        body: JSON.stringify({ id, applicationStatus: newStatus })
+                    });
+                    const out = await res.json().catch(() => ({}));
+                    if (!res.ok || !out.ok) throw new Error(out.error || 'Failed to update status');
+                } else {
+                    const docRef = doc(db, activeCollection, id);
+                    await updateDoc(docRef, {
+                        applicationStatus: newStatus,
+                        decision: newStatus,
+                        reviewedAt: new Date().toISOString(),
+                        reviewedBy: currentUser ? currentUser.uid : 'Unknown'
+                    });
+                }
 
                 // Automate appending to the Alumni database if selected
                 if (newStatus === 'selected' && data) {
@@ -527,7 +576,7 @@
                         const alumniRef = collection(db, "alumni");
                         await addDoc(alumniRef, {
                             name: data.fullName || `${data.firstName || ''} ${data.lastName || ''}`.trim(),
-                            cohort: data.cohort || (activeCollection === 'cohort_5_applications' ? "Cohort V" : "Cohort 4"),
+                            cohort: data.cohort || (activeCollection === 'applications' ? "Cohort 4" : "Cohort V"),
                             country: data.country || "",
                             email: data.email || "",
                             originalAppId: id,
