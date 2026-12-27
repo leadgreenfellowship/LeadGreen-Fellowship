@@ -129,9 +129,9 @@ export async function supabaseRest(
     apikey: key,
     Accept: "application/json",
   };
+  // Legacy JWT keys (`eyJ...`) require Authorization: Bearer;
+  // modern opaque `sb_secret_*` keys are sent via `apikey` only so PostgREST does not reject non-JWT Bearer headers.
   if (!key.startsWith("sb_")) {
-    headers["Authorization"] = `Bearer ${key}`;
-  } else {
     headers["Authorization"] = `Bearer ${key}`;
   }
   if (options.body !== undefined) {

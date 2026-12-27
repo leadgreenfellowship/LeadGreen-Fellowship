@@ -695,7 +695,7 @@ export async function POST(req: Request) {
         const txt = await sbRes.text().catch(() => "");
         saved = {
           ok: false,
-          status: 502,
+          status: 500,
           code: "SUPABASE_WRITE_FAILED",
           error: `Cloud draft save failed (HTTP ${sbRes.status}): ${txt.slice(0, 140)}`,
         };

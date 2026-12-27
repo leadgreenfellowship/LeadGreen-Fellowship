@@ -56,7 +56,8 @@ export async function POST(req: Request) {
     });
 
     if (!res.ok) {
-      return NextResponse.json({ ok: false }, { status: 502, headers });
+      const txt = await res.text().catch(() => "");
+      return NextResponse.json({ ok: false, error: `HTTP ${res.status}: ${txt.slice(0, 140)}` }, { status: 500, headers });
     }
     const rows = (await res.json()) as Array<{ id: string }>;
     return NextResponse.json({ ok: true, id: rows[0]?.id || "" }, { status: 201, headers });

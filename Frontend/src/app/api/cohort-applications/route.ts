@@ -411,7 +411,7 @@ export async function POST(req: Request) {
           ok: false,
           error: `Unable to save application (HTTP ${res.status}): ${errText.slice(0, 160)}`,
         },
-        { status: 502, headers }
+        { status: 500, headers }
       );
     }
 
