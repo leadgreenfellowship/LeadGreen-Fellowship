@@ -40,7 +40,7 @@
         "@type": "Organization",
         "name": "LeadGreen Fellowship",
         "url": "https://leadgreenfellowship.com",
-        "email": "leadgreenfellowship@gmail.com",
+        "email": "hello@leadgreenfellowship.com",
         "logo": "https://leadgreenfellowship.com/logo-512x512.png",
         "sameAs": [
           "https://x.com/Leadgreen_",
@@ -1484,11 +1484,11 @@
             let emailDelivered = false;
 
             try {
-                // 1. Send directly to leadgreenfellowship@gmail.com via FormSubmit endpoint
+                // 1. Send directly to hello@leadgreenfellowship.com via FormSubmit endpoint
                 const formData = new FormData(form);
                 formData.append('fullName', `${firstName} ${lastName}`.trim());
 
-                const response = await fetch("https://formsubmit.co/ajax/leadgreenfellowship@gmail.com", {
+                const response = await fetch("https://formsubmit.co/ajax/hello@leadgreenfellowship.com", {
                     method: "POST",
                     headers: {
                         'Accept': 'application/json'
@@ -1516,7 +1516,7 @@
                     email,
                     subject,
                     message,
-                    targetRecipient: "leadgreenfellowship@gmail.com",
+                    targetRecipient: "hello@leadgreenfellowship.com",
                     emailDelivered,
                     createdAt: serverTimestamp(),
                     status: "unread"

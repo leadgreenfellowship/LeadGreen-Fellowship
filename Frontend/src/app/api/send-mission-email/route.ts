@@ -324,7 +324,7 @@ export async function POST(req: Request) {
       process.env.GMAIL_FROM_NAME || "LeadGreen Fellowship"
     ).trim();
     const replyTo = (
-      process.env.GMAIL_REPLY_TO || "support@leadgreenfellowship.com"
+      process.env.GMAIL_REPLY_TO || "hello@leadgreenfellowship.com"
     ).trim();
 
     if (!gmailUser || !gmailAppPassword) {

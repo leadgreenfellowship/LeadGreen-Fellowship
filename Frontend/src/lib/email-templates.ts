@@ -129,7 +129,7 @@ function wrapEmailLayout(options: {
           <tr>
             <td style="padding:20px 32px;background-color:#F7F9F8;border-top:1px solid #DDE3E0;font-size:12px;line-height:1.5;color:#4E615E;">
               LeadGreen Fellowship &middot; Pan-African Youth Climate Leadership<br />
-              Need assistance? Reply to <a href="mailto:support@leadgreenfellowship.com" style="color:#022825;font-weight:600;text-decoration:underline;">support@leadgreenfellowship.com</a>
+              Need assistance? Reply to <a href="mailto:hello@leadgreenfellowship.com" style="color:#022825;font-weight:600;text-decoration:underline;">hello@leadgreenfellowship.com</a>
             </td>
           </tr>
         </table>

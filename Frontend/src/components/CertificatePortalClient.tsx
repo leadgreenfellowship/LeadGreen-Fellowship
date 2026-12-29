@@ -43,7 +43,7 @@ const COPY = {
       "Configure NEXT_PUBLIC_FIREBASE_* in .env.local to query live records in the `certificate_payments` collection (protecting all `GLOBAL_LAYOUT*` configuration docs).",
     notFoundTitle: "No Verified Payment Record Found",
     notFoundBody:
-      "We could not match that email or full name in the verified certificate registry. Double-check the exact email used during payment or contact support@leadgreenfellowship.com.",
+      "We could not match that email or full name in the verified certificate registry. Double-check the exact email used during payment or contact hello@leadgreenfellowship.com.",
     verifiedTitle: "Verified Credential Active",
     verifiedLead:
       "Payment confirmation is active. Both English (EN) and French (FR) official certificate versions are unlocked for this fellow.",
@@ -78,7 +78,7 @@ const COPY = {
       "Configurez NEXT_PUBLIC_FIREBASE_* dans .env.local pour interroger la collection `certificate_payments` (tout en protégeant les documents `GLOBAL_LAYOUT*`).",
     notFoundTitle: "Aucun Paiement Vérifié Trouvé",
     notFoundBody:
-      "Aucun dossier correspondant n'a été trouvé dans le registre vérifié. Vérifiez l'e-mail utilisé lors du paiement ou écrivez à support@leadgreenfellowship.com.",
+      "Aucun dossier correspondant n'a été trouvé dans le registre vérifié. Vérifiez l'e-mail utilisé lors du paiement ou écrivez à hello@leadgreenfellowship.com.",
     verifiedTitle: "Titre Vérifié et Actif",
     verifiedLead:
       "La confirmation de paiement est active. Les versions officielle anglaise (EN) et française (FR) du certificat sont débloquées.",

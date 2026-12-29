@@ -77,7 +77,7 @@ export async function sendLeadGreenEmail(
     process.env.EMAIL_FROM ||
     "LeadGreen Fellowship <noreply@leadgreenfellowship.com>";
   const replyTo =
-    process.env.EMAIL_REPLY_TO || "support@leadgreenfellowship.com";
+    process.env.EMAIL_REPLY_TO || "hello@leadgreenfellowship.com";
 
   if (!apiKey) {
     return {

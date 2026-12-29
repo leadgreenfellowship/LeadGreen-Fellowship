@@ -74,10 +74,10 @@ export function Footer() {
             <p className="pt-2 text-[13px] text-[#A3B8B4]">
               Secretariat:{" "}
               <a
-                href="mailto:support@leadgreenfellowship.com"
+                href="mailto:hello@leadgreenfellowship.com"
                 className="text-[#F7F9F8] underline hover:text-[#D9EC83]"
               >
-                support@leadgreenfellowship.com
+                hello@leadgreenfellowship.com
               </a>
             </p>
           </div>

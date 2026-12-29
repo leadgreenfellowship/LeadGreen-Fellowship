@@ -346,7 +346,7 @@ async function dispatchResumeEmail(params: {
         process.env.EMAIL_FROM ||
         "LeadGreen Fellowship <noreply@leadgreenfellowship.com>";
       const replyTo =
-        process.env.EMAIL_REPLY_TO || "support@leadgreenfellowship.com";
+        process.env.EMAIL_REPLY_TO || "hello@leadgreenfellowship.com";
 
       const { error } = await resend.emails.send({
         from,
@@ -380,7 +380,7 @@ async function dispatchResumeEmail(params: {
         process.env.GMAIL_FROM_NAME || "LeadGreen Fellowship"
       ).trim();
       const replyTo = (
-        process.env.GMAIL_REPLY_TO || "support@leadgreenfellowship.com"
+        process.env.GMAIL_REPLY_TO || "hello@leadgreenfellowship.com"
       ).trim();
 
       const transporter = nodemailer.createTransport({
