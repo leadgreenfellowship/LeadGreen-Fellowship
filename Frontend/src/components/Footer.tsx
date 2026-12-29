@@ -39,11 +39,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="/certificate-studio" className="hover:text-[#F7F9F8]">
-                  Certificate Download Studio
-                </a>
-              </li>
-              <li>
                 <a href="/project-submission" className="hover:text-[#F7F9F8]">
                   Mission Submission Portal
                 </a>
