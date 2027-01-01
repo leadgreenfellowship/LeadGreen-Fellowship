@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T00:02:08.682Z",
+  "generatedAt": "2027-01-01T10:42:00.511Z",
   "source": "firestore",
-  "count": 167,
+  "count": 168,
   "keys": {
     "00c17b85ad153aa8372155280d2d3659dfc0e5a0e2144e49a1445be77bf19590": [
       {
@@ -2305,6 +2305,19 @@
         "paidAt": "2026-12-14T08:46:26.875Z"
       }
     ],
+    "8a554a2bbf37789b93b47e3701c219dffceb0df642d862f1a0ba4caf64afdd16": [
+      {
+        "docId": "manual_1798800117915_elizabethtomiwa246",
+        "fullName": "Tomiwa Elizabeth Oluwafunmilayo",
+        "email": "elizabethtomiwa246@gmail.com",
+        "paymentReference": "MANUAL-20270101-ELIZABETHTOMIWA",
+        "amount": 10,
+        "currency": "USD",
+        "cohort": "Cohort IV",
+        "status": "paid",
+        "paidAt": "2027-01-01T10:41:57.914Z"
+      }
+    ],
     "8a781442a2e08d52e88bb659cffd7b23de1e29a897cffb5c768378a8d141e41d": [
       {
         "docId": "LG-MAN-3E217A5F",
@@ -2992,6 +3005,19 @@
         "cohort": "Cohort IV",
         "status": "paid",
         "paidAt": ""
+      }
+    ],
+    "bc2c583362390d7fc7897bb6958d17fe9586673116a9a7660e4798d2eda815f2": [
+      {
+        "docId": "manual_1798800117915_elizabethtomiwa246",
+        "fullName": "Tomiwa Elizabeth Oluwafunmilayo",
+        "email": "elizabethtomiwa246@gmail.com",
+        "paymentReference": "MANUAL-20270101-ELIZABETHTOMIWA",
+        "amount": 10,
+        "currency": "USD",
+        "cohort": "Cohort IV",
+        "status": "paid",
+        "paidAt": "2027-01-01T10:41:57.914Z"
       }
     ],
     "bc84498217d4c92ca77397c5ee6b2974aae0be6a9ff32567df9098f1b30bd29c": [
