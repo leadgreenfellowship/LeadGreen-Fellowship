@@ -19,6 +19,7 @@ export const maxDuration = 30;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED_REG_TYPES = new Set([
+  "live_class_paid_10usd",
   "free_masterclass",
   "pilot_priority",
   "scholarship_inquiry",
@@ -165,7 +166,7 @@ export async function POST(req: Request) {
   const rawType = cleanStr(body.registrationType, 40);
   const registrationType = ALLOWED_REG_TYPES.has(rawType)
     ? rawType
-    : "free_masterclass";
+    : "live_class_paid_10usd";
   const buildInterests = cleanInterests(body.buildInterests);
 
   if (!fullName || fullName.length < 2) {

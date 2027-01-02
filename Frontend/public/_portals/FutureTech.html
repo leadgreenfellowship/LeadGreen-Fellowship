@@ -9,7 +9,7 @@
     <meta http-equiv="Expires" content="0">
     <title>Build and Launch Your First App with AI — LeadGreen FutureTech Academy</title>
     <meta name="description"
-        content="Build and launch your first working app with AI — even if you have never written code. Register now for LeadGreen FutureTech Academy's upcoming live online class (date to be announced).">
+        content="Build and launch your first working app with AI — even if you have never written code. Live online class ($10, $0 due today) by LeadGreen FutureTech Academy. Reserve your seat before the date is announced.">
     <link rel="canonical" href="https://www.leadgreenfellowship.com/futuretech">
 
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=20261223">
@@ -23,7 +23,7 @@
     <meta property="og:site_name" content="LeadGreen FutureTech Academy">
     <meta property="og:title" content="Build and Launch Your First App with AI — LeadGreen FutureTech Academy">
     <meta property="og:description"
-        content="Don't just use technology. Learn to build with it. Register now for our upcoming live online class: Build and Launch Your First App with AI (date to be announced).">
+        content="Watch a real app go from plain English to a live public link. Class fee: $10 ($0 due today). Reserve your seat for LeadGreen FutureTech Academy's upcoming live online class.">
     <meta property="og:image" content="https://www.leadgreenfellowship.com/og-image.png?v=20261223">
 
     <script type="application/ld+json">
@@ -31,11 +31,17 @@
       "@context": "https://schema.org",
       "@type": "Course",
       "name": "Build and Launch Your First App with AI",
-      "description": "Hands-on live online class by LeadGreen FutureTech Academy helping young Africans build and launch their first working app with AI — date to be announced.",
+      "description": "Hands-on $10 live online class by LeadGreen FutureTech Academy helping young Africans build and launch their first working app with AI — date to be announced, $0 due today.",
       "provider": {
         "@type": "Organization",
         "name": "LeadGreen Fellowship",
         "sameAs": "https://www.leadgreenfellowship.com/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "10",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder"
       },
       "educationalLevel": "Beginner to Intermediate",
       "inLanguage": "en",
@@ -115,6 +121,39 @@
             color: var(--ft-forest);
             font-weight: 700;
             background: #EDF4F0;
+            padding: 6px 12px;
+            border-radius: 9999px;
+        }
+
+        .ft-nav-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 9px 18px;
+            border-radius: 9999px;
+            background-color: var(--ft-forest);
+            color: var(--ft-lime);
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 180ms var(--ft-ease-out), transform 140ms var(--ft-ease-out);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .ft-nav-cta:hover {
+                background-color: var(--ft-forest-hover);
+            }
+        }
+
+        .ft-nav-cta:active {
+            transform: scale(0.97);
+        }
+
+        .ft-nav-cta:focus-visible {
+            outline: 2px solid var(--ft-forest);
+            outline-offset: 2px;
         }
 
         /* ==================== 1. HERO (DEEP EVERGREEN SPLIT) ==================== */
@@ -730,6 +769,18 @@
             color: #991B1B;
         }
 
+        .ft-submit-meta {
+            text-align: center;
+            font-size: 13px;
+            color: var(--ft-muted);
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+
+        .ft-submit-meta strong {
+            color: var(--ft-forest);
+        }
+
         .ft-submit-btn {
             width: 100%;
             min-height: 50px;
@@ -739,6 +790,113 @@
         .ft-submit-btn:disabled {
             opacity: 0.7;
             cursor: wait;
+        }
+
+        .ft-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 9999px;
+            border: 1px solid var(--ft-border);
+            background-color: var(--ft-canvas);
+            color: var(--ft-forest);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 160ms var(--ft-ease-out), border-color 160ms var(--ft-ease-out), transform 140ms var(--ft-ease-out);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .ft-btn-outline:hover {
+                background-color: #EDF4F0;
+                border-color: var(--ft-forest);
+            }
+        }
+
+        .ft-btn-outline:active {
+            transform: scale(0.97);
+        }
+
+        .ft-btn-outline:focus-visible {
+            outline: 2px solid var(--ft-forest);
+            outline-offset: 2px;
+        }
+
+        .ft-copy-status {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ft-forest);
+            min-height: 18px;
+            margin-bottom: 12px;
+        }
+
+        /* Sticky Mobile CTA Bar */
+        .ft-mobile-bar {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .ft-mobile-bar {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 90;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+                background-color: var(--ft-forest);
+                border-top: 1px solid var(--ft-dark-border);
+                opacity: 1;
+                transform: translateY(0);
+                transition: transform 200ms var(--ft-ease-out), opacity 200ms var(--ft-ease-out);
+            }
+
+            .ft-mobile-bar.is-hidden {
+                opacity: 0;
+                transform: translateY(100%);
+                pointer-events: none;
+            }
+
+            .ft-mobile-bar-meta {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                min-width: 0;
+            }
+
+            .ft-mobile-bar-price {
+                font-size: 14px;
+                font-weight: 700;
+                color: #FFFFFF;
+                line-height: 1.2;
+            }
+
+            .ft-mobile-bar-sub {
+                font-size: 12px;
+                color: #DCE7E4;
+                line-height: 1.25;
+            }
+
+            .ft-mobile-bar .ft-btn-lime {
+                min-height: 44px;
+                padding: 10px 18px;
+                font-size: 14px;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+
+            .ft-footer {
+                padding-bottom: 104px;
+            }
         }
 
         /* Confirmation State */
@@ -960,14 +1118,19 @@
             .ft-btn-lime,
             .ft-btn-ghost,
             .ft-btn-dark,
+            .ft-btn-outline,
+            .ft-nav-cta,
             .ft-interest-pill,
             .ft-faq-item summary i,
-            .ft-success-panel {
+            .ft-success-panel,
+            .ft-mobile-bar {
                 transition: none;
             }
             .ft-btn-lime:active,
             .ft-btn-ghost:active,
             .ft-btn-dark:active,
+            .ft-btn-outline:active,
+            .ft-nav-cta:active,
             .ft-interest-pill:active {
                 transform: none;
             }
@@ -977,21 +1140,22 @@
 
 <body>
     <!-- Shared LeadGreen Portal Navigation -->
-    <header class="portal-nav">
+    <nav class="portal-nav" aria-label="Primary navigation">
         <div class="nav-inner">
-            <a href="/" class="nav-brand" aria-label="LeadGreen Fellowship Home">
-                <img src="Logo name green.png?v=20261223" alt="LeadGreen Fellowship">
+            <a href="/" class="nav-brand-group" aria-label="LeadGreen Fellowship Home">
+                <img src="Logo name green.png?v=20261223" alt="LeadGreen Fellowship" class="nav-brand-img">
+                <span class="nav-registry-tag">FutureTech Academy</span>
             </a>
-            <nav class="nav-actions" aria-label="Primary navigation">
+            <div class="nav-actions">
                 <a href="/" class="nav-link">Home</a>
                 <a href="/about" class="nav-link">About</a>
                 <a href="/fellows" class="nav-link">Fellows</a>
                 <a href="/futuretech" class="nav-link is-active" aria-current="page">Courses</a>
                 <a href="/contact" class="nav-link">Contact</a>
-                <a href="#register" class="btn-action-primary">Register Now</a>
-            </nav>
+                <a href="#register" class="ft-nav-cta">Reserve Seat ($10)</a>
+            </div>
         </div>
-    </header>
+    </nav>
 
     <main>
         <!-- ==================== 1. HERO ==================== -->
@@ -1000,31 +1164,31 @@
                 <div>
                     <h1>Build and Launch Your First App with AI.</h1>
                     <p class="ft-hero-lead">
-                        <strong>LeadGreen FutureTech Academy</strong> is launching with a hands-on <strong>live online
-                        class</strong> for young Africans. Learn how to take a plain-English idea, build a real working
-                        app with AI, and launch it live online — register below before the class date is announced.
+                        Hands-on live online class by <strong>LeadGreen FutureTech Academy</strong>. Watch a real app
+                        &mdash; a portfolio site, client booking app, or student hub &mdash; go from plain English to a
+                        live public link. <strong>Class fee: $10 (pay $0 today; reserve your seat now).</strong>
                     </p>
                     <div class="ft-hero-actions">
                         <a href="#register" class="ft-btn-lime">
-                            Register for the Live Class
+                            Reserve My $10 Seat
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </a>
                         <a href="#live-class" class="ft-btn-ghost">See What You'll Learn</a>
                     </div>
                     <p class="ft-hero-note">
-                        Live online class &middot; Date to be announced soon &middot; Zero prior coding experience required
+                        Backed by LeadGreen Fellowship &middot; 2,000 fellows across 46 African countries &middot; Zero coding required
                     </p>
                 </div>
 
                 <aside class="ft-ledger" aria-label="FutureTech Live Class Summary">
                     <div class="ft-ledger-title">
                         <span>FutureTech Live Class</span>
-                        <span class="ft-status-pill">REGISTRATION OPEN</span>
+                        <span class="ft-status-pill">RESERVATIONS OPEN</span>
                     </div>
                     <ul class="ft-ledger-list">
                         <li class="ft-ledger-row">
-                            <span class="ft-ledger-key">Course</span>
-                            <span class="ft-ledger-val">Build &amp; Launch Your First App</span>
+                            <span class="ft-ledger-key">Class Fee</span>
+                            <span class="ft-ledger-val is-lime">$10 (Pay When Date Drops)</span>
                         </li>
                         <li class="ft-ledger-row">
                             <span class="ft-ledger-key">Format</span>
@@ -1036,14 +1200,14 @@
                         </li>
                         <li class="ft-ledger-row">
                             <span class="ft-ledger-key">Skill Level</span>
-                            <span class="ft-ledger-val">Zero Prior Code Needed</span>
+                            <span class="ft-ledger-val">Zero Prior Code</span>
                         </li>
                         <li class="ft-ledger-row">
                             <span class="ft-ledger-key">Tools Covered</span>
                             <span class="ft-ledger-val">Free-Tier AI &amp; Hosting</span>
                         </li>
                         <li class="ft-ledger-row">
-                            <span class="ft-ledger-key">Attendee Bonus</span>
+                            <span class="ft-ledger-key">Included</span>
                             <span class="ft-ledger-val is-lime">15-Prompt App Builder Kit</span>
                         </li>
                     </ul>
@@ -1096,19 +1260,20 @@
                     </ul>
 
                     <div class="ft-bonus-card">
-                        <h3>Included When You Register</h3>
+                        <h3>What Your $10 Seat Unlocks</h3>
                         <p>
-                            Because the official class date has not been announced yet, registering now guarantees you
-                            receive the schedule, joining link, and starter resources the moment the date is set.
+                            Reserve your spot with <strong>$0 due today</strong>. The moment the official class date is
+                            announced, registered learners receive first access to the schedule, payment link, and every
+                            resource below.
                         </p>
                         <ul class="ft-bonus-ticks">
-                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>First notification via email &amp; WhatsApp once the class date is announced</span></li>
-                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Direct live online class link &amp; replay access for registered learners</span></li>
-                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>15 tested copy-paste prompts to build and ship your first app</span></li>
-                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Curated free-tier AI coding &amp; free hosting checklist</span></li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Live step-by-step build &amp; public launch walkthrough (portfolio, booking app, or student hub)</span></li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Real-time debugging walkthrough &amp; priority live Q&amp;A</span></li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>15-Prompt App Builder Kit &amp; free-tier AI and hosting checklist</span></li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Full session replay access for confirmed attendees</span></li>
                         </ul>
                         <a href="#register" class="ft-btn-dark" style="width: 100%;">
-                            Register for the Live Class
+                            Reserve My $10 Seat
                             <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -1180,25 +1345,25 @@
         <section class="ft-section" id="register">
             <div class="ft-wrap ft-reg-grid">
                 <div class="ft-reg-summary">
-                    <h2>Register for Build and Launch Your First App with AI</h2>
+                    <h2>Reserve Your $10 Seat for Build and Launch Your First App with AI</h2>
                     <p>
-                        Complete this short form to register for our upcoming <strong>live online class</strong>. The
-                        official class date and joining link will be sent directly to registered participants as soon
-                        as it is announced.
+                        Complete this 30-second form to reserve your seat with <strong>$0 due today</strong>. The
+                        official class date and <strong>$10</strong> payment link will be sent directly to registered
+                        participants first as soon as the date is announced.
                     </p>
 
                     <ol class="ft-steps-list">
                         <li>
                             <span class="ft-step-num">1</span>
-                            <span>Enter your name, email, WhatsApp number, and the type of app you want to build.</span>
+                            <span>Enter your name, email, WhatsApp number, and country &mdash; takes under 30 seconds.</span>
                         </li>
                         <li>
                             <span class="ft-step-num">2</span>
-                            <span>Your spot is logged immediately so you are first on the list when the class date drops.</span>
+                            <span>Your $10 seat is reserved with $0 due today so you get first notice when the date drops.</span>
                         </li>
                         <li>
                             <span class="ft-step-num">3</span>
-                            <span>Receive the confirmed date, live online class link, calendar reminder, and 15-Prompt App Builder Kit.</span>
+                            <span>Receive the confirmed date, $10 payment link, live joining link, and 15-Prompt App Builder Kit.</span>
                         </li>
                     </ol>
 
@@ -1211,12 +1376,12 @@
                 <div class="ft-form-card">
                     <form id="futuretechForm" novalidate>
                         <div class="ft-form-notice">
-                            <strong>Class Date Notice:</strong> The official date and time for <strong>Build and Launch
-                            Your First App with AI</strong> have not been announced yet. Register now so we can send
-                            your invite as soon as it is set.
+                            <strong>Seat Reservation Notice:</strong> The class fee is <strong>$10</strong> with
+                            <strong>$0 due today</strong>. The official date has not been announced yet &mdash; reserve
+                            your seat now to receive the confirmed date and payment link first.
                         </div>
 
-                        <input type="hidden" id="registrationType" name="registrationType" value="free_masterclass">
+                        <input type="hidden" id="registrationType" name="registrationType" value="live_class_paid_10usd">
                         <div class="ft-hp" aria-hidden="true">
                             <label for="companyWebsite">Leave blank</label>
                             <input type="text" id="companyWebsite" name="companyWebsite" tabindex="-1" autocomplete="off">
@@ -1243,62 +1408,38 @@
                             </div>
                         </div>
 
-                        <div class="ft-field-row">
-                            <div class="ft-field">
-                                <label for="country">Country</label>
-                                <select id="country" name="country" required>
-                                    <option value="">Select your country</option>
-                                    <option value="Nigeria">Nigeria</option>
-                                    <option value="Kenya">Kenya</option>
-                                    <option value="Ghana">Ghana</option>
-                                    <option value="South Africa">South Africa</option>
-                                    <option value="Uganda">Uganda</option>
-                                    <option value="Ethiopia">Ethiopia</option>
-                                    <option value="Malawi">Malawi</option>
-                                    <option value="Tanzania">Tanzania</option>
-                                    <option value="Rwanda">Rwanda</option>
-                                    <option value="Zambia">Zambia</option>
-                                    <option value="Zimbabwe">Zimbabwe</option>
-                                    <option value="Cameroon">Cameroon</option>
-                                    <option value="Sierra Leone">Sierra Leone</option>
-                                    <option value="Egypt">Egypt</option>
-                                    <option value="Morocco">Morocco</option>
-                                    <option value="Senegal">Senegal</option>
-                                    <option value="Benin">Benin</option>
-                                    <option value="Botswana">Botswana</option>
-                                    <option value="Namibia">Namibia</option>
-                                    <option value="Liberia">Liberia</option>
-                                    <option value="The Gambia">The Gambia</option>
-                                    <option value="Other African Country">Other African Country</option>
-                                    <option value="Diaspora / Outside Africa">Diaspora / Outside Africa</option>
-                                </select>
-                            </div>
-
-                            <div class="ft-field">
-                                <label for="experienceLevel">Current Experience Level</label>
-                                <select id="experienceLevel" name="experienceLevel">
-                                    <option value="zero_code">Zero coding experience</option>
-                                    <option value="beginner">Beginner (just starting out)</option>
-                                    <option value="some_code">Some HTML / CSS / JS knowledge</option>
-                                    <option value="experienced">Builder wanting to ship faster with AI</option>
-                                </select>
-                            </div>
-                        </div>
-
                         <div class="ft-field">
-                            <label for="currentRole">Current Role</label>
-                            <select id="currentRole" name="currentRole">
-                                <option value="University Student">University Student</option>
-                                <option value="Recent Graduate / NYSC">Recent Graduate / Youth Corps</option>
-                                <option value="Early-Career Professional">Early-Career Professional</option>
-                                <option value="Entrepreneur / Freelancer">Entrepreneur / Freelancer</option>
-                                <option value="LeadGreen Fellow / Alumni">LeadGreen Fellow / Alumni</option>
-                                <option value="Other">Other</option>
+                            <label for="country">Country</label>
+                            <select id="country" name="country" autocomplete="country-name" required>
+                                <option value="">Select your country</option>
+                                <option value="Nigeria">Nigeria</option>
+                                <option value="Kenya">Kenya</option>
+                                <option value="Ghana">Ghana</option>
+                                <option value="South Africa">South Africa</option>
+                                <option value="Uganda">Uganda</option>
+                                <option value="Ethiopia">Ethiopia</option>
+                                <option value="Malawi">Malawi</option>
+                                <option value="Tanzania">Tanzania</option>
+                                <option value="Rwanda">Rwanda</option>
+                                <option value="Zambia">Zambia</option>
+                                <option value="Zimbabwe">Zimbabwe</option>
+                                <option value="Cameroon">Cameroon</option>
+                                <option value="Sierra Leone">Sierra Leone</option>
+                                <option value="Egypt">Egypt</option>
+                                <option value="Morocco">Morocco</option>
+                                <option value="Senegal">Senegal</option>
+                                <option value="Benin">Benin</option>
+                                <option value="Botswana">Botswana</option>
+                                <option value="Namibia">Namibia</option>
+                                <option value="Liberia">Liberia</option>
+                                <option value="The Gambia">The Gambia</option>
+                                <option value="Other African Country">Other African Country</option>
+                                <option value="Diaspora / Outside Africa">Diaspora / Outside Africa</option>
                             </select>
                         </div>
 
                         <div class="ft-field">
-                            <label>What kind of app do you want to build? <span style="font-weight: 500; color: var(--ft-muted);">(select all that apply)</span></label>
+                            <label>What kind of app do you want to build? <span style="font-weight: 500; color: var(--ft-muted);">(optional)</span></label>
                             <div class="ft-pills-group" id="interestPills">
                                 <button type="button" class="ft-interest-pill is-selected" data-val="Personal Portfolio / Website" aria-pressed="true">Personal Portfolio / Website</button>
                                 <button type="button" class="ft-interest-pill" data-val="Business or Startup App" aria-pressed="false">Business or Startup App</button>
@@ -1307,8 +1448,12 @@
                             </div>
                         </div>
 
+                        <p class="ft-submit-meta">
+                            <strong>$10 class fee</strong> &middot; $0 due today &middot; Pay only when the official date drops
+                        </p>
+
                         <button type="submit" id="btnSubmitFutureTech" class="ft-btn-dark ft-submit-btn">
-                            <span id="submitBtnLabel">Register for the Live Class</span>
+                            <span id="submitBtnLabel">Reserve My $10 Seat ($0 Today)</span>
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </button>
                     </form>
@@ -1318,20 +1463,28 @@
                         <div class="ft-success-icon" aria-hidden="true">
                             <i class="fa-solid fa-check"></i>
                         </div>
-                        <h3 id="successTitle">You are registered!</h3>
+                        <h3 id="successTitle">Your $10 Seat Is Reserved &mdash; $0 Due Today</h3>
                         <p id="successBody">
-                            We have saved your registration for LeadGreen FutureTech Academy. You will be notified via
-                            email and WhatsApp as soon as the official live class date and joining link are announced.
+                            We have saved your seat on our priority list for Build and Launch Your First App with AI.
+                            Once the official class date drops, we will send the schedule and your $10 payment link via
+                            email and WhatsApp.
                         </p>
                         <div class="ft-success-actions">
-                            <a href="mailto:hello@leadgreenfellowship.com?subject=FutureTech%20Academy%20Live%20Class"
-                                class="ft-btn-dark">
-                                Contact FutureTech Support
+                            <a id="btnWhatsappShare"
+                                href="https://wa.me/?text=I%20just%20reserved%20my%20seat%20for%20LeadGreen%20FutureTech%20Academy%E2%80%99s%20%2410%20live%20class%3A%20Build%20and%20Launch%20Your%20First%20App%20with%20AI.%20Reserve%20yours%20here%3A%20https%3A%2F%2Fwww.leadgreenfellowship.com%2Ffuturetech"
+                                target="_blank" rel="noopener noreferrer" class="ft-btn-dark">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                Invite a Friend on WhatsApp
                             </a>
-                            <button type="button" id="btnRegisterAnother" class="ft-interest-pill">
+                            <button type="button" id="btnCopyInvite" class="ft-btn-outline">
+                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                Copy Invite Link
+                            </button>
+                            <button type="button" id="btnRegisterAnother" class="ft-btn-outline">
                                 Register another person
                             </button>
                         </div>
+                        <span id="copyStatus" class="ft-copy-status" role="status" aria-live="polite"></span>
                         <div class="ft-cross-note">
                             Aged 30 or under and passionate about climate leadership? Our free 12-week
                             <a href="/apply?utm_source=futuretech">LeadGreen Fellowship Cohort V</a> applications are also open.
@@ -1346,19 +1499,31 @@
             <div class="ft-wrap">
                 <div class="ft-sec-head">
                     <h2>Frequently Asked Questions</h2>
-                    <p>Quick answers before you register for the live class.</p>
+                    <p>Quick answers before you reserve your seat for the live class.</p>
                 </div>
 
                 <div class="ft-faq-list">
                     <details class="ft-faq-item" open>
                         <summary>
+                            <span>How much does the live class cost and when do I pay?</span>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </summary>
+                        <div class="ft-faq-body">
+                            The class fee is <strong>$10</strong>, with <strong>$0 due today</strong>. Registering on
+                            this page reserves your seat on our priority list so you receive the confirmed class date
+                            and payment instructions via email and WhatsApp first.
+                        </div>
+                    </details>
+
+                    <details class="ft-faq-item">
+                        <summary>
                             <span>When is the live class holding?</span>
                             <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                         </summary>
                         <div class="ft-faq-body">
-                            The official class date and time have not been announced yet. Everyone who registers on this
-                            page will be notified first via email and WhatsApp with the confirmed schedule, calendar
-                            reminder, and live class link.
+                            The official class date and time have not been announced yet. Everyone who reserves a seat
+                            on this page will be notified first via email and WhatsApp with the confirmed schedule,
+                            payment link, and live class link.
                         </div>
                     </details>
 
@@ -1420,6 +1585,15 @@
         </div>
     </footer>
 
+    <!-- Sticky Mobile CTA Bar -->
+    <div id="mobileStickyBar" class="ft-mobile-bar" role="region" aria-label="Reserve seat shortcut">
+        <div class="ft-mobile-bar-meta">
+            <span class="ft-mobile-bar-price ft-mono">$10 Live Class</span>
+            <span class="ft-mobile-bar-sub">$0 due today &middot; Date TBA</span>
+        </div>
+        <a href="#register" class="ft-btn-lime">Reserve My Seat</a>
+    </div>
+
     <script>
         (function () {
             const form = document.getElementById('futuretechForm');
@@ -1428,6 +1602,13 @@
             const submitBtn = document.getElementById('btnSubmitFutureTech');
             const submitBtnLabel = document.getElementById('submitBtnLabel');
             const interestPills = document.querySelectorAll('.ft-interest-pill[data-val]');
+            const whatsappShareBtn = document.getElementById('btnWhatsappShare');
+            const copyInviteBtn = document.getElementById('btnCopyInvite');
+            const copyStatus = document.getElementById('copyStatus');
+            const mobileStickyBar = document.getElementById('mobileStickyBar');
+            const registerSection = document.getElementById('register');
+
+            let currentInviteUrl = 'https://www.leadgreenfellowship.com/futuretech';
 
             interestPills.forEach((pill) => {
                 pill.addEventListener('click', () => {
@@ -1436,6 +1617,18 @@
                     pill.setAttribute('aria-pressed', selected ? 'true' : 'false');
                 });
             });
+
+            if (mobileStickyBar && registerSection && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        const inView = entries[0] && entries[0].isIntersecting;
+                        mobileStickyBar.classList.toggle('is-hidden', inView);
+                        mobileStickyBar.setAttribute('aria-hidden', inView ? 'true' : 'false');
+                    },
+                    { threshold: 0.15 }
+                );
+                observer.observe(registerSection);
+            }
 
             function showError(msg) {
                 errorBox.textContent = msg;
@@ -1460,8 +1653,6 @@
                 const email = document.getElementById('email').value.trim();
                 const whatsapp = document.getElementById('whatsapp').value.trim();
                 const country = document.getElementById('country').value.trim();
-                const currentRole = document.getElementById('currentRole').value.trim();
-                const experienceLevel = document.getElementById('experienceLevel').value.trim();
                 const companyWebsite = document.getElementById('companyWebsite').value;
 
                 const buildInterests = Array.from(interestPills)
@@ -1491,7 +1682,7 @@
 
                 const origLabel = submitBtnLabel.textContent;
                 submitBtn.disabled = true;
-                submitBtnLabel.textContent = 'Saving your registration...';
+                submitBtnLabel.textContent = 'Reserving your seat...';
 
                 try {
                     const res = await fetch('/api/futuretech-register', {
@@ -1502,10 +1693,8 @@
                             email,
                             whatsapp,
                             country,
-                            currentRole,
-                            experienceLevel,
                             buildInterests: buildInterests.length ? buildInterests : ['Personal Portfolio / Website'],
-                            registrationType: 'free_masterclass',
+                            registrationType: 'live_class_paid_10usd',
                             utmSource,
                             utmCampaign,
                             referralCode,
@@ -1514,16 +1703,27 @@
                     });
                     const data = await res.json().catch(() => ({}));
                     if (!res.ok || !data.ok) {
-                        throw new Error(data.error || 'Unable to save registration right now. Please try again.');
+                        throw new Error(data.error || 'Unable to reserve your seat right now. Please try again.');
+                    }
+
+                    const refSlug = data.id ? String(data.id).slice(0, 8) : '';
+                    currentInviteUrl = refSlug
+                        ? `https://www.leadgreenfellowship.com/futuretech?ref=${encodeURIComponent(refSlug)}`
+                        : 'https://www.leadgreenfellowship.com/futuretech';
+
+                    const shareText = `I just reserved my $10 seat ($0 due today) for LeadGreen FutureTech Academy's live class: Build and Launch Your First App with AI. Reserve yours here: ${currentInviteUrl}`;
+                    if (whatsappShareBtn) {
+                        whatsappShareBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
                     }
 
                     const titleEl = document.getElementById('successTitle');
                     const bodyEl = document.getElementById('successBody');
                     titleEl.textContent = data.alreadyRegistered
-                        ? 'Your live class registration is updated!'
-                        : 'You are registered for the Live Class!';
-                    bodyEl.textContent = `Thank you, ${fullName}. We have saved your registration (${email}) for Build and Launch Your First App with AI. As soon as the official class date is announced, we will send the schedule, live joining link, and 15-Prompt App Builder Kit to your email and WhatsApp.`;
+                        ? 'Your $10 Seat Reservation Is Updated!'
+                        : 'Your $10 Seat Is Reserved — $0 Due Today';
+                    bodyEl.textContent = `Thank you, ${fullName}. You are on the priority list (${email}) for Build and Launch Your First App with AI. Once the official date drops, we will send the schedule and your $10 payment link via email and WhatsApp.`;
 
+                    if (copyStatus) copyStatus.textContent = '';
                     form.hidden = true;
                     successPanel.hidden = false;
                 } catch (err) {
@@ -1534,8 +1734,20 @@
                 }
             });
 
+            if (copyInviteBtn) {
+                copyInviteBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(currentInviteUrl);
+                        if (copyStatus) copyStatus.textContent = 'Invite link copied! Share it with a friend.';
+                    } catch {
+                        if (copyStatus) copyStatus.textContent = currentInviteUrl;
+                    }
+                });
+            }
+
             document.getElementById('btnRegisterAnother').addEventListener('click', () => {
                 form.reset();
+                if (copyStatus) copyStatus.textContent = '';
                 successPanel.hidden = true;
                 form.hidden = false;
             });
