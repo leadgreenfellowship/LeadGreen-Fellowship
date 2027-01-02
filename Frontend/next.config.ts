@@ -103,6 +103,9 @@ const nextConfig: NextConfig = {
       },
       { source: "/Contact.html", destination: "/contact", permanent: true },
       { source: "/Thankyou.html", destination: "/thank-you", permanent: true },
+      { source: "/courses", destination: "/futuretech", permanent: true },
+      { source: "/FutureTech.html", destination: "/futuretech", permanent: true },
+      { source: "/futuretech.html", destination: "/futuretech", permanent: true },
     ];
   },
   async rewrites() {
@@ -142,6 +145,7 @@ const nextConfig: NextConfig = {
         },
         { source: "/contact", destination: "/_portals/Contact.html" },
         { source: "/thank-you", destination: "/_portals/Thankyou.html" },
+        { source: "/futuretech", destination: "/_portals/FutureTech.html" },
       ],
       afterFiles: [],
       fallback: [],
