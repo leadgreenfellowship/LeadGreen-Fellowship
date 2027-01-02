@@ -30,10 +30,11 @@ const ALLOWED_EXPERIENCE = new Set([
   "experienced",
 ]);
 const ALLOWED_INTERESTS = new Set([
+  "Personal Portfolio / Website",
+  "Business or Startup App",
+  "Community / Student Tool",
+  "Not sure yet — teach me from scratch",
   "AI Coding & Websites",
-  "AI Video Content & Editing",
-  "No-Code AI Automation",
-  "All of the Above",
 ]);
 
 function cleanStr(val: unknown, maxLen = 160): string {
@@ -41,13 +42,13 @@ function cleanStr(val: unknown, maxLen = 160): string {
 }
 
 function cleanInterests(val: unknown): string[] {
-  if (!Array.isArray(val)) return ["AI Coding & Websites"];
+  if (!Array.isArray(val)) return ["Personal Portfolio / Website"];
   const valid = val
     .filter((v): v is string => typeof v === "string")
     .map((v) => v.trim())
     .filter((v) => ALLOWED_INTERESTS.has(v));
   const unique = Array.from(new Set(valid));
-  return unique.length ? unique.slice(0, 6) : ["AI Coding & Websites"];
+  return unique.length ? unique.slice(0, 6) : ["Personal Portfolio / Website"];
 }
 
 export async function OPTIONS(req: Request) {
@@ -201,7 +202,7 @@ export async function POST(req: Request) {
     experience_level: experienceLevel,
     build_interests: buildInterests,
     registration_type: registrationType,
-    track: "AI Coding Skills",
+    track: "Build and Launch Your First App with AI",
     utm_source: cleanStr(body.utmSource, 80),
     utm_campaign: cleanStr(body.utmCampaign, 80),
     referral_code: cleanStr(body.referralCode, 80),
